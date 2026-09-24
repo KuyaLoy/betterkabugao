@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { PageHeader } from "../components/PageHeader";
 import {
@@ -24,50 +24,18 @@ function chartPoint(index: number, population: number) {
 }
 
 function PopulationChart() {
-  const chartRef = useRef<HTMLElement>(null);
+  const [selectedYear, setSelectedYear] = useState(2024);
+  const selected = POPULATION_OBSERVATIONS.find((observation) => observation.year === selectedYear)!;
+  const selectedSource = POPULATION_SOURCES[selected.source];
   const points = POPULATION_OBSERVATIONS.map((observation, index) => ({
     ...observation,
     ...chartPoint(index, observation.population),
   }));
   const line = points.map((point) => `${point.x},${point.y}`).join(" ");
 
-  useEffect(() => {
-    const chart = chartRef.current;
-    if (
-      !chart ||
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
-      typeof IntersectionObserver === "undefined"
-    ) {
-      return;
-    }
-
-    chart.classList.add("is-motion-ready");
-    const line = chart.querySelector(".stats-chart__line");
-    const markComplete = () => chart.classList.add("is-complete");
-    line?.addEventListener("animationend", markComplete, { once: true });
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry?.isIntersecting || entry.intersectionRatio < 0.2) return;
-        chart.classList.add("is-visible");
-        observer.disconnect();
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(chart);
-
-    return () => {
-      line?.removeEventListener("animationend", markComplete);
-      observer.disconnect();
-    };
-  }, []);
-
   return (
-    <figure ref={chartRef} className="stats-chart" aria-labelledby="population-chart-caption">
-      <div className="stats-chart__bar">
-        <p>Population record</p>
-        <span>Counts, not annual estimates</span>
-      </div>
+    <figure className="stats-chart" aria-labelledby="population-chart-caption">
+      <div className="stats-chart__lead"><div><p className="stats__kicker">Selected observation · {selected.year}</p><p>Total population</p></div><strong>{selected.population.toLocaleString("en-PH")}</strong></div>
       <svg
         className="stats-chart__svg"
         viewBox={`0 0 ${CHART.width} ${CHART.height}`}
@@ -90,10 +58,10 @@ function PopulationChart() {
             </g>
           );
         })}
-        <polyline className="stats-chart__line" points={line} pathLength="1" />
+        <polyline className="stats-chart__line" points={line} />
         {points.map((point, index) => (
-          <g className="stats-chart__observation" data-step={index} data-year={point.year} key={point.year}>
-            <circle className="stats-chart__point" cx={point.x} cy={point.y} r="4.5" />
+          <g className="stats-chart__observation" data-step={index} data-year={point.year} key={point.year} onMouseEnter={() => setSelectedYear(point.year)} onClick={() => setSelectedYear(point.year)}>
+            <circle className={`stats-chart__point${point.year === selectedYear ? " is-selected" : ""}`} cx={point.x} cy={point.y} r={point.year === selectedYear ? 8 : 5} />
             <text className="stats-chart__year" x={point.x} y={CHART.height - 22} textAnchor="middle">
               {point.year}
             </text>
@@ -103,6 +71,14 @@ function PopulationChart() {
       <figcaption id="population-chart-caption">
         Selected official census and POPCEN observations, 1960–2024. Missing years are not estimated.
       </figcaption>
+      <div className="stats-chart__selected" role="region" aria-label="Selected population observation" aria-live="polite">
+        <p><strong>{selected.year} observation · {selected.population.toLocaleString("en-PH")} people</strong></p>
+        <p>{selectedSource.label}</p>
+        <a href={selectedSource.href} target="_blank" rel="noreferrer">Open chart source ↗</a>
+      </div>
+      <div className="stats-chart__keys" aria-label="Choose a population observation">
+        {POPULATION_OBSERVATIONS.map((observation) => <button key={observation.year} type="button" aria-label={`${observation.year}: ${observation.population.toLocaleString("en-PH")} people`} aria-pressed={observation.year === selectedYear} onClick={() => setSelectedYear(observation.year)} onFocus={() => setSelectedYear(observation.year)}>{observation.year} · {observation.population.toLocaleString("en-PH")}</button>)}
+      </div>
     </figure>
   );
 }
@@ -194,29 +170,22 @@ export function StatisticsPage() {
       <PageHeader
         variant="kv"
         eyebrow="Kabugao statistics"
-        title="Kabugao population observations"
-        description="A source-led record of selected official census and POPCEN counts. It shows only the years verified in the original publications."
+        title="Nine times Kabugao was counted."
+        description="Selected published census and POPCEN observations, 1960–2024. The line connects known counts; it does not estimate missing years."
         breadcrumbs={meta.breadcrumbs}
       />
 
       <section className="section stats" aria-labelledby="statistics-record-title">
         <div className="shell">
-          <div className="stats__intro">
-            <div>
-              <p className="stats__kicker">Selected record</p>
-              <h2 id="statistics-record-title">A population record you can check</h2>
-            </div>
-            <p>
-              Each point is a published census or POPCEN count for Kabugao. The chart connects verified observations for reading; it does not fill in missing years or project future population.
-            </p>
-          </div>
+          <h2 id="statistics-record-title" className="sr-only">Population observations and sources</h2>
+          <PopulationChart />
+
+          <p className="stats__table-link"><a href="#population-records">See the nine-row source table ↓</a></p>
 
           <Snapshot />
 
-          <PopulationChart />
-
           <div className="stats__body">
-            <div className="stats__table-wrap">
+            <div className="stats__table-wrap" id="population-records">
               <table className="stats-table" aria-label="Selected official census and POPCEN observations, 1960 to 2024">
                 <caption>Selected official population observations for Kabugao</caption>
                 <thead>

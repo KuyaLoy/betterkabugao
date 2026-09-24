@@ -1607,6 +1607,33 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary-5
   .mast__emerg { padding: 0 12px; }
   .kv-hero__search { height: 56px; }
 }
+
+/* Direction B: the published observation line is the Statistics lead. */
+.stats { padding-top: 20px; }
+.stats-chart { margin-bottom: 14px; border: 0; border-top: 3px solid var(--color-primary-900); border-radius: 0; background: var(--kv-sand); }
+.stats-chart__lead { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 20px 24px 0; color: var(--color-primary-900); }
+.stats-chart__lead > div > p:last-child { font-size: .875rem; font-weight: 800; }
+.stats-chart__lead strong { font-size: clamp(2.2rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.stats-chart__svg { max-height: 420px; padding: 8px 24px 0; }
+.stats-chart__point { fill: var(--color-primary-700); stroke: var(--color-white); stroke-width: 2; cursor: pointer; }
+.stats-chart__point.is-selected { fill: var(--color-gold); stroke: var(--color-primary-900); stroke-width: 3; }
+.stats-chart figcaption { padding: 0 24px 10px; }
+.stats-chart__selected { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin: 0 24px; padding: 14px 0; border-top: 1px solid var(--color-gray-300); color: var(--color-primary-900); font-size: .875rem; }
+.stats-chart__selected a { margin-left: auto; }
+.stats-chart__keys { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 24px 20px; }
+.stats-chart__keys button { min-height: 44px; border: 1px solid var(--color-gray-300); border-radius: 0; padding: 8px 10px; background: transparent; color: var(--color-primary-900); font: inherit; font-size: .75rem; cursor: pointer; }
+.stats-chart__keys button[aria-pressed="true"] { border-color: var(--color-primary-900); background: var(--color-primary-900); color: var(--color-white); }
+.stats-chart__keys button:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+.stats__table-link { margin: 0 0 32px; font-weight: 800; }
+@media (max-width: 760px) {
+  .stats-chart__lead { padding: 16px 14px 0; }
+  .stats-chart__lead strong { font-size: 2.15rem; }
+  .stats-chart__svg { padding: 8px 2px 0; }
+  .stats-chart figcaption { padding: 0 14px 10px; }
+  .stats-chart__selected { display: block; margin-inline: 14px; }
+  .stats-chart__selected a { display: inline-block; min-height: 44px; padding-top: 9px; }
+  .stats-chart__keys { padding-inline: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .kv-hero__eyebrow, .kv-hero__title, .kv-hero__sub, .kv-hero__search { animation: none !important; }
   .kv-sheet { transition: none !important; }

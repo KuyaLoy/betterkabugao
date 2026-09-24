@@ -187,7 +187,7 @@ describe("Kabugao statistics", () => {
     renderAt("/statistics");
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Kabugao population observations" }),
+      screen.getByRole("heading", { level: 1, name: "Nine times Kabugao was counted." }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("img", { name: "Kabugao population observations from 1960 to 2024" }),
@@ -239,101 +239,17 @@ describe("Kabugao statistics", () => {
     );
   });
 
-  it("draws the chart once after it becomes 20 percent visible", () => {
-    let intersectionCallback: IntersectionObserverCallback | undefined;
-    let observerOptions: IntersectionObserverInit | undefined;
-    const observe = vi.fn();
-    const disconnect = vi.fn();
-
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn(() => ({
-        matches: false,
-        media: "(prefers-reduced-motion: reduce)",
-        onchange: null,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      })),
-    );
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        root = null;
-        rootMargin = "0px";
-        thresholds = [0.2];
-
-        constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
-          intersectionCallback = callback;
-          observerOptions = options;
-        }
-
-        observe = observe;
-        disconnect = disconnect;
-        unobserve = vi.fn();
-        takeRecords = vi.fn(() => []);
-      },
-    );
-
+  it("selects a source-linked observation from all nine static chart points", async () => {
+    const user = userEvent.setup();
     renderAt("/statistics");
-
     const chart = document.querySelector(".stats-chart") as HTMLElement;
-    const line = chart.querySelector(".stats-chart__line");
-    const observations = [...chart.querySelectorAll(".stats-chart__observation")];
-    expect(chart).toHaveClass("is-motion-ready");
-    expect(chart).not.toHaveClass("is-visible");
-    expect(line).toHaveAttribute("pathLength", "1");
-    expect(observations.map((point) => point.getAttribute("data-step"))).toEqual([
-      "0", "1", "2", "3", "4", "5", "6", "7", "8",
-    ]);
-    expect(observations.at(-1)).toHaveAttribute("data-year", "2024");
-    expect(observerOptions).toEqual({ threshold: 0.2 });
-    expect(observe).toHaveBeenCalledWith(chart);
-
-    act(() => {
-      intersectionCallback?.(
-        [{ isIntersecting: true, intersectionRatio: 0.2, target: chart } as unknown as IntersectionObserverEntry],
-        {} as IntersectionObserver,
-      );
-    });
-
-    expect(chart).toHaveClass("is-visible");
-    expect(disconnect).toHaveBeenCalledOnce();
-
-    act(() => {
-      line?.dispatchEvent(new Event("animationend", { bubbles: true }));
-    });
-
-    expect(chart).toHaveClass("is-complete");
-  });
-
-  it("leaves the complete static chart untouched for reduced motion", () => {
-    const observer = vi.fn();
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn(() => ({
-        matches: true,
-        media: "(prefers-reduced-motion: reduce)",
-        onchange: null,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      })),
-    );
-    vi.stubGlobal("IntersectionObserver", observer);
-
-    renderAt("/statistics");
-
-    const chart = document.querySelector(".stats-chart") as HTMLElement;
-    expect(chart).not.toHaveClass("is-motion-ready");
-    expect(chart).not.toHaveClass("is-visible");
-    expect(observer).not.toHaveBeenCalled();
-    expect(chart.querySelector(".stats-chart__line")).toHaveAttribute("pathLength", "1");
     expect(chart.querySelectorAll(".stats-chart__point")).toHaveLength(9);
+    expect(chart).not.toHaveClass("is-motion-ready");
+    expect(screen.getByRole("region", { name: "Selected population observation" })).toHaveTextContent("2024");
+    await user.click(screen.getByRole("button", { name: "2015: 15,537 people" }));
+    const selected = screen.getByRole("region", { name: "Selected population observation" });
+    expect(selected).toHaveTextContent("15,537");
+    expect(within(selected).getByRole("link", { name: /Open chart source/i })).toHaveAttribute("href", "https://psa.gov.ph/system/files/main-publication/_POPCEN%2520Report%2520No.%25203.pdf");
   });
 });
 
