@@ -1,10 +1,11 @@
-import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { BARANGAYS } from "./data/barangays";
 import { PUBLIC_WORKS_PROJECTS, filterProjects, projectSection, sortProjectsByEvidenceDate, validateProjects } from "./data/projects";
+import { KABUGAO_2024_SNAPSHOT_SOURCES } from "./data/population";
 import { ALL_PATHS, RECOVERY_LINKS, SITEMAP_EXCLUDED, SITEMAP_GROUPS, auditSitemap } from "./lib/seo";
 import { QUICK_SEARCHES, searchSite } from "./lib/search";
 import { closeSearchOverlay } from "./lib/search-overlay";
@@ -69,7 +70,7 @@ describe("home page", () => {
   it("shows Kabugao at a glance with sourced figures", () => {
     renderAt("/");
     const main = screen.getByRole("main");
-    expect(within(main).getByText("16,425")).toBeInTheDocument();
+    expect(within(main).getAllByText("16,425").length).toBeGreaterThan(0);
     expect(within(main).getByText("935.12 km²")).toBeInTheDocument();
   });
 
@@ -88,19 +89,22 @@ describe("home page", () => {
     expect(within(statistics).getByText("2024 snapshot: 16,425 residents")).toBeInTheDocument();
   });
 
-  it("shows three newest source-backed records and a route action", () => {
+  it("presents two source-backed civic fieldbook doorways", () => {
     renderAt("/");
-    const module = screen.getByRole("region", { name: /Latest source-backed records/i });
-    expect(within(module).getAllByRole("article")).toHaveLength(3);
-    expect(within(module).getByRole("link", { name: "View all Public Works Watch records" })).toHaveAttribute("href", "/projects");
-    expect(within(module).getByText(/source-reported status is not a live completion check/i)).toBeInTheDocument();
+    const spread = screen.getByRole("region", { name: /The records behind the place/i });
+    expect(within(spread).getAllByRole("article")).toHaveLength(2);
+    expect(within(spread).getByRole("link", { name: /Explore the nine verified counts/i })).toHaveAttribute("href", "/statistics");
+    expect(within(spread).getByRole("link", { name: /Open Public Works Watch/i })).toHaveAttribute("href", "/projects");
+    expect(within(spread).getByRole("link", { name: /Open PSA OpenSTAT/i })).toHaveAttribute("href", KABUGAO_2024_SNAPSHOT_SOURCES[0].openStat);
+    expect(within(spread).getByRole("link", { name: /Open official DPWH source/i })).toHaveAttribute("href", expect.stringContaining("arcgis"));
   });
 
-  it("keeps the homepage preview focused on three records instead of category controls", () => {
+  it("keeps the homepage preview focused on a single dated works example", () => {
     renderAt("/");
-    const module = screen.getByRole("region", { name: /Latest source-backed records/i });
-    expect(within(module).queryByRole("button", { name: "roads/bridges" })).not.toBeInTheDocument();
-    expect(within(module).getByRole("link", { name: "View all Public Works Watch records" })).toBeVisible();
+    const spread = screen.getByRole("region", { name: /The records behind the place/i });
+    expect(within(spread).getByText(/23PB0014/)).toBeInTheDocument();
+    expect(within(spread).getByText(/Completed as reported 7 Dec 2023/i)).toBeInTheDocument();
+    expect(within(spread).getByText(/amount type unavailable/i)).toBeInTheDocument();
   });
 });
 
@@ -148,7 +152,7 @@ describe("Public Works Watch data", () => {
 describe("Public Works Watch", () => {
   it("exposes a source-linked projects route with local downloads", () => {
     renderAt("/projects");
-    expect(screen.getByRole("heading", { level: 1, name: "Public Works Watch" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Follow the public record." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Download CSV" })).toHaveAttribute("href", "/data/kabugao-public-works.csv");
     expect(screen.getByRole("link", { name: "Download JSON" })).toHaveAttribute("href", "/data/kabugao-public-works.json");
   });
@@ -157,7 +161,7 @@ describe("Public Works Watch", () => {
     const user = userEvent.setup();
     renderAt("/projects");
     await user.selectOptions(screen.getByLabelText("Filter by status"), "ongoing");
-    expect(screen.getByText(/ongoing \(as reported 2022-10-22\)/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/ongoing/i).length).toBeGreaterThan(0);
     expect(screen.queryByText(/Apayao River Flood Control/i)).not.toBeInTheDocument();
   });
 
@@ -173,12 +177,35 @@ describe("Public Works Watch", () => {
     expect(document.querySelector(".projects__evidence")).not.toBeNull();
     expect(document.querySelector(".projects .map")).toBeNull();
     expect(screen.queryByText(/total project cost|total spend/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/does not certify completion, quality, legality, procurement compliance, or current status/i)).toBeInTheDocument();
   });
 
   it("groups secondary filters and record evidence into labelled disclosures", () => {
     renderAt("/projects");
     expect(screen.getByText(/Filter records \(0 active\)/)).toBeInTheDocument();
-    expect(screen.getAllByText("Record details and source").length).toBe(PUBLIC_WORKS_PROJECTS.length);
+    expect(screen.getAllByText("Read full official title and details").length).toBe(PUBLIC_WORKS_PROJECTS.length);
+  });
+
+  it("shows the selected official record and updates it when filters remove that record", async () => {
+    const user = userEvent.setup();
+    renderAt("/projects");
+    await user.click(screen.getByRole("button", { name: "Inspect 23PB0015" }));
+    let focused = screen.getByRole("region", { name: "Focused official record" });
+    expect(focused).toHaveTextContent("₱67,550,000");
+    expect(focused).toHaveTextContent("Convergence and Special Support Program");
+    await user.selectOptions(screen.getByLabelText("Filter by status"), "ongoing");
+    focused = screen.getByRole("region", { name: "Focused official record" });
+    expect(focused).toHaveTextContent("22PB0002");
+    expect(focused).not.toHaveTextContent("23PB0015");
+  });
+
+  it("offers a clear path out of an empty search", async () => {
+    const user = userEvent.setup();
+    renderAt("/projects");
+    await user.type(screen.getByRole("searchbox", { name: /Search projects/i }), "no matching record xyz");
+    expect(screen.getByText("No records match these filters")).toBeInTheDocument();
+    await user.click(within(document.querySelector(".projects__empty") as HTMLElement).getByRole("button", { name: "Clear filters" }));
+    expect(screen.getByRole("region", { name: "Focused official record" })).toHaveTextContent("23PB0014");
   });
 });
 
@@ -187,7 +214,7 @@ describe("Kabugao statistics", () => {
     renderAt("/statistics");
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Nine times Kabugao was counted." }),
+      screen.getByRole("heading", { level: 1, name: "A place, counted over time." }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("img", { name: "Kabugao population observations from 1960 to 2024" }),
@@ -232,8 +259,8 @@ describe("Kabugao statistics", () => {
       "href",
       "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__1A__PO_2024/0221A6DLPD0.px",
     );
-    expect(within(snapshot).getByRole("button", { name: "Copy citation" })).toBeInTheDocument();
-    expect(within(snapshot).getByRole("link", { name: "Download CSV" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "Copy citation" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Download CSV" })).toHaveAttribute(
       "href",
       "/data/kabugao-2024-snapshot.csv",
     );
@@ -249,7 +276,7 @@ describe("Kabugao statistics", () => {
     await user.click(screen.getByRole("button", { name: "2015: 15,537 people" }));
     const selected = screen.getByRole("region", { name: "Selected population observation" });
     expect(selected).toHaveTextContent("15,537");
-    expect(within(selected).getByRole("link", { name: /Open chart source/i })).toHaveAttribute("href", "https://psa.gov.ph/system/files/main-publication/_POPCEN%2520Report%2520No.%25203.pdf");
+    expect(within(selected).getByRole("link", { name: /Open point source/i })).toHaveAttribute("href", "https://psa.gov.ph/system/files/main-publication/_POPCEN%2520Report%2520No.%25203.pdf");
   });
 });
 

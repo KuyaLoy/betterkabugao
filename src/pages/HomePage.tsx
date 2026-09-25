@@ -5,7 +5,8 @@ import { KABUGAO } from "../app/site-content";
 import { BARANGAYS, BARANGAY_CENSUS, BARANGAY_POPULATION_TOTAL } from "../data/barangays";
 import { HOTLINES } from "../data/hotlines";
 import { OFFICIALS_TERM } from "../data/officials";
-import { latestProjects, projectSection, PUBLIC_WORKS_PROJECTS } from "../data/projects";
+import { PUBLIC_WORKS_PROJECTS } from "../data/projects";
+import { KABUGAO_2024_SNAPSHOT_SOURCES, POPULATION_OBSERVATIONS } from "../data/population";
 
 /**
  * Homepage — "Kabugao in View".
@@ -22,8 +23,8 @@ const HERO_WIDTHS = [480, 640, 960, 1280] as const;
 const heroSrcSet = (ext: string) =>
   HERO_WIDTHS.map((w) => `/hero/dibagat-river-${w}.${ext} ${w}w`).join(", ");
 
-const PUBLIC_WORKS_PREVIEW = latestProjects(PUBLIC_WORKS_PROJECTS.filter((project) => projectSection(project) === "project-register"), 3);
-const formatMoney = (value: number) => `₱${value.toLocaleString("en-PH", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 })}`;
+const FEATURE_WORK = PUBLIC_WORKS_PROJECTS.find((project) => project.officialRef === "23PB0014")!;
+const MINI_LINE = POPULATION_OBSERVATIONS.map((observation, index) => `${12 + (index / (POPULATION_OBSERVATIONS.length - 1)) * 616},${90 - (observation.population / 18000) * 80}`).join(" ");
 
 const TASKS = [
   { to: "/government/barangays", label: "Barangays", sub: `All ${BARANGAYS.length}, on the map`, icon: "pin" },
@@ -134,20 +135,28 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="works-preview" aria-labelledby="works-preview-title">
+      <section className="fieldbook-home" aria-labelledby="fieldbook-home-title">
         <div className="shell">
-          <div className="works-preview__head"><p>Public Works Watch</p><h2 id="works-preview-title">Latest source-backed records</h2><Link to="/projects">View all Public Works Watch records</Link></div>
-          <p className="works-preview__note">A manually reviewed selection. A source-reported status is not a live completion check.</p>
-          <div className="works-preview__ledger">{PUBLIC_WORKS_PREVIEW.map((project) => (
-            <article className="works-preview__row" key={project.reviewKey}>
-              <div className="works-preview__record"><p>{project.officialRef ?? "Official reference not published"}</p><h3>{project.exactTitle}</h3><span>{project.category} · {project.publishedLocation}</span></div>
-              <div className="works-preview__evidence">
-                <p><span>Amount</span><strong>{project.amounts[0] ? formatMoney(project.amounts[0].value) : "Amount unavailable"}</strong>{project.amounts[0] && <small>{project.amounts[0].type}</small>}</p>
-                <p><span>Status</span><strong>{project.status.kind === "reported" ? `${project.status.value} · ${project.status.asOf}` : "Not stated"}</strong></p>
-              </div>
-              <a href={project.officialUrl} target="_blank" rel="noreferrer">Open official source</a>
+          <p className="fieldbook-eyebrow">Kabugao / the records behind the place</p>
+          <h2 id="fieldbook-home-title">Know the place. Check the record.</h2>
+          <div className="fieldbook-home__spread" role="region" aria-label="The records behind the place">
+            <article className="fieldbook-home__population">
+              <div className="fieldbook-home__meta"><p className="fieldbook-eyebrow">Population / 2024 POPCEN</p><span>PSA OpenSTAT · updated 12 Aug 2026</span></div>
+              <h3>Nine times Kabugao was counted.</h3>
+              <strong className="fieldbook-home__number">16,425</strong>
+              <p>people in 2024 · source: PSA OpenSTAT</p>
+              <svg className="fieldbook-home__line" viewBox="0 0 640 100" aria-hidden="true" focusable="false"><polyline points={MINI_LINE} /><circle cx="628" cy={90 - (POPULATION_OBSERVATIONS.at(-1)!.population / 18000) * 80} r="5" fill="#ffb900" /></svg>
+              <div className="fieldbook-home__links"><Link to="/statistics">Explore the nine verified counts ↗</Link><a href={KABUGAO_2024_SNAPSHOT_SOURCES[0].openStat} target="_blank" rel="noreferrer">Open PSA OpenSTAT ↗</a></div>
             </article>
-          ))}</div>
+            <article className="fieldbook-home__works">
+              <p className="fieldbook-eyebrow">Public Works Watch</p>
+              <h3>Inspect the work on record.</h3>
+              <p className="fieldbook-home__works-count"><strong>13</strong> selected records</p>
+              <div className="fieldbook-home__example"><strong>{FEATURE_WORK.officialRef} · Badduat</strong><p>Completed as reported 7 Dec 2023 · published amount type unavailable</p><a href={FEATURE_WORK.officialUrl} target="_blank" rel="noreferrer">Open official DPWH source ↗</a></div>
+              <Link className="fieldbook-home__works-route" to="/projects">Open Public Works Watch ↗</Link>
+            </article>
+          </div>
+          <p className="fieldbook-home__note">Source-reported project status is historical evidence, not a live completion check. Every record links to its official source.</p>
         </div>
       </section>
 

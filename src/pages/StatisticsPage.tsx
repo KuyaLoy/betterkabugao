@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { PageHeader } from "../components/PageHeader";
 import {
   POPULATION_OBSERVATIONS,
   POPULATION_RETRIEVED,
@@ -9,7 +8,6 @@ import {
   KABUGAO_2024_SNAPSHOT,
   KABUGAO_2024_SNAPSHOT_SOURCES,
 } from "../data/population";
-import { metaFor } from "../lib/seo";
 
 const CHART = { width: 720, height: 320, left: 64, right: 22, top: 26, bottom: 54, maximum: 18000 };
 const Y_TICKS = [0, 6000, 12000, 18000] as const;
@@ -23,8 +21,7 @@ function chartPoint(index: number, population: number) {
   };
 }
 
-function PopulationChart() {
-  const [selectedYear, setSelectedYear] = useState(2024);
+function PopulationChart({ selectedYear, setSelectedYear }: { selectedYear: number; setSelectedYear: (year: number) => void }) {
   const selected = POPULATION_OBSERVATIONS.find((observation) => observation.year === selectedYear)!;
   const selectedSource = POPULATION_SOURCES[selected.source];
   const points = POPULATION_OBSERVATIONS.map((observation, index) => ({
@@ -34,8 +31,8 @@ function PopulationChart() {
   const line = points.map((point) => `${point.x},${point.y}`).join(" ");
 
   return (
-    <figure className="stats-chart" aria-labelledby="population-chart-caption">
-      <div className="stats-chart__lead"><div><p className="stats__kicker">Selected observation · {selected.year}</p><p>Total population</p></div><strong>{selected.population.toLocaleString("en-PH")}</strong></div>
+    <figure className="stats-chart" aria-labelledby="population-chart-title">
+      <div className="stats-chart__heading"><h2>Population observations</h2><span>9 verified counts · 1960–2024</span></div>
       <svg
         className="stats-chart__svg"
         viewBox={`0 0 ${CHART.width} ${CHART.height}`}
@@ -58,6 +55,7 @@ function PopulationChart() {
             </g>
           );
         })}
+        <polyline className="stats-chart__line-base" points={line} fill="none" stroke="#ffb900" strokeWidth="4" />
         <polyline className="stats-chart__line" points={line} />
         {points.map((point, index) => (
           <g className="stats-chart__observation" data-step={index} data-year={point.year} key={point.year} onMouseEnter={() => setSelectedYear(point.year)} onClick={() => setSelectedYear(point.year)}>
@@ -68,16 +66,9 @@ function PopulationChart() {
           </g>
         ))}
       </svg>
-      <figcaption id="population-chart-caption">
-        Selected official census and POPCEN observations, 1960–2024. Missing years are not estimated.
-      </figcaption>
       <div className="stats-chart__selected" role="region" aria-label="Selected population observation" aria-live="polite">
-        <p><strong>{selected.year} observation · {selected.population.toLocaleString("en-PH")} people</strong></p>
-        <p>{selectedSource.label}</p>
-        <a href={selectedSource.href} target="_blank" rel="noreferrer">Open chart source ↗</a>
-      </div>
-      <div className="stats-chart__keys" aria-label="Choose a population observation">
-        {POPULATION_OBSERVATIONS.map((observation) => <button key={observation.year} type="button" aria-label={`${observation.year}: ${observation.population.toLocaleString("en-PH")} people`} aria-pressed={observation.year === selectedYear} onClick={() => setSelectedYear(observation.year)} onFocus={() => setSelectedYear(observation.year)}>{observation.year} · {observation.population.toLocaleString("en-PH")}</button>)}
+        <div><span>Selected point / {selected.year}</span><p><strong>{selected.population.toLocaleString("en-PH")} people</strong></p></div>
+        <div><span>Chart point · {selected.year === 2024 ? "PSA PSGC" : selectedSource.label}</span><a href={selectedSource.href} target="_blank" rel="noreferrer">Open point source ↗</a></div>
       </div>
     </figure>
   );
@@ -156,33 +147,38 @@ function Snapshot() {
             </li>
           ))}
         </ul>
-        <SnapshotActions />
       </div>
     </section>
   );
 }
 
 export function StatisticsPage() {
-  const meta = metaFor("/statistics");
+  const [selectedYear, setSelectedYear] = useState(2024);
 
   return (
     <>
-      <PageHeader
-        variant="kv"
-        eyebrow="Kabugao statistics"
-        title="Nine times Kabugao was counted."
-        description="Selected published census and POPCEN observations, 1960–2024. The line connects known counts; it does not estimate missing years."
-        breadcrumbs={meta.breadcrumbs}
-      />
-
+      <section className="fieldbook-stats" aria-labelledby="statistics-title">
+        <div className="shell fieldbook-stats__grid">
+          <div className="fieldbook-stats__lead">
+            <p className="fieldbook-eyebrow">Kabugao statistics / verified observations</p>
+            <h1 id="statistics-title">A place, counted over time.</h1>
+            <p>Nine published census and POPCEN counts, from 1960 to 2024. The line connects recorded observations only.</p>
+            <strong className="fieldbook-stats__number">16,425</strong>
+            <p className="fieldbook-stats__number-label">people in 2024 · POPCEN</p>
+            <p className="fieldbook-stats__official">2024 snapshot: PSA OpenSTAT · updated 12 Aug 2026<br /><a href={KABUGAO_2024_SNAPSHOT_SOURCES[0].openStat} target="_blank" rel="noreferrer">Open the official population source ↗</a></p>
+          </div>
+          <PopulationChart selectedYear={selectedYear} setSelectedYear={setSelectedYear} />
+        </div>
+      </section>
+      <div className="shell fieldbook-stats__snapshot"><Snapshot /></div>
       <section className="section stats" aria-labelledby="statistics-record-title">
         <div className="shell">
-          <h2 id="statistics-record-title" className="sr-only">Population observations and sources</h2>
-          <PopulationChart />
-
-          <p className="stats__table-link"><a href="#population-records">See the nine-row source table ↓</a></p>
-
-          <Snapshot />
+          <h2 id="statistics-record-title">Inspect every observation</h2>
+          <p className="stats__introduction">Each year has its own source. The 2024 chart point uses PSA PSGC; the five-measure snapshot uses PSA OpenSTAT. Missing years are not estimated.</p>
+          <div className="stats-chart__keys" aria-label="Choose a population observation">
+            {POPULATION_OBSERVATIONS.map((observation) => <button key={observation.year} type="button" aria-label={`${observation.year}: ${observation.population.toLocaleString("en-PH")} people`} aria-pressed={observation.year === selectedYear} onClick={() => setSelectedYear(observation.year)} onFocus={() => setSelectedYear(observation.year)}><strong>{observation.year}</strong><span>{observation.population.toLocaleString("en-PH")}</span></button>)}
+          </div>
+          <div className="stats__quick-actions"><a href="#population-records">Open nine-row source table ↗</a><SnapshotActions /><a href={KABUGAO_2024_SNAPSHOT_SOURCES[0].openStat} target="_blank" rel="noreferrer">PSA OpenSTAT sources ↗</a></div>
 
           <div className="stats__body">
             <div className="stats__table-wrap" id="population-records">

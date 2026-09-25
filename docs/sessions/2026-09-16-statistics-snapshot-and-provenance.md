@@ -1,5 +1,7 @@
 # Statistics snapshot and provenance — 16 September 2026
 
+> 24 September 2026 presentation update: the Civic Fieldbook implementation described in `2026-09-24-civic-fieldbook-release.md` supersedes this note's chart/visual-layout descriptions. The verified values, OpenSTAT source roles, CSV, and citation below remain authoritative.
+
 ## Release intent
 
 Publish a small, checked 2024 Kabugao statistics record without turning the page into a dashboard or implying a complete annual time series. The existing population chart and its one-time motion remain intact.

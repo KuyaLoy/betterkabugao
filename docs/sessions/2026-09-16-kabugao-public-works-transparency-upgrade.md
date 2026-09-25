@@ -1,5 +1,7 @@
 # Public Works transparency upgrade — 16 September 2026
 
+> 24 September 2026 presentation update: the Civic Fieldbook implementation described in `2026-09-24-civic-fieldbook-release.md` supersedes this note's three-row homepage preview and old ledger layout. Its 13 verified records, filters, source/date/amount cautions, downloads, and no-map decision remain unchanged.
+
 ## Phase
 
 Implementation and release completed. No new data rows, map, coordinates, or

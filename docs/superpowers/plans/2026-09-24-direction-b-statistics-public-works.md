@@ -1,21 +1,22 @@
-# Direction B Statistics and Public Works Implementation Plan
+# Civic Fieldbook Statistics and Public Works Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship the approved Direction B Statistics observation line, Public Works focused index, and two homepage doorways.
+**Goal:** Ship the approved Civic Fieldbook Statistics observation line, Public Works focused folio, and aligned homepage spread. Direction B supplied the verified information model but its styling was rejected.
 
 **Architecture:** Keep the existing static data modules, source links, exports, and route structure. Replace presentation inside the three existing page components; use React state only for chart-point selection, focused project selection, and mobile title disclosure. Retain existing data filters and evidence-date sort helpers.
 
 **Tech Stack:** React 19, TypeScript, Vite, CSS, Vitest/Testing Library, Playwright.
 
-**Spec:** `docs/design/2026-09-17-feature-reset/README.md` Direction B and `alternative-b.html`; paired `b-statistics.png`, `b-projects.png`, `b-home.png`.
+**Final visual authority:** UX commit `c4c9a35165395a0acd69d35427501c0aff6495e9`, `docs/design/2026-09-24-feature-visual-revision/README.md`, `fieldbook.html`, and six desktop/mobile compositions. The older Direction B spec is retained as information-model history only.
 
 ## Global Constraints
 
 - Work in saved `C:\Users\Robin Tapiru\Documents\betterkabugao` checkout on `main`; direct push to `origin/main` is approved. Preserve existing unrelated dirty files.
 - Keep all nine population observations and all 13 works records unchanged, including exact amounts, types, official URLs, dates, and source distinctions.
 - Retain complete population source table; works category/year/location/status filters, evidence-date sort, CSV/JSON downloads, separate historical appropriations and caution.
-- Use approved navy, deep blue, gold, sand, local Inter; no count-up, chart redraw, replay, map, new source data, or copied external assets.
+- Use Civic Fieldbook midnight/evidence blue/gold/ivory/paper tokens, local Inter with restrained Georgia display, single gold edge, brand watermark and desktop-only folio cut. No count-up, replay, map, new source data, or copied external assets. The approved 500ms one-time chart line entrance is permitted over an already-visible static line; reduced motion is fully static.
+- Statistics must distinguish chart-point PSA PSGC from five-measure PSA OpenSTAT; preserve full table/actions. Projects must show selected folio before the register on mobile, keep a clear-filter empty state, and keep historical appropriations separate. Homepage panels share exact top/bottom and route-action baseline on desktop; mobile panels are equal-width, directly joined, and square-cornered on Works.
 - Visible keyboard focus, semantic headings, 44px mobile actions, reduced-motion safe, text status, no horizontal overflow at 390px.
 - Focused TDD during implementation; one final automated test/typecheck/lint/build gate, then one 1440px and one 390px visual pass for each changed route and homepage.
 
