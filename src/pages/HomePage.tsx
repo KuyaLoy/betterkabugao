@@ -1,24 +1,28 @@
 import { Link } from "react-router-dom";
 import { MapView } from "../components/MapView";
 import { TodayStrip } from "../components/TodayStrip";
-import { BusinessIcon, CountIcon, FamilyAbroadIcon, HotlineIcon, ResidentIcon, RidgeIcon, VisitorIcon } from "../components/icons";
+import {
+  BallotIcon, BusinessIcon, CalendarIcon, CountIcon, DocumentIcon, DownloadIcon,
+  FamilyAbroadIcon, HotlineIcon, ResidentIcon, RidgeIcon, RiverIcon, SchoolIcon,
+  SunriseIcon, VisitorIcon,
+} from "../components/icons";
 import { SearchTrigger } from "../components/SearchOverlay";
 import { KABUGAO } from "../app/site-content";
 import { BARANGAYS, BARANGAY_CENSUS, BARANGAY_POPULATION_TOTAL } from "../data/barangays";
 import { HOTLINES } from "../data/hotlines";
-import { OFFICIALS_TERM } from "../data/officials";
+import { EXECUTIVE, OFFICIALS_TERM, SANGGUNIAN } from "../data/officials";
 import { PUBLIC_WORKS_PROJECTS } from "../data/projects";
 import { KABUGAO_2024_SNAPSHOT_SOURCES, POPULATION_OBSERVATIONS } from "../data/population";
 
 /**
- * Homepage — "Kabugao in View".
+ * Homepage, round 2 — "The Kabugao Almanac".
  *
- * The real place carries the design: a full-bleed, self-hosted photograph of
- * the Apayao river at Barangay Dibagat (public domain, Andrew Garnett /
- * Wikimedia Commons) fills the first viewport, with the header over it, an
- * integrated search that opens the site-wide overlay, and one Emergency 911
- * action in the header. Below the hero, one unframed task strip; then a place
- * band that pairs the copy with the live OpenStreetMap map of all 21 barangays.
+ * Round 1 kept the old hero and Robin could not see a revamp. This composition
+ * is deliberately unmistakable: an edition masthead, the place name set at
+ * poster scale across the Dibagat River photograph, a data rail of real
+ * figures, then numbered almanac sections (01–06) alternating sand, navy and
+ * white. Only Robin's logo is retained from the old design; the bespoke
+ * hand-drawn icons carry the wayfinding at large size.
  */
 
 const HERO_WIDTHS = [480, 640, 960, 1280] as const;
@@ -26,27 +30,27 @@ const heroSrcSet = (ext: string) =>
   HERO_WIDTHS.map((w) => `/hero/dibagat-river-${w}.${ext} ${w}w`).join(", ");
 
 const FEATURE_WORK = PUBLIC_WORKS_PROJECTS.find((project) => project.officialRef === "23PB0014")!;
-const MINI_LINE = POPULATION_OBSERVATIONS.map((observation, index) => `${12 + (index / (POPULATION_OBSERVATIONS.length - 1)) * 616},${90 - (observation.population / 18000) * 80}`).join(" ");
+const MINI_LINE = POPULATION_OBSERVATIONS.map(
+  (observation, index) =>
+    `${12 + (index / (POPULATION_OBSERVATIONS.length - 1)) * 616},${150 - (observation.population / 18000) * 132}`,
+).join(" ");
+const FIRST_COUNT = POPULATION_OBSERVATIONS[0];
+const LAST_COUNT = POPULATION_OBSERVATIONS.at(-1)!;
+const LARGEST = [...BARANGAYS].sort((a, b) => b.population - a.population).slice(0, 5);
+const SMALLEST = [...BARANGAYS].sort((a, b) => a.population - b.population)[0];
 
-const TASKS = [
-  { to: "/government/barangays", label: "Barangays", sub: `All ${BARANGAYS.length}, on the map`, icon: "pin" },
-  { to: "/government/officials", label: "Officials", sub: `Your ${OFFICIALS_TERM} leaders`, icon: "people" },
-  { to: "/emergency", label: "Hotlines", sub: `911 and ${HOTLINES.length} local offices`, icon: "phone" },
-  { to: "/statistics", label: "Statistics", sub: "2024 snapshot: 16,425 residents", icon: "chart" },
+const PATHWAYS = [
+  { to: "/services", icon: DocumentIcon, label: "Services", sub: "Permits, certificates, deadlines — and where to transact online" },
+  { to: "/government/barangays", icon: RidgeIcon, label: "Barangays", sub: `All ${BARANGAYS.length} on the map, with population and directions` },
+  { to: "/government/officials", icon: BallotIcon, label: "Officials", sub: `Mayor, vice mayor and Sangguniang Bayan, ${OFFICIALS_TERM}` },
+  { to: "/emergency", icon: HotlineIcon, label: "Hotlines", sub: `911 first, then ${HOTLINES.length} local offices with +63 dialling` },
+  { to: "/statistics", icon: CountIcon, label: "Statistics", sub: "Nine official counts, 1960 to 2024, each with its source" },
+  { to: "/schools", icon: SchoolIcon, label: "Schools", sub: "40 schools and 3,699 learners, DepEd SY 2024–25" },
 ] as const;
-
-function TaskIcon({ name }: { name: string }) {
-  if (name === "pin") return <RidgeIcon />;
-  if (name === "people") return <ResidentIcon />;
-  if (name === "phone") return <HotlineIcon />;
-  return <CountIcon />;
-}
-
 
 const AUDIENCES = [
   {
-    title: "Residents",
-    icon: ResidentIcon,
+    title: "Residents", icon: ResidentIcon,
     body: "Hotlines, barangay pages and the services you need from the municipal government.",
     links: [
       { to: "/services", label: "Services guide" },
@@ -55,8 +59,7 @@ const AUDIENCES = [
     ],
   },
   {
-    title: "Business",
-    icon: BusinessIcon,
+    title: "Business", icon: BusinessIcon,
     body: "Permits, taxes and the deadlines that come with them — and where to transact online.",
     links: [
       { to: "/services", label: "Business permits and taxes" },
@@ -64,8 +67,7 @@ const AUDIENCES = [
     ],
   },
   {
-    title: "Visitors",
-    icon: VisitorIcon,
+    title: "Visitors", icon: VisitorIcon,
     body: "Rivers, highlands and Isnag heritage — what to see and how to visit responsibly.",
     links: [
       { to: "/explore", label: "Explore Kabugao" },
@@ -73,8 +75,7 @@ const AUDIENCES = [
     ],
   },
   {
-    title: "Family abroad",
-    icon: FamilyAbroadIcon,
+    title: "Family abroad", icon: FamilyAbroadIcon,
     body: "For Kabugao families overseas: numbers that dial from abroad and records you can check from anywhere.",
     links: [
       { to: "/emergency", label: "Hotlines with +63 dialling" },
@@ -84,119 +85,185 @@ const AUDIENCES = [
   },
 ] as const;
 
+function SectionHead({ no, kicker, title, id }: { no: string; kicker: string; title: string; id: string }) {
+  return (
+    <div className="r2-head">
+      <span className="r2-head__no" aria-hidden="true">{no}</span>
+      <div>
+        <p className="r2-head__kicker">{kicker}</p>
+        <h2 id={id} className="r2-head__title">{title}</h2>
+      </div>
+    </div>
+  );
+}
+
 export function HomePage() {
   return (
     <>
-      <section className="kv-hero" aria-labelledby="home-title">
-        <picture>
-          <source type="image/avif" srcSet={heroSrcSet("avif")} sizes="100vw" />
-          <source type="image/webp" srcSet={heroSrcSet("webp")} sizes="100vw" />
-          <img
-            className="kv-hero__img"
-            src="/hero/dibagat-river-1280.jpg"
-            srcSet={heroSrcSet("jpg")}
-            sizes="100vw"
-            width="1280"
-            height="950"
-            fetchPriority="high"
-            alt="The Apayao river winding between forested Cordillera mountains at Barangay Dibagat, Kabugao"
-          />
-        </picture>
-        <div className="kv-hero__scrim" aria-hidden="true" />
-        <div className="shell kv-hero__inner">
-          <p className="kv-hero__eyebrow">Kabugao · Apayao</p>
-          <h1 id="home-title" className="kv-hero__title">
-            Know your Kabugao.
-          </h1>
-          <p className="kv-hero__sub">
-            Public information for Kabugao, Apayao — its {BARANGAYS.length} barangays, elected officials, and
-            emergency numbers, each traced to its source.
-          </p>
-          <SearchTrigger className="kv-hero__search" ariaLabel="Search BetterKabugao">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-              <path d="M10 2a8 8 0 1 1-4.9 14.3l-3.4 3.4-1.4-1.4 3.4-3.4A8 8 0 0 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z" />
-            </svg>
-            <span className="kv-hero__search-text">Search a barangay, an official, a hotline…</span>
-            <kbd className="kv-hero__search-key">/</kbd>
-          </SearchTrigger>
+      {/* ---------- Masthead + poster hero ---------- */}
+      <section className="r2-hero" aria-labelledby="home-title">
+        <div className="r2-hero__photo">
+          <picture>
+            <source type="image/avif" srcSet={heroSrcSet("avif")} sizes="100vw" />
+            <source type="image/webp" srcSet={heroSrcSet("webp")} sizes="100vw" />
+            <img
+              className="r2-hero__img"
+              src="/hero/dibagat-river-1280.jpg"
+              srcSet={heroSrcSet("jpg")}
+              sizes="100vw"
+              width="1280"
+              height="950"
+              fetchPriority="high"
+              alt="The Apayao river winding between forested Cordillera mountains at Barangay Dibagat, Kabugao"
+            />
+          </picture>
+          <div className="r2-hero__scrim" aria-hidden="true" />
         </div>
-        <span className="kv-hero__cue" aria-hidden="true">
-          Explore
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true" focusable="false">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </span>
+
+        <div className="shell r2-hero__inner">
+          <div className="r2-edition">
+            <span>An independent civic almanac</span>
+            <span className="r2-edition__mid">Apayao · Cordillera Administrative Region</span>
+            <span>Vol. 1 — kept by a concerned citizen</span>
+          </div>
+          <p className="r2-hero__place" aria-hidden="true">KABUGAO</p>
+          <h1 id="home-title" className="r2-hero__title">Know your Kabugao.</h1>
+          <div className="r2-hero__row">
+            <p className="r2-hero__sub">
+              {BARANGAYS.length} barangays, {BARANGAY_POPULATION_TOTAL.toLocaleString("en-PH")} neighbours,
+              one river system — and every public figure on this site traced to its official source.
+            </p>
+            <SearchTrigger className="r2-hero__search" ariaLabel="Search BetterKabugao">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M10 2a8 8 0 1 1-4.9 14.3l-3.4 3.4-1.4-1.4 3.4-3.4A8 8 0 0 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z" />
+              </svg>
+              <span className="r2-hero__search-text">Search a barangay, an official, a hotline…</span>
+              <kbd className="r2-hero__search-key">/</kbd>
+            </SearchTrigger>
+          </div>
+          <p className="r2-hero__credit">Photograph: Dibagat River, Kabugao — Andrew Garnett / Wikimedia Commons, public domain.</p>
+        </div>
+
+        <div className="r2-rail">
+          <div className="shell r2-rail__inner">
+            <div className="r2-rail__fig"><strong>{BARANGAY_POPULATION_TOTAL.toLocaleString("en-PH")}</strong><span>residents · {BARANGAY_CENSUS}</span></div>
+            <div className="r2-rail__fig"><strong>{BARANGAYS.length}</strong><span>barangays, each with its own page</span></div>
+            <div className="r2-rail__fig"><strong>{KABUGAO.areaLabel}</strong><span>of Cordillera highland</span></div>
+            <div className="r2-rail__fig"><strong>911</strong><span>first, always — then local offices</span></div>
+            <p className="r2-rail__note">Not the official website of the Municipality of Kabugao. Independent and volunteer-run.</p>
+          </div>
+        </div>
       </section>
 
       <TodayStrip />
 
-      <section className="kv-index" aria-labelledby="index-title">
+      {/* ---------- 01 Pathways ---------- */}
+      <section className="r2-sec r2-sec--white" aria-labelledby="pathways-title">
         <div className="shell">
-          <div className="kv-index__head">
-            <p>What you can find here</p>
-            <h2 id="index-title">Start with what you need.</h2>
-          </div>
-          <nav className="kv-desk" aria-label="What you can find here">
-            <div className="kv-desk__inner">
-              {TASKS.map((task) => (
-                <Link className="kv-desk__item" to={task.to} key={task.to}>
-                  <span className="kv-desk__ic">
-                    <TaskIcon name={task.icon} />
-                  </span>
-                  <span className="kv-desk__text">
-                    <span className="kv-desk__label">{task.label}</span>
-                    <span className="kv-desk__sub">{task.sub}</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
+          <SectionHead no="01" kicker="Start here" title="What do you need today?" id="pathways-title" />
+          <nav className="r2-paths" aria-label="Main sections">
+            {PATHWAYS.map((path, i) => (
+              <Link className="r2-path" to={path.to} key={path.to}>
+                <span className="r2-path__no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <path.icon className="r2-path__icon" />
+                <span className="r2-path__text">
+                  <span className="r2-path__label">{path.label}</span>
+                  <span className="r2-path__sub">{path.sub}</span>
+                </span>
+                <span className="r2-path__arrow" aria-hidden="true">→</span>
+              </Link>
+            ))}
           </nav>
         </div>
       </section>
 
-      <section className="fieldbook-home" aria-labelledby="fieldbook-home-title">
+      {/* ---------- 02 Barangays ---------- */}
+      <section className="r2-sec r2-sec--sand" aria-labelledby="barangays-title">
         <div className="shell">
-          <p className="fieldbook-eyebrow">Kabugao / the records behind the place</p>
-          <h2 id="fieldbook-home-title">Know the place. Check the record.</h2>
-          <div className="fieldbook-home__spread" role="region" aria-label="The records behind the place">
-            <article className="fieldbook-home__population">
-              <div className="fieldbook-home__meta"><p className="fieldbook-eyebrow">Population / 2024 POPCEN</p><span>PSA OpenSTAT · updated 12 Aug 2026</span></div>
-              <h3>Nine times Kabugao was counted.</h3>
-              <strong className="fieldbook-home__number">16,425</strong>
-              <p>people in 2024 · source: PSA OpenSTAT</p>
-              <svg className="fieldbook-home__line" viewBox="0 0 640 100" aria-hidden="true" focusable="false"><polyline points={MINI_LINE} /><circle cx="628" cy={90 - (POPULATION_OBSERVATIONS.at(-1)!.population / 18000) * 80} r="5" fill="#ffb900" /></svg>
-              <div className="fieldbook-home__links"><Link to="/statistics">Explore the nine verified counts ↗</Link><a href={KABUGAO_2024_SNAPSHOT_SOURCES[0].openStat} target="_blank" rel="noreferrer">Open PSA OpenSTAT ↗</a></div>
-            </article>
-            <article className="fieldbook-home__works">
-              <p className="fieldbook-eyebrow">Public Works Watch</p>
-              <h3>Inspect the work on record.</h3>
-              <p className="fieldbook-home__works-count"><strong>13</strong> selected records</p>
-              <div className="fieldbook-home__example"><strong>{FEATURE_WORK.officialRef} · Badduat</strong><p>Completed as reported 7 Dec 2023 · published amount type unavailable</p><a href={FEATURE_WORK.officialUrl} target="_blank" rel="noreferrer">Open official DPWH source ↗</a></div>
-              <Link className="fieldbook-home__works-route" to="/projects">Open Public Works Watch ↗</Link>
-            </article>
+          <SectionHead no="02" kicker="The place" title="Twenty-one barangays, one municipality." id="barangays-title" />
+          <div className="r2-place">
+            <div className="r2-place__index">
+              <p className="r2-place__lede">
+                From Poblacion&rsquo;s {LARGEST[0].population.toLocaleString("en-PH")} residents to{" "}
+                {SMALLEST.name}&rsquo;s {SMALLEST.population.toLocaleString("en-PH")}, every barangay gets the
+                same page: population, PSGC code, schools, nearest neighbours and directions.
+              </p>
+              <ol className="r2-index">
+                {BARANGAYS.map((b, i) => (
+                  <li key={b.slug}>
+                    <Link to={`/government/barangays/${b.slug}`}>
+                      <span className="r2-index__no">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="r2-index__name">{b.name}</span>
+                      <span className="r2-index__pop">{b.population.toLocaleString("en-PH")}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+              <p className="r2-source">Population: {BARANGAY_CENSUS}, Philippine Statistics Authority. The 21 figures sum to the municipal total.</p>
+            </div>
+            <div className="r2-place__map">
+              <MapView slugs={BARANGAYS.map((b) => b.slug)} height="tall" label={`Map of all ${BARANGAYS.length} barangays of Kabugao`} />
+              <p className="r2-source">Map data © OpenStreetMap contributors (ODbL).</p>
+            </div>
           </div>
-          <p className="fieldbook-home__note">Source-reported project status is historical evidence, not a live completion check. Every record links to its official source.</p>
         </div>
       </section>
 
-      
-      <section className="audience" aria-labelledby="audience-title">
+      {/* ---------- 03 The count ---------- */}
+      <section className="r2-sec r2-sec--navy" aria-labelledby="count-title">
         <div className="shell">
-          <div className="kv-index__head">
-            <p>Whoever you are</p>
-            <h2 id="audience-title">Find your way in.</h2>
+          <SectionHead no="03" kicker="The count" title="Nine times Kabugao was counted." id="count-title" />
+          <div className="r2-count">
+            <div className="r2-count__big">
+              <strong>{LAST_COUNT.population.toLocaleString("en-PH")}</strong>
+              <span>people in {LAST_COUNT.year} · PSA OpenSTAT</span>
+              <p>
+                In {FIRST_COUNT.year} the count was {FIRST_COUNT.population.toLocaleString("en-PH")}. We publish
+                only the nine official observations we can trace — no estimates, no projections.
+              </p>
+              <div className="r2-count__links">
+                <Link to="/statistics">Explore the nine verified counts →</Link>
+                <a href={KABUGAO_2024_SNAPSHOT_SOURCES[0].openStat} target="_blank" rel="noreferrer">Open PSA OpenSTAT ↗</a>
+              </div>
+            </div>
+            <figure className="r2-count__chart">
+              <svg viewBox="0 0 640 170" aria-hidden="true" focusable="false">
+                <polyline points={MINI_LINE} fill="none" stroke="#ffb900" strokeWidth="3" strokeLinejoin="round" />
+                <circle cx="628" cy={150 - (LAST_COUNT.population / 18000) * 132} r="6" fill="#ffb900" />
+              </svg>
+              <figcaption>
+                <span>{FIRST_COUNT.year} · {FIRST_COUNT.population.toLocaleString("en-PH")}</span>
+                <span>{LAST_COUNT.year} · {LAST_COUNT.population.toLocaleString("en-PH")}</span>
+              </figcaption>
+            </figure>
           </div>
-          <div className="audience__grid">
-            {AUDIENCES.map((audience) => (
-              <article className="audience__card" key={audience.title}>
-                <audience.icon className="audience__icon" />
+          <div className="r2-works">
+            <RiverIcon className="r2-works__icon" />
+            <div>
+              <h3>Public Works Watch — {PUBLIC_WORKS_PROJECTS.length} records on file</h3>
+              <p>
+                Example: {FEATURE_WORK.officialRef} · Badduat, completed as reported 7 Dec 2023. Status is
+                source-reported history, not a live completion check. Every record links to its official source.
+              </p>
+            </div>
+            <Link className="r2-works__link" to="/projects">Inspect the work →</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 04 Whoever you are ---------- */}
+      <section className="r2-sec r2-sec--white" aria-labelledby="audience-title">
+        <div className="shell">
+          <SectionHead no="04" kicker="Whoever you are" title="Find your way in." id="audience-title" />
+          <div className="r2-aud">
+            {AUDIENCES.map((audience, i) => (
+              <article className={`r2-aud__card${i === 0 ? " r2-aud__card--lead" : ""}`} key={audience.title}>
+                <audience.icon className="r2-aud__icon" />
                 <h3>{audience.title}</h3>
                 <p>{audience.body}</p>
-                <ul className="audience__links">
+                <ul>
                   {audience.links.map((link) => (
-                    <li key={link.label}>
-                      <Link to={link.to}>{link.label} →</Link>
-                    </li>
+                    <li key={link.label}><Link to={link.to}>{link.label} →</Link></li>
                   ))}
                 </ul>
               </article>
@@ -205,44 +272,56 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="kv-place" aria-labelledby="place-title">
-        <div className="shell kv-place__inner">
-          <div className="kv-place__text">
-            <h2 id="place-title" className="kv-place__title">
-              Explore Kabugao&rsquo;s {BARANGAYS.length} barangays.
-            </h2>
-            <p className="kv-place__lede">
-              Find population, location, directions, and source details for every barangay.
-            </p>
-            <dl className="kv-place__figs">
-              <div className="kv-place__fig">
-                <dt>Barangays</dt>
-                <dd>{BARANGAYS.length}</dd>
-              </div>
-              <div className="kv-place__fig">
-                <dt>Residents</dt>
-                <dd>{BARANGAY_POPULATION_TOTAL.toLocaleString("en-PH")}</dd>
-              </div>
-              <div className="kv-place__fig">
-                <dt>Land area</dt>
-                <dd>{KABUGAO.areaLabel}</dd>
-              </div>
-            </dl>
-            <Link className="btn btn--solid kv-place__link" to="/government/barangays">
-              Explore the barangays →
-            </Link>
-            <p className="kv-place__source">
-              Population: {BARANGAY_CENSUS} (Philippine Statistics Authority). Photograph: Dibagat River,
-              Kabugao — Andrew Garnett / Wikimedia Commons, Public Domain. Map data &copy; OpenStreetMap
-              contributors (ODbL).
-            </p>
+      {/* ---------- 05 Who governs ---------- */}
+      <section className="r2-sec r2-sec--sand" aria-labelledby="officials-title">
+        <div className="shell">
+          <SectionHead no="05" kicker={`Elected ${OFFICIALS_TERM}`} title="Who governs Kabugao." id="officials-title" />
+          <div className="r2-gov">
+            {EXECUTIVE.map((official) => (
+              <article className="r2-gov__exec" key={official.name}>
+                <SunriseIcon className="r2-gov__icon" />
+                <p>{official.position}</p>
+                <h3>{official.name}</h3>
+              </article>
+            ))}
+            <div className="r2-gov__sb">
+              <p className="r2-gov__sb-label">Sangguniang Bayan</p>
+              <ul>
+                {SANGGUNIAN.map((official) => <li key={official.name}>{official.name}</li>)}
+              </ul>
+            </div>
           </div>
-          <div className="kv-place__map">
-            <MapView
-              slugs={BARANGAYS.map((b) => b.slug)}
-              height="tall"
-              label={`Map of all ${BARANGAYS.length} barangays of Kabugao`}
-            />
+          <p className="r2-source">
+            Source: the municipality&rsquo;s DICT eLGU platform.{" "}
+            <Link to="/government/officials">Full officials page →</Link>{" "}
+            <Link to="/elections">How the 2025 vote went →</Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- 06 Keep / emergency ---------- */}
+      <section className="r2-sec r2-sec--white" aria-labelledby="keep-title">
+        <div className="shell">
+          <SectionHead no="06" kicker="Keep this page" title="Numbers, deadlines, downloads." id="keep-title" />
+          <div className="r2-keep">
+            <Link className="r2-keep__card r2-keep__card--alert" to="/emergency">
+              <HotlineIcon className="r2-keep__icon" />
+              <h3>Emergency: call 911 first</h3>
+              <p>Then {HOTLINES.length} local offices, published by the municipality, in +63 form so family abroad can dial.</p>
+              <span>All hotlines →</span>
+            </Link>
+            <Link className="r2-keep__card" to="/services">
+              <CalendarIcon className="r2-keep__icon" />
+              <h3>Deadlines that cost money if missed</h3>
+              <p>Business permit renewal, real property tax quarters, cedula — the statutory calendar in one place.</p>
+              <span>Services and deadlines →</span>
+            </Link>
+            <Link className="r2-keep__card" to="/open-data">
+              <DownloadIcon className="r2-keep__icon" />
+              <h3>Take the data with you</h3>
+              <p>Barangay populations and the nine counts as CSV and JSON, generated from the same records this site publishes.</p>
+              <span>Open data →</span>
+            </Link>
           </div>
         </div>
       </section>

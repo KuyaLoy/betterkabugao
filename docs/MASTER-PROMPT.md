@@ -292,3 +292,20 @@ Cost figures live on /about only, never in the global footer.
 - [ ] Every new figure sourced + dated; no banned phrases; peso rule kept
 - [ ] Keyboard path works; focus visible; reduced-motion respected
 - [ ] Docs updated (START-HERE, CONTEXT, session recap, active-task)
+
+## Round 2 — The Kabugao Almanac (2026-12-16, Robin's direction)
+
+Robin reviewed round 1 staging and rejected its subtlety: retain only the
+logo; not even 1% should look like the original; from scratch if possible.
+Round 2 therefore rebuilt the visual design: edition masthead, KABUGAO set at
+poster scale across the Dibagat photograph, data rail, numbered almanac
+sections 01–06 alternating paper/sand/navy, index-row pathways with large
+bespoke icons, typographic barangay index beside the map, oversized count
+with gold chart, asymmetric audience grid, catalogue-plate interior headers,
+flat square cards, ONS-style tables. Palette extended from the place
+(river teal, forest, sand, clay) with navy/gold as civic anchor.
+References: GOV.UK summary lists/hairlines, City of Champaign magazine-cover
+confidence, Helsinki/Ghent template discipline, Economist/FT chart anatomy,
+Our World in Data provenance footers, ONS tables, V&A catalogue records.
+Hard gates unchanged: no AI look, official sources, disclaimer, CSP,
+WCAG AA, reduced motion, prerender, tests green, bespoke SVG icons only.

@@ -86,25 +86,23 @@ describe("home page", () => {
     renderAt("/");
     const statistics = screen.getByRole("link", { name: /Statistics/i });
     expect(statistics).toHaveAttribute("href", "/statistics");
-    expect(within(statistics).getByText("2024 snapshot: 16,425 residents")).toBeInTheDocument();
+    expect(within(statistics).getByText(/Nine official counts, 1960 to 2024/)).toBeInTheDocument();
   });
 
-  it("presents two source-backed civic fieldbook doorways", () => {
+  // Round 2 almanac: same source-backed doorways, new composition (Robin:
+  // retain only the logo, nothing should look like the original).
+  it("presents source-backed count and works doorways", () => {
     renderAt("/");
-    const spread = screen.getByRole("region", { name: /The records behind the place/i });
-    expect(within(spread).getAllByRole("article")).toHaveLength(2);
-    expect(within(spread).getByRole("link", { name: /Explore the nine verified counts/i })).toHaveAttribute("href", "/statistics");
-    expect(within(spread).getByRole("link", { name: /Open Public Works Watch/i })).toHaveAttribute("href", "/projects");
-    expect(within(spread).getByRole("link", { name: /Open PSA OpenSTAT/i })).toHaveAttribute("href", KABUGAO_2024_SNAPSHOT_SOURCES[0].openStat);
-    expect(within(spread).getByRole("link", { name: /Open official DPWH source/i })).toHaveAttribute("href", expect.stringContaining("arcgis"));
+    expect(screen.getByRole("link", { name: /Explore the nine verified counts/i })).toHaveAttribute("href", "/statistics");
+    expect(screen.getByRole("link", { name: /Inspect the work/i })).toHaveAttribute("href", "/projects");
+    expect(screen.getByRole("link", { name: /Open PSA OpenSTAT/i })).toHaveAttribute("href", KABUGAO_2024_SNAPSHOT_SOURCES[0].openStat);
   });
 
   it("keeps the homepage preview focused on a single dated works example", () => {
     renderAt("/");
-    const spread = screen.getByRole("region", { name: /The records behind the place/i });
-    expect(within(spread).getByText(/23PB0014/)).toBeInTheDocument();
-    expect(within(spread).getByText(/Completed as reported 7 Dec 2023/i)).toBeInTheDocument();
-    expect(within(spread).getByText(/amount type unavailable/i)).toBeInTheDocument();
+    expect(screen.getByText(/23PB0014/)).toBeInTheDocument();
+    expect(screen.getByText(/completed as reported 7 Dec 2023/i)).toBeInTheDocument();
+    expect(screen.getByText(/not a live completion check/i)).toBeInTheDocument();
   });
 });
 
