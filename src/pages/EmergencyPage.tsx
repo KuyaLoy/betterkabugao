@@ -21,7 +21,7 @@ export function EmergencyPage() {
   return (
     <>
       <PageHeader
-        variant="hero"
+        variant="kv"
         eyebrow="Emergency"
         title="Emergency hotlines for Kabugao"
         description="The numbers the Municipality of Kabugao published for emergencies, written so they dial from anywhere — including from abroad, for a relative at home."

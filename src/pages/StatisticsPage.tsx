@@ -233,6 +233,55 @@ export function StatisticsPage() {
           </div>
         </div>
       </section>
+
+      <section className="section" aria-labelledby="indicators-title">
+        <div className="shell">
+          <h2 id="indicators-title">More dated indicators</h2>
+          <p className="section__body">
+            Each figure carries its period and source. Nothing here is estimated or projected.
+          </p>
+          <div className="directory-list">
+            <article className="directory-item">
+              <h3>Registered voters — 12,081</h3>
+              <p>2025 national and local elections, across 27 clustered precincts.</p>
+              <p className="directory-item__meta">
+                Source: COMELEC data via{" "}
+                <a href="https://halalanresults.abs-cbn.com/local/apayao/kabugao" target="_blank" rel="noreferrer">
+                  ABS-CBN Halalan
+                  <span aria-hidden="true"> ↗</span>
+                </a>{" "}
+                · <Link to="/elections">2025 elections archive</Link>
+              </p>
+            </article>
+            <article className="directory-item">
+              <h3>Schools and learners — 40 schools, 3,699 learners</h3>
+              <p>School year 2024–25: 38 public and 2 private schools.</p>
+              <p className="directory-item__meta">
+                Source: DepEd data via{" "}
+                <a href="https://www.teacherph.com/schools/apayao/kabugao-capital" target="_blank" rel="noreferrer">
+                  TeacherPH mirror
+                  <span aria-hidden="true"> ↗</span>
+                </a>{" "}
+                · <Link to="/schools">Schools directory</Link>
+              </p>
+            </article>
+            <article className="directory-item">
+              <h3>Land area — 935.12 km²</h3>
+              <p>21 barangays in the Cordillera highlands of Apayao.</p>
+              <p className="directory-item__meta">
+                Source: PSA PSGC record · <Link to="/government/barangays">Barangay directory</Link>
+              </p>
+            </article>
+            <article className="directory-item">
+              <h3>Income class — 1st class</h3>
+              <p>Municipal income classification for Kabugao.</p>
+              <p className="directory-item__meta">
+                Source: Department of Finance Order 074.2024
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

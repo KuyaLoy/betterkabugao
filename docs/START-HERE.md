@@ -15,6 +15,16 @@ its docs/CSS cleanup landed at `657fbb2`).
 Update this file at the end of every session — see
 [§11](#11-before-you-finish-a-session).
 
+> **CURRENT STATUS OVERRIDE — 16 December 2026:** Robin authorized a broad
+> revamp on local branch `revamp/2026-12-16-dos` (from `main` `c3d9448`):
+> unified kv interior design, Today strip, audience guide, services
+> directory, FOI explainer, explore guide, `/open-data`, `/elections`,
+> `/schools`, dated statistics indicators, and `docs/MASTER-PROMPT.md`.
+> 38 prerendered pages; gates green on Node 24 (pinned is 22 — re-verify).
+> NOT pushed, NOT merged; awaiting Robin/Codex review and staging preview.
+> Budget/flood/COA expansion remains deferred. Recap:
+> `docs/sessions/2026-12-16-revamp-dos.md`.
+
 > **CURRENT STATUS OVERRIDE — 13 September 2026:** `main` is currently at
 > `16532fe` (`Merge Kabugao in View rebuild...`), fetched from `origin/main`
 > on this date. The Kabugao in View rebuild is now merged into `main`; older

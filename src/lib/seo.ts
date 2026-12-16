@@ -30,6 +30,9 @@ const SEGMENT_LABELS: Record<string, string> = {
   "/transparency": "Transparency",
   "/explore": "Explore Kabugao",
   "/services": "Services",
+  "/elections": "Elections",
+  "/schools": "Schools",
+  "/open-data": "Open data",
   "/about": "About",
   "/search": "Search",
   "/sitemap": "Sitemap",
@@ -84,6 +87,21 @@ const STATIC_META: Record<string, { title: string; description: string }> = {
     title: "Services and public information",
     description:
       "Plain-language guides to municipal services in Kabugao — certificates, permits, offices and contacts. In preparation.",
+  },
+  "/elections": {
+    title: "Kabugao 2025 election results",
+    description:
+      "Registered voters, turnout and mayoral and vice-mayoral results for Kabugao, Apayao in the 12 May 2025 elections, from COMELEC data via labelled media mirrors.",
+  },
+  "/schools": {
+    title: "Schools in Kabugao, Apayao",
+    description:
+      "Schools mapped in Kabugao's barangays and the Department of Education summary: 40 schools and 3,699 learners in school year 2024-25.",
+  },
+  "/open-data": {
+    title: "Open data downloads for Kabugao",
+    description:
+      "Download the data published on BetterKabugao — the 21 barangays with PSGC codes and 2024 POPCEN population, and official population observations from 1960 to 2024 — as CSV and JSON.",
   },
   "/about": {
     title: "About BetterKabugao",
@@ -159,6 +177,9 @@ export const ALL_PATHS: readonly string[] = [
   "/transparency",
   "/explore",
   "/services",
+  "/elections",
+  "/schools",
+  "/open-data",
   "/about",
   "/search",
   "/sitemap",
@@ -202,6 +223,9 @@ const SITEMAP_LABELS: Record<string, string> = {
   "/projects": "Public Works Watch",
   "/explore": "Explore Kabugao",
   "/services": "Services",
+  "/elections": "2025 elections",
+  "/schools": "Schools",
+  "/open-data": "Open data downloads",
   "/about": "About this project",
   "/search": "Search",
   "/sitemap": "Sitemap",
@@ -219,11 +243,11 @@ const GROUP_ORDER: ReadonlyArray<{
     title: "Government",
     // /transparency sits here because the /government hub is the page that
     // links to it, alongside officials and barangays.
-    paths: ["/government", "/government/officials", "/government/barangays", "/transparency"],
+    paths: ["/government", "/government/officials", "/government/barangays", "/elections", "/transparency"],
   },
   { id: "barangays", title: "Barangays", barangays: true },
   { id: "safety", title: "Safety", paths: ["/emergency"] },
-  { id: "explore", title: "Explore and services", paths: ["/explore", "/services"] },
+  { id: "explore", title: "Explore and services", paths: ["/explore", "/services", "/schools", "/open-data"] },
   { id: "project", title: "Project and meta", paths: ["/about", "/sitemap"] },
 ];
 

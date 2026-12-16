@@ -14,10 +14,9 @@ type PageHeaderProps = {
   /** Counts or status pills under the description. */
   badges?: ReactNode;
   /**
-   * "hero"/"compact" are the original interior headers. "kv" is the additive
-   * "Kabugao in View" interior header (solid navy, gold-rule eyebrow, kv type)
-   * used by the Government hub and Officials in Checkpoint 2A — same markup,
-   * one extra modifier class, so the existing variants stay unchanged.
+   * "kv" is the site-wide interior header (solid navy, gold-rule eyebrow),
+   * unified across every interior page in the 2026-12-16 revamp. "hero" and
+   * "compact" remain defined for compatibility but are no longer used.
    */
   variant?: "hero" | "compact" | "kv";
 };
@@ -54,7 +53,7 @@ export function PageHeader({
   breadcrumbs,
   actions,
   badges,
-  variant = "compact",
+  variant = "kv",
 }: PageHeaderProps) {
   return (
     <div className={`page-head page-head--${variant}`}>

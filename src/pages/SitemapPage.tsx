@@ -18,7 +18,7 @@ export function SitemapPage() {
   return (
     <>
       <PageHeader
-        variant="hero"
+        variant="kv"
         eyebrow="Sitemap"
         title="Every page on this site"
         description="Grouped so it can be scanned. The 21 barangays are listed one by one, so nothing here is reachable only through a search box or a filter."

@@ -1,0 +1,218 @@
+{
+  "dataset": "Kabugao barangays",
+  "municipality_psgc": "1408104000",
+  "population_source": "2024 POPCEN, Philippine Statistics Authority",
+  "coordinates_source": "OpenStreetMap place nodes (ODbL)",
+  "barangays": [
+    {
+      "name": "Poblacion",
+      "slug": "poblacion",
+      "psgc": "1408104020",
+      "population_2024_popcen": 2724,
+      "latitude": 18.024501,
+      "longitude": 121.184501,
+      "place": "quarter",
+      "former_name": ""
+    },
+    {
+      "name": "Lenneng",
+      "slug": "lenneng",
+      "psgc": "1408104011",
+      "population_2024_popcen": 2709,
+      "latitude": 17.921689,
+      "longitude": 121.215338,
+      "place": "village",
+      "former_name": "Liyyeng"
+    },
+    {
+      "name": "Badduat",
+      "slug": "badduat",
+      "psgc": "1408104001",
+      "population_2024_popcen": 1087,
+      "latitude": 17.976247,
+      "longitude": 121.20372,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Luttuacan",
+      "slug": "luttuacan",
+      "psgc": "1408104013",
+      "population_2024_popcen": 1070,
+      "latitude": 17.990769,
+      "longitude": 121.205133,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Madatag",
+      "slug": "madatag",
+      "psgc": "1408104014",
+      "population_2024_popcen": 916,
+      "latitude": 18.047318,
+      "longitude": 121.116646,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Musimut",
+      "slug": "musimut",
+      "psgc": "1408104018",
+      "population_2024_popcen": 846,
+      "latitude": 18.03135,
+      "longitude": 121.112363,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Dibagat",
+      "slug": "dibagat",
+      "psgc": "1408104006",
+      "population_2024_popcen": 701,
+      "latitude": 18.081976,
+      "longitude": 121.093993,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Lucab",
+      "slug": "lucab",
+      "psgc": "1408104012",
+      "population_2024_popcen": 652,
+      "latitude": 18.030193,
+      "longitude": 121.132322,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Cabetayan",
+      "slug": "cabetayan",
+      "psgc": "1408104007",
+      "population_2024_popcen": 622,
+      "latitude": 17.999545,
+      "longitude": 121.174122,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Karagawan",
+      "slug": "karagawan",
+      "psgc": "1408104008",
+      "population_2024_popcen": 612,
+      "latitude": 17.917617,
+      "longitude": 121.15954,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Madduang",
+      "slug": "madduang",
+      "psgc": "1408104015",
+      "population_2024_popcen": 603,
+      "latitude": 18.01396,
+      "longitude": 121.130119,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Bulu",
+      "slug": "bulu",
+      "psgc": "1408104004",
+      "population_2024_popcen": 573,
+      "latitude": 18.043478,
+      "longitude": 121.220774,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Dagara",
+      "slug": "dagara",
+      "psgc": "1408104005",
+      "population_2024_popcen": 528,
+      "latitude": 17.925754,
+      "longitude": 121.089301,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Kumao",
+      "slug": "kumao",
+      "psgc": "1408104009",
+      "population_2024_popcen": 513,
+      "latitude": 18.085355,
+      "longitude": 121.16252,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Laco",
+      "slug": "laco",
+      "psgc": "1408104010",
+      "population_2024_popcen": 487,
+      "latitude": 18.039553,
+      "longitude": 121.174245,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Baliwanan",
+      "slug": "baliwanan",
+      "psgc": "1408104002",
+      "population_2024_popcen": 439,
+      "latitude": 18.130155,
+      "longitude": 121.139565,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Maragat",
+      "slug": "maragat",
+      "psgc": "1408104017",
+      "population_2024_popcen": 418,
+      "latitude": 17.911715,
+      "longitude": 121.066221,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Nagbabalayan",
+      "slug": "nagbabalayan",
+      "psgc": "1408104019",
+      "population_2024_popcen": 374,
+      "latitude": 18.024718,
+      "longitude": 121.154709,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Tuyangan",
+      "slug": "tuyangan",
+      "psgc": "1408104021",
+      "population_2024_popcen": 205,
+      "latitude": 18.106803,
+      "longitude": 121.116589,
+      "place": "hamlet",
+      "former_name": ""
+    },
+    {
+      "name": "Magabta",
+      "slug": "magabta",
+      "psgc": "1408104016",
+      "population_2024_popcen": 187,
+      "latitude": 18.027518,
+      "longitude": 121.198783,
+      "place": "village",
+      "former_name": ""
+    },
+    {
+      "name": "Waga",
+      "slug": "waga",
+      "psgc": "1408104022",
+      "population_2024_popcen": 159,
+      "latitude": 18.065781,
+      "longitude": 121.23166,
+      "place": "hamlet",
+      "former_name": ""
+    }
+  ]
+}

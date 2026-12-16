@@ -1,4 +1,8 @@
-# ACTIVE TASK — Footer cleanup prepared; Checkpoint 2A approved; 2B blocked
+# ACTIVE TASK — Revamp branch awaiting review (2026-12-16)
+
+> **2026-12-16:** `revamp/2026-12-16-dos` ready for Robin/Codex review; not pushed, not merged. See `docs/sessions/2026-12-16-revamp-dos.md` and `docs/MASTER-PROMPT.md`.
+
+# Previous:  Footer cleanup prepared; Checkpoint 2A approved; 2B blocked
 
 > Any session resuming work reads this file first, then
 > `docs/command-center/release-tracker.md`, then the latest file in

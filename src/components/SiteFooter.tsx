@@ -31,7 +31,11 @@ export function SiteFooter() {
         <nav className="footer__col" aria-label="Site">
           <h3>Find</h3>
           <div className="footer__links">
+            <Link to="/services">Services</Link>
             <Link to="/government/barangays">The 21 barangays</Link>
+            <Link to="/statistics">Kabugao in numbers</Link>
+            <Link to="/explore">Explore Kabugao</Link>
+            <Link to="/transparency">Transparency</Link>
             <Link to="/government/officials">Municipal officials</Link>
             <Link to="/emergency">Emergency hotlines</Link>
             <Link to="/about">About &amp; sources</Link>

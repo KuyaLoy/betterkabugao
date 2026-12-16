@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapView } from "../components/MapView";
+import { TodayStrip } from "../components/TodayStrip";
+import { BusinessIcon, CountIcon, FamilyAbroadIcon, HotlineIcon, ResidentIcon, RidgeIcon, VisitorIcon } from "../components/icons";
 import { SearchTrigger } from "../components/SearchOverlay";
 import { KABUGAO } from "../app/site-content";
 import { BARANGAYS, BARANGAY_CENSUS, BARANGAY_POPULATION_TOTAL } from "../data/barangays";
@@ -34,38 +36,53 @@ const TASKS = [
 ] as const;
 
 function TaskIcon({ name }: { name: string }) {
-  const paths: Record<string, React.ReactNode> = {
-    pin: (
-      <>
-        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </>
-    ),
-    people: (
-      <>
-        <circle cx="9" cy="8" r="3.2" />
-        <path d="M3.5 20a5.5 5.5 0 0 1 11 0" />
-        <path d="M16 8h5M18.5 5.5v5" />
-      </>
-    ),
-    phone: <path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />,
-    chart: (
-      <>
-        <path d="M4 19V5M4 19h16" />
-        <path d="m7 15 4-4 3 2 5-6" />
-        <circle cx="7" cy="15" r="1" fill="currentColor" stroke="none" />
-        <circle cx="11" cy="11" r="1" fill="currentColor" stroke="none" />
-        <circle cx="14" cy="13" r="1" fill="currentColor" stroke="none" />
-        <circle cx="19" cy="7" r="1" fill="currentColor" stroke="none" />
-      </>
-    ),
-  };
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
-      {paths[name]}
-    </svg>
-  );
+  if (name === "pin") return <RidgeIcon />;
+  if (name === "people") return <ResidentIcon />;
+  if (name === "phone") return <HotlineIcon />;
+  return <CountIcon />;
 }
+
+
+const AUDIENCES = [
+  {
+    title: "Residents",
+    icon: ResidentIcon,
+    body: "Hotlines, barangay pages and the services you need from the municipal government.",
+    links: [
+      { to: "/services", label: "Services guide" },
+      { to: "/emergency", label: "Emergency hotlines" },
+      { to: "/government/barangays", label: "Your barangay" },
+    ],
+  },
+  {
+    title: "Business",
+    icon: BusinessIcon,
+    body: "Permits, taxes and the deadlines that come with them — and where to transact online.",
+    links: [
+      { to: "/services", label: "Business permits and taxes" },
+      { to: "/transparency", label: "Public records and disclosure" },
+    ],
+  },
+  {
+    title: "Visitors",
+    icon: VisitorIcon,
+    body: "Rivers, highlands and Isnag heritage — what to see and how to visit responsibly.",
+    links: [
+      { to: "/explore", label: "Explore Kabugao" },
+      { to: "/government/barangays", label: "Barangays and directions" },
+    ],
+  },
+  {
+    title: "Family abroad",
+    icon: FamilyAbroadIcon,
+    body: "For Kabugao families overseas: numbers that dial from abroad and records you can check from anywhere.",
+    links: [
+      { to: "/emergency", label: "Hotlines with +63 dialling" },
+      { to: "/statistics", label: "Kabugao in numbers" },
+      { to: "/government/officials", label: "Elected officials" },
+    ],
+  },
+] as const;
 
 export function HomePage() {
   return (
@@ -110,6 +127,8 @@ export function HomePage() {
           </svg>
         </span>
       </section>
+
+      <TodayStrip />
 
       <section className="kv-index" aria-labelledby="index-title">
         <div className="shell">
@@ -157,6 +176,32 @@ export function HomePage() {
             </article>
           </div>
           <p className="fieldbook-home__note">Source-reported project status is historical evidence, not a live completion check. Every record links to its official source.</p>
+        </div>
+      </section>
+
+      
+      <section className="audience" aria-labelledby="audience-title">
+        <div className="shell">
+          <div className="kv-index__head">
+            <p>Whoever you are</p>
+            <h2 id="audience-title">Find your way in.</h2>
+          </div>
+          <div className="audience__grid">
+            {AUDIENCES.map((audience) => (
+              <article className="audience__card" key={audience.title}>
+                <audience.icon className="audience__icon" />
+                <h3>{audience.title}</h3>
+                <p>{audience.body}</p>
+                <ul className="audience__links">
+                  {audience.links.map((link) => (
+                    <li key={link.label}>
+                      <Link to={link.to}>{link.label} →</Link>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

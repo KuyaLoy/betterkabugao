@@ -17,8 +17,10 @@ import { SearchTrigger } from "./SearchOverlay";
  * behind a disclosure button on narrow screens.
  */
 const NAV = [
+  { to: "/services", label: "Services" },
   { to: "/government/barangays", label: "Barangays" },
   { to: "/government/officials", label: "Officials" },
+  { to: "/explore", label: "Explore" },
   { to: "/emergency", label: "Hotlines" },
   { to: "/about", label: "About" },
 ] as const;

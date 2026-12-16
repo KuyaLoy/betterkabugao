@@ -1,5 +1,15 @@
 # Project Context
 
+> **CURRENT STATUS OVERRIDE — 16 December 2026:** Robin authorized a broad
+> revamp on local branch `revamp/2026-12-16-dos` (from `main` `c3d9448`):
+> unified kv interior design, Today strip, audience guide, services
+> directory, FOI explainer, explore guide, `/open-data`, `/elections`,
+> `/schools`, dated statistics indicators, and `docs/MASTER-PROMPT.md`.
+> 38 prerendered pages; gates green on Node 24 (pinned is 22 — re-verify).
+> NOT pushed, NOT merged; awaiting Robin/Codex review and staging preview.
+> Budget/flood/COA expansion remains deferred. Recap:
+> `docs/sessions/2026-12-16-revamp-dos.md`.
+
 **Read `docs/START-HERE.md` first** — it is the entry point for a new developer
 or AI assistant: current state, everything already built, the ordered plan, and
 the traps. This file is the dated decision log behind it.

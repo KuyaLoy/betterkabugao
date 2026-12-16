@@ -116,7 +116,7 @@ export function BarangaysPage() {
   return (
     <>
       <PageHeader
-        variant="compact"
+        variant="kv"
         eyebrow="Government"
         title="The 21 barangays of Kabugao"
         description={`Every barangay in Kabugao with population from the ${BARANGAY_CENSUS}, its PSGC code, location and directions — ${BARANGAY_POPULATION_TOTAL.toLocaleString("en-PH")} people across ${BARANGAYS.length} barangays.`}

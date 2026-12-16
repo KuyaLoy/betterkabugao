@@ -12,12 +12,16 @@ const root = new URL("../", import.meta.url);
 const SITE = "https://betterkabugao.org";
 const STATIC_SECTIONS = [
   "/", "/government", "/government/officials", "/government/barangays",
-  "/emergency", "/statistics", "/transparency", "/explore", "/services", "/about", "/search",
+  "/emergency", "/statistics", "/projects", "/transparency", "/explore", "/services", "/elections", "/schools", "/open-data", "/about", "/search",
   "/sitemap",
 ];
 const ROUTE_LASTMOD = {
   "/": "2026-09-13",
   "/statistics": "2026-09-13",
+  "/projects": "2026-09-24",
+  "/elections": "2026-12-16",
+  "/schools": "2026-12-16",
+  "/open-data": "2026-12-16",
 };
 
 /**

@@ -15,6 +15,9 @@ import {
   ExplorePage,
   GovernmentPage,
   NotFoundPage,
+  OpenDataPage,
+  SchoolsPage,
+  ElectionsPage,
   SearchPage,
   ServicesPage,
   TransparencyPage,
@@ -40,6 +43,9 @@ export function App() {
           <Route path="/transparency" element={<TransparencyPage />} />
           <Route path="/explore" element={<ExplorePage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/elections" element={<ElectionsPage />} />
+          <Route path="/schools" element={<SchoolsPage />} />
+          <Route path="/open-data" element={<OpenDataPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/sitemap" element={<SitemapPage />} />
