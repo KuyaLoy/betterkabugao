@@ -8,21 +8,22 @@ import {
 } from "../components/icons";
 import { SearchTrigger } from "../components/SearchOverlay";
 import { KABUGAO } from "../app/site-content";
-import { BARANGAYS, BARANGAY_CENSUS, BARANGAY_POPULATION_TOTAL } from "../data/barangays";
+import { BARANGAYS, BARANGAY_CENSUS } from "../data/barangays";
 import { HOTLINES } from "../data/hotlines";
 import { EXECUTIVE, OFFICIALS_TERM, SANGGUNIAN } from "../data/officials";
 import { PUBLIC_WORKS_PROJECTS } from "../data/projects";
 import { KABUGAO_2024_SNAPSHOT_SOURCES, POPULATION_OBSERVATIONS } from "../data/population";
 
 /**
- * Homepage, round 2 — "The Kabugao Almanac".
+ * Homepage — design slice, "the river ledger" (Robin approved one slice
+ * before any site-wide application; see the design-direction brief).
  *
- * Round 1 kept the old hero and Robin could not see a revamp. This composition
- * is deliberately unmistakable: an edition masthead, the place name set at
- * poster scale across the Dibagat River photograph, a data rail of real
- * figures, then numbered almanac sections (01–06) alternating sand, navy and
- * white. Only Robin's logo is retained from the old design; the bespoke
- * hand-drawn icons carry the wayfinding at large size.
+ * The opening is a kept record, not a poster: place name in a text serif at
+ * reading size, the resident's routes as a ruled table with the emergency
+ * number largest, the Dibagat photograph as a captioned document beside a
+ * fact table, and citations in a margin rail. No edition line, no numbered
+ * sections, no stat rail, no figure repeated. Sections below the barangay
+ * index are still round 2 and are NOT part of this slice.
  */
 
 const HERO_WIDTHS = [480, 640, 960, 1280] as const;
@@ -36,7 +37,6 @@ const MINI_LINE = POPULATION_OBSERVATIONS.map(
 ).join(" ");
 const FIRST_COUNT = POPULATION_OBSERVATIONS[0];
 const LAST_COUNT = POPULATION_OBSERVATIONS.at(-1)!;
-const LARGEST = [...BARANGAYS].sort((a, b) => b.population - a.population).slice(0, 5);
 const SMALLEST = [...BARANGAYS].sort((a, b) => a.population - b.population)[0];
 
 const PATHWAYS = [
@@ -100,112 +100,119 @@ function SectionHead({ no, kicker, title, id }: { no: string; kicker: string; ti
 export function HomePage() {
   return (
     <>
-      {/* ---------- Masthead + poster hero ---------- */}
-      <section className="r2-hero" aria-labelledby="home-title">
-        <div className="r2-hero__photo">
-          <picture>
-            <source type="image/avif" srcSet={heroSrcSet("avif")} sizes="100vw" />
-            <source type="image/webp" srcSet={heroSrcSet("webp")} sizes="100vw" />
-            <img
-              className="r2-hero__img"
-              src="/hero/dibagat-river-1280.jpg"
-              srcSet={heroSrcSet("jpg")}
-              sizes="100vw"
-              width="1280"
-              height="950"
-              fetchPriority="high"
-              alt="The Apayao river winding between forested Cordillera mountains at Barangay Dibagat, Kabugao"
-            />
-          </picture>
-          <div className="r2-hero__scrim" aria-hidden="true" />
-        </div>
-
-        <div className="shell r2-hero__inner">
-          <div className="r2-edition">
-            <span>An independent civic almanac</span>
-            <span className="r2-edition__mid">Apayao · Cordillera Administrative Region</span>
-            <span>Vol. 1 — kept by a concerned citizen</span>
-          </div>
-          <p className="r2-hero__place" aria-hidden="true">KABUGAO</p>
-          <h1 id="home-title" className="r2-hero__title">Know your Kabugao.</h1>
-          <div className="r2-hero__row">
-            <p className="r2-hero__sub">
-              {BARANGAYS.length} barangays, {BARANGAY_POPULATION_TOTAL.toLocaleString("en-PH")} neighbours,
-              one river system — and every public figure on this site traced to its official source.
+      {/* ---------- Ledger opening (design slice) ---------- */}
+      <section className="ledger-open" aria-labelledby="home-title">
+        <div className="shell ledger-open__grid">
+          <div className="ledger-open__main">
+            <h1 id="home-title" className="ledger-open__title">Kabugao, Apayao</h1>
+            <p className="ledger-open__standfirst">
+              Public information for this municipality, kept by Robin Tapiru, a concerned
+              citizen. Every figure on this site names the official source it came from;
+              anything not yet verified says so instead of guessing.
             </p>
-            <SearchTrigger className="r2-hero__search" ariaLabel="Search BetterKabugao">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                <path d="M10 2a8 8 0 1 1-4.9 14.3l-3.4 3.4-1.4-1.4 3.4-3.4A8 8 0 0 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z" />
-              </svg>
-              <span className="r2-hero__search-text">Search a barangay, an official, a hotline…</span>
-              <kbd className="r2-hero__search-key">/</kbd>
+            <SearchTrigger className="ledger-search" ariaLabel="Search BetterKabugao">
+              <span className="ledger-search__text">Search a barangay, an official, a hotline</span>
+              <kbd className="ledger-search__key">/</kbd>
             </SearchTrigger>
-          </div>
-          <p className="r2-hero__credit">Photograph: Dibagat River, Kabugao — Andrew Garnett / Wikimedia Commons, public domain.</p>
-        </div>
 
-        <div className="r2-rail">
-          <div className="shell r2-rail__inner">
-            <div className="r2-rail__fig"><strong>{BARANGAY_POPULATION_TOTAL.toLocaleString("en-PH")}</strong><span>residents · {BARANGAY_CENSUS}</span></div>
-            <div className="r2-rail__fig"><strong>{BARANGAYS.length}</strong><span>barangays, each with its own page</span></div>
-            <div className="r2-rail__fig"><strong>{KABUGAO.areaLabel}</strong><span>of Cordillera highland</span></div>
-            <div className="r2-rail__fig"><strong>911</strong><span>first, always — then local offices</span></div>
-            <p className="r2-rail__note">Not the official website of the Municipality of Kabugao. Independent and volunteer-run.</p>
+            <table className="ledger-routes">
+              <caption className="ledger-routes__caption">Where to go</caption>
+              <tbody>
+                <tr className="ledger-routes__emergency">
+                  <th scope="row"><Link to="/emergency">Emergency</Link></th>
+                  <td className="ledger-routes__answer">911</td>
+                  <td>First, always. Then the {HOTLINES.length} local offices, in +63 form.</td>
+                </tr>
+                {PATHWAYS.filter((path) => path.to !== "/emergency").map((path) => (
+                  <tr key={path.to}>
+                    <th scope="row"><Link to={path.to}>{path.label}</Link></th>
+                    <td />
+                    <td>{path.sub}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+
+          <aside className="ledger-rail" aria-label="About this record">
+            <figure className="ledger-photo">
+              <picture>
+                <source type="image/avif" srcSet={heroSrcSet("avif")} sizes="(max-width: 900px) 100vw, 420px" />
+                <source type="image/webp" srcSet={heroSrcSet("webp")} sizes="(max-width: 900px) 100vw, 420px" />
+                <img
+                  src="/hero/dibagat-river-960.jpg"
+                  srcSet={heroSrcSet("jpg")}
+                  sizes="(max-width: 900px) 100vw, 420px"
+                  width="1280"
+                  height="950"
+                  fetchPriority="high"
+                  alt="The Apayao river between forested mountains at Barangay Dibagat, with a sandbar and a wooden ladder on the far bank"
+                />
+              </picture>
+              <figcaption>
+                The Apayao river at Barangay Dibagat. Photograph by Andrew Garnett,
+                Wikimedia Commons, public domain.
+              </figcaption>
+            </figure>
+
+            <table className="ledger-facts">
+              <caption className="ledger-facts__caption">The municipality</caption>
+              <tbody>
+                <tr><th scope="row">Land area</th><td>{KABUGAO.areaLabel}</td></tr>
+                <tr><th scope="row">PSGC code</th><td>{KABUGAO.psgc}</td></tr>
+                <tr><th scope="row">Income class</th><td>{KABUGAO.incomeClass}</td></tr>
+                <tr><th scope="row">Coordinates</th><td>{KABUGAO.coordinatesLabel}</td></tr>
+              </tbody>
+            </table>
+            <p className="ledger-rail__note">
+              Income class per Department of Finance Order 074.2024; coordinates from
+              OpenStreetMap. Not the official website of the Municipality of Kabugao.
+              Independent and volunteer-run.
+            </p>
+          </aside>
         </div>
       </section>
 
       <TodayStrip />
 
-      {/* ---------- 01 Pathways ---------- */}
-      <section className="r2-sec r2-sec--white" aria-labelledby="pathways-title">
-        <div className="shell">
-          <SectionHead no="01" kicker="Start here" title="What do you need today?" id="pathways-title" />
-          <nav className="r2-paths" aria-label="Main sections">
-            {PATHWAYS.map((path, i) => (
-              <Link className="r2-path" to={path.to} key={path.to}>
-                <span className="r2-path__no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <path.icon className="r2-path__icon" />
-                <span className="r2-path__text">
-                  <span className="r2-path__label">{path.label}</span>
-                  <span className="r2-path__sub">{path.sub}</span>
-                </span>
-                <span className="r2-path__arrow" aria-hidden="true">→</span>
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </section>
-
-      {/* ---------- 02 Barangays ---------- */}
-      <section className="r2-sec r2-sec--sand" aria-labelledby="barangays-title">
-        <div className="shell">
-          <SectionHead no="02" kicker="The place" title="Twenty-one barangays, one municipality." id="barangays-title" />
-          <div className="r2-place">
-            <div className="r2-place__index">
-              <p className="r2-place__lede">
-                From Poblacion&rsquo;s {LARGEST[0].population.toLocaleString("en-PH")} residents to{" "}
-                {SMALLEST.name}&rsquo;s {SMALLEST.population.toLocaleString("en-PH")}, every barangay gets the
-                same page: population, PSGC code, schools, nearest neighbours and directions.
-              </p>
-              <ol className="r2-index">
-                {BARANGAYS.map((b, i) => (
-                  <li key={b.slug}>
-                    <Link to={`/government/barangays/${b.slug}`}>
-                      <span className="r2-index__no">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="r2-index__name">{b.name}</span>
-                      <span className="r2-index__pop">{b.population.toLocaleString("en-PH")}</span>
-                    </Link>
-                  </li>
+      {/* ---------- Barangay index: the table is the design ---------- */}
+      <section className="ledger-sec" aria-labelledby="barangays-title">
+        <div className="shell ledger-sec__grid">
+          <div className="ledger-sec__main">
+            <h2 id="barangays-title" className="ledger-sec__title">The 21 barangays</h2>
+            <p className="ledger-sec__lede">
+              Poblacion, the town centre, is the largest. {SMALLEST.name} is the smallest.
+              Each name opens that barangay&rsquo;s own page: population, PSGC code,
+              schools, nearest neighbours and directions.
+            </p>
+            <table className="ledger-index">
+              <thead>
+                <tr><th scope="col">Barangay</th><th scope="col" className="ledger-num">Residents</th></tr>
+              </thead>
+              <tbody>
+                {BARANGAYS.map((b) => (
+                  <tr key={b.slug}>
+                    <th scope="row"><Link to={`/government/barangays/${b.slug}`}>{b.name}</Link></th>
+                    <td className="ledger-num">{b.population.toLocaleString("en-PH")}</td>
+                  </tr>
                 ))}
-              </ol>
-              <p className="r2-source">Population: {BARANGAY_CENSUS}, Philippine Statistics Authority. The 21 figures sum to the municipal total.</p>
-            </div>
-            <div className="r2-place__map">
-              <MapView slugs={BARANGAYS.map((b) => b.slug)} height="tall" label={`Map of all ${BARANGAYS.length} barangays of Kabugao`} />
-              <p className="r2-source">Map data © OpenStreetMap contributors (ODbL).</p>
-            </div>
+              </tbody>
+            </table>
           </div>
+          <aside className="ledger-rail" aria-label="Sources for the barangay index">
+            <p className="ledger-rail__note">
+              Residents: {BARANGAY_CENSUS}, Philippine Statistics Authority. The 21
+              figures sum to the municipal total counted that year.
+            </p>
+            <div className="ledger-map">
+              <MapView slugs={BARANGAYS.map((b) => b.slug)} height="tall" label={`Map of all ${BARANGAYS.length} barangays of Kabugao`} />
+              <p className="ledger-rail__note">
+                Barangay points on an OpenStreetMap base. No municipal boundary is
+                drawn: no verified boundary file is published yet, so the map shows
+                locations only. Map data © OpenStreetMap contributors (ODbL).
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
 

@@ -1,5 +1,12 @@
 # Project Context
 
+
+> **DESIGN SLICE OVERRIDE — 16 December 2026 (later):** Robin judged round 2
+> AI slop and approved ONE slice of the "river ledger" direction: paper
+> header, ledger homepage opening + barangay index, ledger barangay page.
+> Round-2 sections below the index remain, unapproved. Recap and written
+> anti-slop checklist: `docs/sessions/2026-12-16-ledger-slice.md`.
+
 > **CURRENT STATUS OVERRIDE — 16 December 2026:** Robin authorized a broad
 > revamp on local branch `revamp/2026-12-16-dos` (from `main` `c3d9448`):
 > unified kv interior design, Today strip, audience guide, services

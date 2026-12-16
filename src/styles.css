@@ -2329,3 +2329,135 @@ tbody tr:hover{background:var(--r2-sand)}
 .r2-hero__credit{position:static;text-align:left;max-width:none;padding-bottom:18px;font-size:.78rem}
 .r2-path__text{min-width:0}
 .r2-place__index{min-width:0}
+
+/* ================= Design slice: the river ledger =================
+   Robin approved ONE slice (homepage opening + barangay page) after round 2
+   was judged AI slop. Direction: design-direction brief, "the river ledger",
+   plus the 925Studios anti-slop guide Robin sent. Codified here so defaults
+   do not creep back:
+   - Typography is the brand signal: Georgia/system serif for place names and
+     prose headings (no download, no licence risk; an OFL serif such as
+     Newsreader can replace the stack later), Inter only as the data/UI
+     grotesque with tabular numerals. Inter alone everywhere was the tell.
+   - Semantic colour, one job each, never decorative:
+       --ledger-ink    text and rules
+       --ledger-link   links and navigation (indigo, after aken cloth;
+                       named as a reference, not a copied motif)
+       --ledger-alert  emergency only
+       gold            only inside Robin's logo sunrise; not used here
+   - No gradients, no offset shadows, no card grids for lists, no numbered
+     sections, no eyebrow labels, sentence case throughout.
+   - Motion: none decorative. State changes are instant; focus is visible. */
+:root{
+  --ledger-paper:#fdfcf8; --ledger-ink:#1a1d21; --ledger-link:#27356e;
+  --ledger-alert:#b42525; --ledger-rule:#d9d5c9; --ledger-rule-strong:#1a1d21;
+  --ledger-muted:#495057;
+  --font-place:Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+body{background:var(--ledger-paper)}
+
+/* Header: paper ground, sentence-case wayfinding, logo as supplied */
+.mast{background:var(--ledger-paper)!important;border-bottom:2px solid var(--ledger-rule-strong);box-shadow:none}
+.mast__link{color:var(--ledger-ink);text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:600}
+.mast__link:hover{color:var(--ledger-link);border-bottom-color:var(--ledger-link)}
+.mast__search{background:#fff;border:1px solid var(--ledger-rule);color:var(--ledger-ink);border-radius:2px}
+.mast__search:hover{background:#fff;border-color:var(--ledger-ink)}
+.mast__emerg{background:var(--ledger-alert);border-radius:2px}
+.mast__burger{background:#fff;border:1px solid var(--ledger-rule);border-radius:2px}
+.mast__burger-icon,.mast__burger-icon::before,.mast__burger-icon::after{background:var(--ledger-ink)}
+.mast__menu{background:var(--ledger-paper);border-bottom:2px solid var(--ledger-rule-strong)}
+.mast__menu-link{color:var(--ledger-ink);border-top:1px solid var(--ledger-rule)}
+
+/* Ledger layout: measured column + margin rail for citations */
+.ledger-open{padding-block:clamp(28px,4vw,52px) clamp(36px,5vw,64px)}
+.ledger-open__grid,.ledger-sec__grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,5vw,72px);align-items:start}
+.ledger-open__title{font-family:var(--font-place);font-weight:700;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.01em;color:var(--ledger-ink)}
+.ledger-open__standfirst{font-family:var(--font-place);font-size:1.22rem;line-height:1.55;color:var(--ledger-ink);max-width:46ch;margin-top:14px}
+.ledger-search{display:flex;align-items:center;gap:12px;max-width:520px;height:52px;padding:0 16px;margin-top:24px;background:#fff;border:1.5px solid var(--ledger-ink);border-radius:2px;color:var(--ledger-muted);text-decoration:none;font-size:1rem}
+.ledger-search:hover{color:var(--ledger-ink)}
+.ledger-search__text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ledger-search__key{border:1px solid var(--ledger-rule);border-radius:2px;padding:1px 7px;font-size:.8rem;color:var(--ledger-muted)}
+
+/* Route board: endpoints biggest, ruled rows, no icons doing words' work */
+.ledger-routes{width:100%;border-collapse:collapse;margin-top:36px;font-variant-numeric:tabular-nums}
+.ledger-routes__caption,.ledger-facts__caption{text-align:left;font-weight:700;font-size:.9rem;color:var(--ledger-ink);padding-bottom:8px}
+.ledger-routes th,.ledger-routes td{border-top:1px solid var(--ledger-rule);padding:13px 12px 13px 0;vertical-align:baseline;text-align:left}
+.ledger-routes tbody tr:last-child th,.ledger-routes tbody tr:last-child td{border-bottom:1px solid var(--ledger-rule)}
+.ledger-routes th{font-size:1.25rem;font-weight:700;white-space:nowrap;padding-right:28px}
+.ledger-routes th a{color:var(--ledger-link);text-decoration:none}
+.ledger-routes th a:hover{text-decoration:underline;text-underline-offset:3px}
+.ledger-routes td{color:var(--ledger-muted);line-height:1.5}
+.ledger-routes__answer{font-size:2.4rem;font-weight:800;color:var(--ledger-alert);line-height:1;padding-right:28px;white-space:nowrap}
+.ledger-routes__emergency th a{color:var(--ledger-alert)}
+
+/* Margin rail */
+.ledger-rail{border-left:1px solid var(--ledger-rule);padding-left:24px;display:grid;gap:22px}
+.ledger-rail__note{font-size:.88rem;line-height:1.6;color:var(--ledger-muted)}
+.ledger-photo{margin:0}
+.ledger-photo img{width:100%;height:auto;display:block}
+.ledger-photo figcaption{font-size:.85rem;line-height:1.55;color:var(--ledger-muted);margin-top:8px}
+.ledger-facts{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger-facts th,.ledger-facts td{border-top:1px solid var(--ledger-rule);padding:9px 0;vertical-align:baseline;text-align:left}
+.ledger-facts tbody tr:last-child th,.ledger-facts tbody tr:last-child td{border-bottom:1px solid var(--ledger-rule)}
+.ledger-facts th{font-weight:600;color:var(--ledger-muted);padding-right:20px;white-space:nowrap}
+.ledger-facts td{font-weight:700;color:var(--ledger-ink);text-align:right}
+.ledger-facts--wide td{text-align:left}
+.ledger-map .map{border:1px solid var(--ledger-rule)}
+.ledger-rail__notice{border-top:2px solid var(--ledger-rule-strong);padding-top:14px}
+.ledger-rail__notice h2{font-family:var(--font-place);font-size:1.15rem;line-height:1.3;color:var(--ledger-ink)}
+.ledger-rail__notice p{font-size:.92rem;line-height:1.6;color:var(--ledger-muted);margin-top:8px}
+
+/* Sections and index tables */
+.ledger-sec{padding-block:clamp(36px,5vw,64px);border-top:2px solid var(--ledger-rule-strong)}
+.ledger-sec__title{font-family:var(--font-place);font-weight:700;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;color:var(--ledger-ink)}
+.ledger-sec__title--small{font-size:1.35rem;margin-top:36px}
+.ledger-sec__lede{font-size:1.05rem;line-height:1.65;color:var(--ledger-ink);max-width:58ch;margin-top:12px}
+.ledger-index{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}
+.ledger-index th,.ledger-index td{border-top:1px solid var(--ledger-rule);padding:10px 0;text-align:left;vertical-align:baseline}
+.ledger-index tbody tr:last-child th,.ledger-index tbody tr:last-child td{border-bottom:1px solid var(--ledger-rule)}
+.ledger-index thead th{font-size:.85rem;font-weight:700;color:var(--ledger-muted);text-transform:none;letter-spacing:0}
+.ledger-index tbody th{font-weight:600;font-size:1.05rem}
+.ledger-index tbody th a{color:var(--ledger-link);text-decoration:none}
+.ledger-index tbody th a:hover{text-decoration:underline;text-underline-offset:3px}
+.ledger-num{text-align:right!important;font-weight:600;color:var(--ledger-ink)}
+.ledger-list{margin:14px 0 0 20px;line-height:1.7;color:var(--ledger-ink)}
+
+/* Barangay page */
+.ledger-page{padding-block:clamp(24px,4vw,44px) clamp(40px,6vw,72px)}
+.ledger-crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;font-size:.92rem;color:var(--ledger-muted)}
+.ledger-crumbs a{color:var(--ledger-link)}
+.ledger-page__title{font-family:var(--font-place);font-weight:700;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;color:var(--ledger-ink);margin-top:18px}
+.ledger-page__standfirst{font-family:var(--font-place);font-size:1.2rem;line-height:1.55;color:var(--ledger-ink);max-width:50ch;margin-top:12px}
+.ledger-page__answer{margin-top:28px;border-top:2px solid var(--ledger-rule-strong);border-bottom:1px solid var(--ledger-rule);padding-block:16px}
+.ledger-page__answer strong{display:block;font-size:clamp(2.6rem,6vw,4rem);font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ledger-ink);font-variant-numeric:tabular-nums}
+.ledger-page__answer span{display:block;margin-top:6px;color:var(--ledger-muted);font-size:1rem}
+.ledger-page .ledger-facts{margin-top:28px}
+.ledger-page__actions{margin-top:22px;font-size:1rem}
+.ledger-page__actions a{color:var(--ledger-link);font-weight:600}
+
+/* Today strip joins the ledger: paper, hairlines, no navy band */
+.today{background:var(--ledger-paper);color:var(--ledger-ink);border-block:1px solid var(--ledger-rule)}
+.today__label{color:var(--ledger-ink);text-transform:none;letter-spacing:0;font-size:.95rem}
+.today__fact strong{color:var(--ledger-ink);font-size:1.25rem}
+.today__note{color:var(--ledger-muted)}
+
+@media (max-width:900px){
+  .ledger-open__grid,.ledger-sec__grid{grid-template-columns:minmax(0,1fr)}
+  .ledger-rail{border-left:0;border-top:1px solid var(--ledger-rule);padding-left:0;padding-top:24px}
+  .ledger-routes th{white-space:normal;padding-right:16px}
+  .ledger-routes__answer{font-size:2rem;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ledger-search,.ledger-routes a,.ledger-index a{transition:none}
+}
+.ledger-open__main,.ledger-sec__main{min-width:0}
+/* Ledger slice corrections after screenshot review: the round-2 global th
+   rule forced all-caps; route-board labels are sentence case wayfinding. */
+.ledger-routes th,.ledger-facts th,.ledger-index th{text-transform:none;letter-spacing:0}
+.ledger-routes th{width:230px}
+.ledger-routes__answer{width:150px}
+@media (max-width:720px){
+  .ledger-routes th{width:128px;font-size:1.05rem;padding-right:10px}
+  .ledger-routes__answer{width:76px;font-size:1.7rem;padding-right:10px}
+  .ledger-routes td{font-size:.95rem}
+}

@@ -309,3 +309,15 @@ confidence, Helsinki/Ghent template discipline, Economist/FT chart anatomy,
 Our World in Data provenance footers, ONS tables, V&A catalogue records.
 Hard gates unchanged: no AI look, official sources, disclaimer, CSP,
 WCAG AA, reduced motion, prerender, tests green, bespoke SVG icons only.
+
+## Design slice — the river ledger (2026-12-16, Robin-approved slice only)
+
+Round 2 was judged AI slop (town-swap test). The approved direction is the
+river ledger: no visual element without a named Kabugao origin; serif
+(Georgia stack for now) for place/prose, Inter only as tabular data
+grotesque; sentence case; margin rail for citations; tables as design, no
+card grids for lists; semantic colour one job each (red emergency only,
+gold logo only, indigo links); captioned real photo or none; near-zero
+motion; copy like a kept record. Applied ONLY to header, homepage opening
++ barangay index, and the barangay page. Do not extend site-wide until
+Robin judges the slice. Checklist: docs/sessions/2026-12-16-ledger-slice.md.

@@ -1,5 +1,12 @@
 # START HERE — BetterKabugao handoff
 
+
+> **DESIGN SLICE OVERRIDE — 16 December 2026 (later):** Robin judged round 2
+> AI slop and approved ONE slice of the "river ledger" direction: paper
+> header, ledger homepage opening + barangay index, ledger barangay page.
+> Round-2 sections below the index remain, unapproved. Recap and written
+> anti-slop checklist: `docs/sessions/2026-12-16-ledger-slice.md`.
+
 **If you are a new developer or an AI assistant opening this repository, read
 this file completely before you touch anything else.** It tells you what the
 project is, what is already built, what comes next and in what order, and which

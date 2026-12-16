@@ -75,14 +75,14 @@ export function SiteHeader() {
               the single accessible name, so both images are decorative. */}
           <img
             className="mast__logo"
-            src="/brand/betterkabugao-logo-inverse.svg"
+            src="/brand/betterkabugao-logo.svg"
             alt=""
             width="469"
             height="160"
           />
           <img
             className="mast__mark"
-            src="/brand/betterkabugao-mark-inverse.svg"
+            src="/brand/betterkabugao-mark.svg"
             alt=""
             width="160"
             height="160"

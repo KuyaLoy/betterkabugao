@@ -61,7 +61,7 @@ describe("home page", () => {
   it("is a real homepage, not a coming-soon holding page", () => {
     renderAt("/");
     expect(
-      screen.getByRole("heading", { level: 1, name: /Know your Kabugao/i }),
+      screen.getByRole("heading", { level: 1, name: /^Kabugao, Apayao$/i }),
     ).toBeInTheDocument();
     // the launch-page status chip is gone
     expect(screen.queryByText(/^Coming soon$/i)).not.toBeInTheDocument();
@@ -84,12 +84,14 @@ describe("home page", () => {
 
   it("previews the verified 2024 statistics snapshot", () => {
     renderAt("/");
-    const statistics = screen.getByRole("link", { name: /Statistics/i });
+    const statistics = screen.getByRole("link", { name: /^Statistics$/i });
     expect(statistics).toHaveAttribute("href", "/statistics");
-    expect(within(statistics).getByText(/Nine official counts, 1960 to 2024/)).toBeInTheDocument();
+    // Ledger slice: the route table puts the description beside the link,
+    // not inside it, so assert it in the main landmark instead.
+    expect(within(screen.getByRole("main")).getByText(/Nine official counts, 1960 to 2024/)).toBeInTheDocument();
   });
 
-  // Round 2 almanac: same source-backed doorways, new composition (Robin:
+  // Ledger slice kept the source-backed doorways below the opening (Robin:
   // retain only the logo, nothing should look like the original).
   it("presents source-backed count and works doorways", () => {
     renderAt("/");
@@ -349,8 +351,9 @@ describe("barangay detail pages", () => {
   it("links to the nearest barangays with real distances", () => {
     renderAt("/government/barangays/poblacion");
     const main = screen.getByRole("main");
-    expect(within(main).getByText(/Nearest barangays/i)).toBeInTheDocument();
-    expect(within(main).getAllByText(/km away/).length).toBe(3);
+    expect(within(main).getByRole("heading", { name: /Nearest barangays/i })).toBeInTheDocument();
+    // Ledger slice: distances are table figures ("1.2 km"), not "km away" prose.
+    expect(within(main).getAllByText(/^[\d.]+ km$/).length).toBe(3);
   });
 
   it("handles an unknown barangay slug honestly", () => {
