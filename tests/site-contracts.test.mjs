@@ -86,7 +86,11 @@ test("stylesheet follows the BetterLGU measurements recorded in the research", (
   assert.match(css, /--measure:\s*68ch/);
   assert.match(css, /min-height:\s*76px/);
   assert.match(css, /\.btn\s*\{[^}]*border-radius:\s*6px/s);
-  assert.doesNotMatch(css, /border-radius:\s*999px/, "the network uses no pill buttons");
+  // V3 Field Guide: pill radius only for status badges, language switch and
+  // the single Emergency 911 action — never as a general button style.
+  assert.match(css, /--fg-paper:\s*#fbf8f1/);
+  assert.match(css, /--fg-ink:\s*#12263f/);
+  assert.doesNotMatch(css, /\bmarquee\b|\bticker\b/i, "V3 cut the ticker/marquee");
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /animation-delay:\s*0s\s*!important/);
 });
@@ -109,7 +113,8 @@ test("site content states only verified, sourced facts", () => {
   assert.match(content, /121\.1845/);
   assert.match(content, /1408104000/);
   assert.match(content, /132 m/);
-  assert.match(content, /935\.12 km²/);
+  // Land area withheld in V3: two official figures disagree, primary row uncaptured.
+  assert.doesNotMatch(content, /935\.12|929\.88/);
   assert.match(content, /16,425/);
   assert.match(content, /2024/);
   assert.match(content, /1st class/);
@@ -119,7 +124,7 @@ test("site content states only verified, sourced facts", () => {
   assert.match(content, /No public funds/);
   assert.match(content, /neither affiliated with nor endorsed by the Municipality of Kabugao, and it is not the municipality['’]s official website/);
   // the tracker schema must ship without any values
-  assert.match(content, /Public project records are being prepared/);
+  assert.match(content, /labelled by what kind of number it is/);
 });
 
 test("no fabricated government data appears anywhere in the source", () => {
@@ -284,7 +289,7 @@ test("no capital claim ships and public-works wording stays confined to its veri
   // source-linked homepage preview; it must never leak into unrelated routes.
   if (!existsSync(new URL("dist/index.html", root))) return;
   const { ALL_PATHS } = await import(new URL("dist-ssr/routes.js", root).href);
-  const publicWorksRoutes = new Set(["/", "/projects", "/sitemap"]);
+  const publicWorksRoutes = new Set(["/", "/projects", "/sitemap", "/pondo", "/transparency"]);
   const restrictedPublicWorksTerms = [/flood[- ]control/i, /procurement/i, /\bcontractor\b/i, /public works/i];
   for (const path of ALL_PATHS) {
     const file = path === "/" ? new URL("dist/index.html", root) : new URL(`dist${path}/index.html`, root);
@@ -330,40 +335,22 @@ test("emergency hotlines are sourced, well-formed and never hardcoded", () => {
 
   // Numbers live in exactly one file. A number pasted into a component would
   // escape the contract above and could never be corrected in one place.
-  const sources = ["src/components/HotlineBar.tsx", "src/pages/EmergencyPage.tsx"];
+  const sources = ["src/components/FieldGuide.tsx", "src/pages/EmergencyPage.tsx", "src/components/SiteHeader.tsx"];
   for (const file of sources) {
     const body = load(file).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
     assert.doesNotMatch(body, /\b09\d{9}\b/, `${file} must not hardcode a phone number`);
     assert.doesNotMatch(body, /\+63\d/, `${file} must not hardcode a dialling code`);
   }
 
-  // The bar DOES auto-scroll — the maintainer chose a marquee after being shown
-  // the trade-off. That makes the pause paths mandatory, not optional, so they
-  // are pinned here: WCAG 2.2 SC 2.2.2 needs a real control, hover does not
-  // serve keyboard users, and reduced-motion must stop it dead.
-  const bar = load("src/components/HotlineBar.tsx");
+  // V3 cut the ticker/marquee entirely: one Emergency 911 in the header,
+  // calm static lists elsewhere, nothing auto-scrolls.
   const css = load("src/styles.css");
-
-  assert.match(css, /@keyframes hotline-marquee/, "the marquee animation must exist");
-  assert.match(css, /\.hotline__list[^}]*animation: hotline-marquee/s);
-  // Duplicated track, second copy hidden from assistive tech.
-  assert.match(bar, /aria-hidden="true"/);
-  // Four ways to stop it.
-  assert.match(css, /@media \(hover: hover\)[\s\S]{0,160}animation-play-state: paused/);
-  assert.match(css, /:focus-within[\s\S]{0,140}animation-play-state: paused/);
-  assert.match(css, /:active[\s\S]{0,140}animation-play-state: paused/);
-  assert.match(css, /\.is-paused[\s\S]{0,140}animation-play-state: paused/);
-  // A visible control, with state exposed.
-  assert.match(bar, /className="hotline__pause"/);
-  assert.match(bar, /aria-pressed=\{paused\}/);
-  // Reduced motion: no animation, no pause button needed, row still swipeable.
-  const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)", css.indexOf(".hotline__marquee")));
-  assert.match(reduced.slice(0, 600), /\.hotline__list \{ animation: none/);
-  assert.match(reduced.slice(0, 600), /\.hotline__marquee \{ overflow-x: auto/);
-  assert.match(reduced.slice(0, 600), /\.hotline__pause \{ display: none/);
-  // No JavaScript animation loop — the motion is CSS, so the browser can pause it.
-  const barCode = bar.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
-  assert.doesNotMatch(barCode, /setInterval|requestAnimationFrame/);
+  assert.doesNotMatch(css, /\bmarquee\b|\bticker\b/i);
+  assert.ok(!existsSync(new URL("src/components/HotlineBar.tsx", root)), "ticker component must stay deleted");
+  const header = load("src/components/SiteHeader.tsx");
+  assert.match(header, /href="tel:911"/);
+  assert.equal([...header.matchAll(/href="tel:911"/g)].length, 1, "exactly one Emergency 911 action in the header");
+  assert.match(data, /status: "Needs confirmation"/);
 
   // Every office is named in full, not left as an abbreviation only.
   for (const abbr of ["MDRRMO", "KMPS", "BFP", "APH", "RHU", "MSWDO", "RMFB 15", "ICT Office"]) {
@@ -374,37 +361,15 @@ test("emergency hotlines are sourced, well-formed and never hardcoded", () => {
   assert.match(data, /Regional Mobile Force Battalion 15/);
 });
 
-test("the hotline popup degrades to a real page and uses the native dialog", () => {
-  const dialog = load("src/components/HotlineDialog.tsx");
-
-  // Native <dialog>: focus trap, Escape and focus restoration come from the
-  // browser rather than from hand-rolled code that usually gets them wrong.
-  assert.match(dialog, /<dialog/);
-  assert.match(dialog, /showModal\(\)/);
-  assert.doesNotMatch(dialog, /focus-trap|trapFocus|tabindex="-1"/i);
-
-  // Progressive enhancement: the trigger is a real link to the full page, and
-  // the click is only cancelled when showModal genuinely exists. Nobody loses an
-  // emergency number because a script failed.
-  assert.match(dialog, /href="\/emergency"/);
-  assert.match(dialog, /typeof node\.showModal !== "function"/);
-  assert.match(dialog, /event\.preventDefault\(\)/);
-
-  // The dial button's label is the number itself, in ONE format. Printing the
-  // local 0-prefixed variant beside the +63 one repeated the same digits twice
-  // on a single button — the redundancy the maintainer called out.
-  assert.match(dialog, /className="hd__call"/);
-  assert.match(dialog, /formatInternational\(number\)/);
-  assert.match(dialog, /telHref\(number\)/);
-  assert.doesNotMatch(dialog, /formatLocal/);
-  // And it repeats the caveat rather than presenting the list as authoritative.
-  assert.match(dialog, /mobile numbers can change/i);
-
-  // Backdrop styling and centring live in the stylesheet, never inline.
-  const css = load("src/styles.css");
-  assert.match(css, /\.hd::backdrop/);
-  assert.match(css, /\.hd \{[\s\S]*?margin: auto;/, "Tailwind's reset removes the UA margin: auto");
-  assert.doesNotMatch(dialog, /style=\{\{/);
+test("emergency access degrades to real links, no popup required", () => {
+  // V3: the single header Emergency 911 is a plain tel: link and the full
+  // list is a real page linked from nav/footer — nobody loses a number
+  // because a script or dialog failed.
+  const header = load("src/components/SiteHeader.tsx");
+  assert.match(header, /href="tel:911"/);
+  assert.match(header, /to: "\/emergency"/);
+  assert.ok(!existsSync(new URL("src/components/HotlineDialog.tsx", root)));
+  assert.doesNotMatch(header, /style=\{\{/);
 });
 
 test("the emergency page shows its source, one dialling format and the 911 fallback", () => {
@@ -446,8 +411,10 @@ test("every class a component renders has a rule in the stylesheet", () => {
 
   const components = [
     "src/pages/EmergencyPage.tsx",
-    "src/components/HotlineBar.tsx",
-    "src/components/HotlineDialog.tsx",
+    "src/components/FieldGuide.tsx",
+    "src/components/SiteHeader.tsx",
+    "src/components/SiteFooter.tsx",
+    "src/pages/FieldGuidePages.tsx",
     "src/components/MapView.tsx",
     "src/components/PageHeader.tsx",
     "src/components/SearchOverlay.tsx",
@@ -585,7 +552,9 @@ test("officials come from the government source and barangay officials are withh
   // the stale third-party roster must never be pasted in
   assert.doesNotMatch(source, /barangaydirectory/i);
   assert.match(source, /BARANGAY_OFFICIALS_NOTE/);
-  assert.match(source, /Republic Act 12232/);
+  assert.match(source, /Republic Act 12326/);
+  assert.match(source, /13 November 2028/);
+  assert.doesNotMatch(source, /Republic Act 12232|2 November 2026/);
 });
 
 test("SEO artefacts are generated from the site's own data", async () => {
@@ -690,12 +659,18 @@ test("every route is prerendered to its own static HTML, not a shared SPA shell"
 
   // The map is client-only, so the prerendered HTML must still carry the place
   // links a visitor without JavaScript — or a social scraper — can use.
-  for (const path of ["/", "/government/barangays/poblacion"]) {
-    const file = path === "/" ? distIndex : new URL(`dist${path}/index.html`, root);
-    const html = readFileSync(file, "utf8");
-    assert.match(html, /class="map__fallback"/, `${path} must server-render the map fallback`);
-    assert.match(html, /google\.com\/maps\/dir/, `${path} fallback must offer directions`);
-    assert.doesNotMatch(html, /leaflet-container/, `${path} must not pretend a map rendered on the server`);
+  // Barangay detail keeps the map fallback; the V3 home is list-first with
+  // optional OSM map links and no map at all.
+  {
+    const html = readFileSync(new URL("dist/government/barangays/poblacion/index.html", root), "utf8");
+    assert.match(html, /class="map__fallback"/, "detail must server-render the map fallback");
+    assert.match(html, /google\.com\/maps\/dir/, "detail fallback must offer directions");
+    assert.doesNotMatch(html, /leaflet-container/, "detail must not pretend a map rendered on the server");
+    const home = readFileSync(distIndex, "utf8");
+    assert.match(home, /\/government\/barangays\/dibagat/, "home directory must link Dibagat");
+    assert.match(home, /1408104006/, "home directory must carry Dibagat PSGC no-JS");
+    assert.match(home, /openstreetmap\.org/, "home map links must be OSM");
+    assert.doesNotMatch(home, /leaflet-container/, "home must not load a map by default");
   }
 
   // The whole point: no two pages share a title.

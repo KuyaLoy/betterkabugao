@@ -1,0 +1,70 @@
+{
+  "records": [
+    {
+      "id": "ldf-fy2023",
+      "title": "Local Development Fund \u2014 what was spent, FY2023",
+      "geography": "Kabugao, Apayao",
+      "psgc": "1408104000",
+      "period": "FY2023",
+      "amounts": [
+        {
+          "value": 19157829,
+          "currency": "PHP",
+          "type": "expenditure"
+        },
+        {
+          "value": 59898526,
+          "currency": "PHP",
+          "type": "fund total"
+        }
+      ],
+      "spent_share_percent": 31.98,
+      "source_publisher": "Bureau of Local Government Finance (BLGF)",
+      "source_url": "https://blgf.gov.ph/wp-content/uploads/2024/06/ANNEX-C-NTA-LDP-M.pdf#page=1",
+      "source_detail": "Annex C, Kabugao row, p.1",
+      "last_checked": "2026-12-20",
+      "status": "verified",
+      "note": "Historical, one fund; not the current budget. Never summed with other scopes."
+    },
+    {
+      "id": "bridge-fy2026",
+      "title": "Bridge project \u2014 Piddig-Carasi-Calanasan-Langnao-Kabugao Road Phase II",
+      "geography": "Kabugao, Apayao (Sta. 0+600-Sta. 0+850)",
+      "psgc": "1408104000",
+      "period": "FY2026",
+      "amounts": [
+        {
+          "value": 96406000,
+          "currency": "PHP",
+          "type": "appropriation"
+        }
+      ],
+      "source_publisher": "Department of Budget and Management (DBM)",
+      "source_url": "https://www.dbm.gov.ph/wp-content/uploads/GAA/GAA2026/DBM-OFFICIAL-GAZETTE-FY-2026_VOLUME-1-C.pdf#page=240",
+      "source_detail": "FY2026 GAA DPWH detail, Kabugao bridge row",
+      "last_checked": "2026-12-20",
+      "status": "verified",
+      "note": "Appropriation, not a contract or payment."
+    },
+    {
+      "id": "cctv-abc",
+      "title": "CCTV procurement \u2014 LGU-Kabugao (SF Goods 2024-270)",
+      "geography": "Kabugao, Apayao",
+      "psgc": "1408104000",
+      "period": "2024 tender",
+      "amounts": [
+        {
+          "value": 199000,
+          "currency": "PHP",
+          "type": "ABC"
+        }
+      ],
+      "source_publisher": "PhilGEPS",
+      "source_url": "https://notices.philgeps.gov.ph/GEPS/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11539261",
+      "source_detail": "Bid notice abstract, Contract No. SF Goods 2024-270",
+      "last_checked": "2026-12-20",
+      "status": "verified",
+      "note": "Tender ceiling (ABC), not an award or money spent."
+    }
+  ]
+}

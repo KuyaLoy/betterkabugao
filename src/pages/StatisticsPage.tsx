@@ -116,7 +116,7 @@ function Snapshot() {
           <div className="stats-snapshot__metric" key={metric.label}>
             <dt>{metric.label}</dt>
             <dd>
-              {metric.exactValue ? <data value="17.6636" aria-label={metric.exactValue}>{metric.value}</data> : metric.value}
+              {metric.value}
             </dd>
             <span>{metric.detail}</span>
           </div>
@@ -174,7 +174,7 @@ export function StatisticsPage() {
       <section className="section stats" aria-labelledby="statistics-record-title">
         <div className="shell">
           <h2 id="statistics-record-title">Inspect every observation</h2>
-          <p className="stats__introduction">Each year has its own source. The 2024 chart point uses PSA PSGC; the five-measure snapshot uses PSA OpenSTAT. Missing years are not estimated.</p>
+          <p className="stats__introduction">Each year has its own source. The 2024 chart point uses PSA PSGC; the snapshot uses PSA OpenSTAT. Missing years are not estimated.</p>
           <div className="stats-chart__keys" aria-label="Choose a population observation">
             {POPULATION_OBSERVATIONS.map((observation) => <button key={observation.year} type="button" aria-label={`${observation.year}: ${observation.population.toLocaleString("en-PH")} people`} aria-pressed={observation.year === selectedYear} onClick={() => setSelectedYear(observation.year)} onFocus={() => setSelectedYear(observation.year)}><strong>{observation.year}</strong><span>{observation.population.toLocaleString("en-PH")}</span></button>)}
           </div>

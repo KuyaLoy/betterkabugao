@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { DibagatPhoto } from "../components/FieldGuide";
 import { MapView } from "../components/MapView";
 import { PageHeader } from "../components/PageHeader";
 import {
@@ -96,11 +97,21 @@ export function BarangayDetailPage() {
               {formatCoordinates(barangay)}.
             </p>
 
+            {barangay.slug === "dibagat" ? (
+              <div className="detail-photo">
+                <DibagatPhoto explore lazy />
+              </div>
+            ) : null}
+
             {barangay.schools.length > 0 ? (
               <>
                 <h3 className="sub-head">
                   {barangay.schools.length > 1 ? "Schools" : "School"} recorded here
                 </h3>
+                <p className="section__note">
+                  Mapped subset from OpenStreetMap — not the official school register. Municipal
+                  school and enrolment counts are still being verified, so no total is promoted here.
+                </p>
                 <ul className="plain-list">
                   {barangay.schools.map((school) => (
                     <li key={school}>{school}</li>

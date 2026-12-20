@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { BARANGAYS } from "./data/barangays";
 import { PUBLIC_WORKS_PROJECTS, filterProjects, projectSection, sortProjectsByEvidenceDate, validateProjects } from "./data/projects";
-import { KABUGAO_2024_SNAPSHOT_SOURCES } from "./data/population";
 import { ALL_PATHS, RECOVERY_LINKS, SITEMAP_EXCLUDED, SITEMAP_GROUPS, auditSitemap } from "./lib/seo";
 import { QUICK_SEARCHES, searchSite } from "./lib/search";
 import { closeSearchOverlay } from "./lib/search-overlay";
@@ -37,9 +36,9 @@ describe("site shell", () => {
       expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
       expect(screen.getByRole("contentinfo")).toBeInTheDocument();
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-      // One emergency action lives in the header, linking to the hotlines page.
-      const emergency = within(screen.getByRole("banner")).getByRole("link", { name: /emergency/i });
-      expect(emergency).toHaveAttribute("href", "/emergency");
+      // One Emergency 911 action lives in the header, dialling 911 directly.
+      const emergency = within(screen.getByRole("banner")).getByRole("link", { name: /emergency 911/i });
+      expect(emergency).toHaveAttribute("href", "tel:911");
     }
   });
 
@@ -61,50 +60,34 @@ describe("home page", () => {
   it("is a real homepage, not a coming-soon holding page", () => {
     renderAt("/");
     expect(
-      screen.getByRole("heading", { level: 1, name: /Know your Kabugao/i }),
+      screen.getByRole("heading", { level: 1, name: /Find your way around Kabugao/i }),
     ).toBeInTheDocument();
-    // the launch-page status chip is gone
     expect(screen.queryByText(/^Coming soon$/i)).not.toBeInTheDocument();
   });
 
-  it("shows Kabugao at a glance with sourced figures", () => {
+  it("shows sourced figures once, with land area withheld", () => {
     renderAt("/");
     const main = screen.getByRole("main");
-    expect(within(main).getAllByText("16,425").length).toBeGreaterThan(0);
-    expect(within(main).getByText("935.12 km²")).toBeInTheDocument();
+    expect(within(main).getAllByText(/16,425/).length).toBeGreaterThan(0);
+    expect(main.textContent).not.toContain("935.12");
+    expect(main.textContent).not.toContain("929.88");
+    expect(main.textContent).toContain("Still to verify");
   });
 
   it("links into the sections that exist", () => {
     renderAt("/");
     const main = screen.getByRole("main");
-    for (const href of ["/government/barangays", "/government/officials", "/emergency", "/statistics"]) {
+    for (const href of ["/services", "/government/barangays", "/pondo", "/explore", "/emergency"]) {
       expect(within(main).getAllByRole("link").some((l) => l.getAttribute("href") === href)).toBe(true);
     }
   });
 
-  it("previews the verified 2024 statistics snapshot", () => {
+  it("keeps Filipino shortcut labels in English mode", () => {
     renderAt("/");
-    const statistics = screen.getByRole("link", { name: /Statistics/i });
-    expect(statistics).toHaveAttribute("href", "/statistics");
-    expect(within(statistics).getByText("2024 snapshot: 16,425 residents")).toBeInTheDocument();
-  });
-
-  it("presents two source-backed civic fieldbook doorways", () => {
-    renderAt("/");
-    const spread = screen.getByRole("region", { name: /The records behind the place/i });
-    expect(within(spread).getAllByRole("article")).toHaveLength(2);
-    expect(within(spread).getByRole("link", { name: /Explore the nine verified counts/i })).toHaveAttribute("href", "/statistics");
-    expect(within(spread).getByRole("link", { name: /Open Public Works Watch/i })).toHaveAttribute("href", "/projects");
-    expect(within(spread).getByRole("link", { name: /Open PSA OpenSTAT/i })).toHaveAttribute("href", KABUGAO_2024_SNAPSHOT_SOURCES[0].openStat);
-    expect(within(spread).getByRole("link", { name: /Open official DPWH source/i })).toHaveAttribute("href", expect.stringContaining("arcgis"));
-  });
-
-  it("keeps the homepage preview focused on a single dated works example", () => {
-    renderAt("/");
-    const spread = screen.getByRole("region", { name: /The records behind the place/i });
-    expect(within(spread).getByText(/23PB0014/)).toBeInTheDocument();
-    expect(within(spread).getByText(/Completed as reported 7 Dec 2023/i)).toBeInTheDocument();
-    expect(within(spread).getByText(/amount type unavailable/i)).toBeInTheDocument();
+    const main = screen.getByRole("main");
+    for (const label of ["Serbisyo", "Hanapin ang Barangay", "Pondo at Proyekto", "Explore Kabugao"]) {
+      expect(within(main).getAllByText(label).length).toBeGreaterThan(0);
+    }
   });
 });
 
@@ -246,7 +229,7 @@ describe("Kabugao statistics", () => {
     renderAt("/statistics");
 
     const snapshot = screen.getByRole("region", { name: "Kabugao 2024 snapshot" });
-    for (const value of ["16,425", "16,411", "3,662", "929.88 km²", "17.7 people/km²"]) {
+    for (const value of ["16,425", "16,411", "3,662"]) {
       expect(within(snapshot).getByText(value)).toBeInTheDocument();
     }
     expect(within(snapshot).getByText("PSA OpenSTAT")).toBeInTheDocument();
@@ -255,10 +238,8 @@ describe("Kabugao statistics", () => {
       "href",
       "https://statistics.bettergov.ph/datasets/b1b47f8cb7ceb5c50a97",
     );
-    expect(within(snapshot).getByRole("link", { name: /Land area and density: PSA OpenSTAT/i })).toHaveAttribute(
-      "href",
-      "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__1A__PO_2024/0221A6DLPD0.px",
-    );
+    expect(snapshot.textContent).not.toContain("929.88");
+    expect(snapshot.textContent).not.toContain("935.12");
     expect(screen.getByRole("button", { name: "Copy citation" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Download CSV" })).toHaveAttribute(
       "href",
@@ -315,7 +296,8 @@ describe("barangay list page", () => {
     expect(
       screen.getByRole("heading", { name: /not published by any government source/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Republic Act 12232/)).toBeInTheDocument();
+    expect(screen.getByText(/Republic Act 12326/)).toBeInTheDocument();
+    expect(screen.getByText(/13 November 2028/)).toBeInTheDocument();
   });
 });
 
@@ -379,7 +361,7 @@ describe("government hub", () => {
   it("guides into the three government destinations as real links, with one h1", () => {
     renderAt("/government");
     const main = screen.getByRole("main");
-    for (const href of ["/government/officials", "/government/barangays", "/transparency"]) {
+    for (const href of ["/government/officials", "/government/barangays", "/pondo"]) {
       const link = within(main)
         .getAllByRole("link")
         .find((a) => a.getAttribute("href") === href);
@@ -498,14 +480,12 @@ describe("404 recovery", () => {
 });
 
 describe("emergency hotlines", () => {
-  it("keeps one emergency action in the header of every page, aimed at the hotlines", () => {
+  it("keeps one Emergency 911 action in the header of every page", () => {
     for (const path of ["/", "/government/barangays", "/about"]) {
       cleanup();
       renderAt(path);
-      // The persistent Emergency 911 control lives in the header and routes to
-      // the hotlines page, where every dialable number is listed.
-      const emergency = within(screen.getByRole("banner")).getByRole("link", { name: /emergency/i });
-      expect(emergency).toHaveAttribute("href", "/emergency");
+      const emergency = within(screen.getByRole("banner")).getByRole("link", { name: /emergency 911/i });
+      expect(emergency).toHaveAttribute("href", "tel:911");
     }
   });
 
@@ -549,28 +529,31 @@ describe("emergency hotlines", () => {
     );
     expect(within(main).getAllByText(/15 April 2026/).length).toBeGreaterThan(0);
     expect(within(main).getByText(/Mobile numbers can change/)).toBeInTheDocument();
-    // the 911 card is one big tap target, so match it by its heading text
-    expect(
-      within(main).getByRole("link", { name: /National emergency hotline/i }),
-    ).toHaveAttribute("href", "tel:911");
+    // Exactly one tel:911 action on the page — the header button. The body
+    // card keeps 911 large as text and points at that button (QA P3).
+    const tel911 = document.querySelectorAll('a[href="tel:911"]');
+    expect(tel911).toHaveLength(1);
+    expect(within(screen.getByRole("banner")).getByRole("link", { name: /Emergency 911/i })).toBe(
+      tel911[0],
+    );
+    expect(within(main).getByText(/National emergency hotline/i)).toBeInTheDocument();
+    expect(within(main).getByText(/tap the red/i)).toBeInTheDocument();
+    expect(within(main).queryByRole("link", { name: /National emergency hotline/i })).toBeNull();
   });
 });
 
 describe("maps", () => {
   // Leaflet needs real layout, which jsdom does not provide, so these assert
   // what a visitor gets before (or without) the map: the same destinations.
-  it("gives the homepage map an accessible name and a working fallback", () => {
+  it("makes the homepage directory work without a map, with OSM links", () => {
     renderAt("/");
-    const region = screen.getByRole("region", { name: /Map of all 21 barangays of Kabugao/i });
-    expect(region).toBeInTheDocument();
-
-    const fallback = document.querySelector(".map__fallback");
-    expect(fallback).not.toBeNull();
-    expect(region.getAttribute("aria-describedby")).toBe(fallback?.id);
-    expect(within(fallback as HTMLElement).getByRole("link", { name: /view on map/i })).toHaveAttribute(
+    const main = screen.getByRole("main");
+    expect(within(main).getByRole("link", { name: /Map of Dibagat on OpenStreetMap/i })).toHaveAttribute(
       "href",
-      expect.stringContaining("18.024501,121.184501"),
+      expect.stringContaining("openstreetmap.org"),
     );
+    expect(main.textContent).toContain("OpenStreetMap contributors (ODbL)");
+    expect(document.querySelector(".map")).toBeNull();
   });
 
   it("centres the barangay map on the barangay whose page it is", () => {
@@ -586,7 +569,7 @@ describe("maps", () => {
   });
 
   it("credits OpenStreetMap with a real link on every page that shows a map", () => {
-    for (const path of ["/", "/government/barangays/waga"]) {
+    for (const path of ["/government/barangays/waga"]) {
       cleanup();
       renderAt(path);
       const note = document.querySelector(".map__note") as HTMLElement;
@@ -766,7 +749,8 @@ describe("search overlay", () => {
     const input = screen.getByLabelText("Search barangays, officials, hotlines and pages");
     await user.type(input, "poblacion");
 
-    const result = screen.getByRole("link", { name: /Barangay Poblacion/ });
+    const dialog = document.querySelector("dialog.palette") as HTMLElement;
+    const result = within(dialog).getByRole("link", { name: /Barangay Poblacion/ });
     expect(result).toHaveAttribute("href", "/government/barangays/poblacion");
 
     overlay()?.close();
@@ -822,23 +806,16 @@ describe("search overlay", () => {
     expect(document.activeElement).toBe(previewButtons[0]);
   });
 
-  it("closes the mobile menu when Search opens via '/', and it stays closed after navigating", async () => {
+  it("has no burger menu; primary nav is plain links and Search still opens", async () => {
     const user = userEvent.setup();
     renderAt("/government/barangays");
-
-    const burger = document.querySelector(".mast__burger") as HTMLButtonElement;
-    await user.click(burger);
-    expect(burger).toHaveAttribute("aria-expanded", "true");
-
-    // '/' opens the overlay -> the mobile menu must collapse.
+    expect(document.querySelector(".mast__burger")).toBeNull();
+    const nav = screen.getByRole("navigation", { name: /main/i });
+    expect(within(nav).getByRole("link", { name: /Barangays/i })).toHaveAttribute(
+      "href",
+      "/government/barangays",
+    );
     await user.keyboard("/");
     expect(overlay()?.open).toBe(true);
-    expect(burger).toHaveAttribute("aria-expanded", "false");
-
-    // Navigating from a result leaves the menu closed.
-    await user.type(screen.getByLabelText("Search barangays, officials, hotlines and pages"), "poblacion");
-    const dialog = document.querySelector("dialog.palette") as HTMLElement;
-    await user.click(within(dialog).getByRole("link", { name: /Barangay Poblacion/ }));
-    expect(burger).toHaveAttribute("aria-expanded", "false");
   });
 });

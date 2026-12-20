@@ -6,19 +6,22 @@
  */
 import { BARANGAYS, populationShare } from "../data/barangays";
 import { HOTLINES, formatInternational } from "../data/hotlines";
-import { EXECUTIVE, SANGGUNIAN } from "../data/officials";
+import { EXECUTIVE, NEXT_BARANGAY_ELECTION, SANGGUNIAN } from "../data/officials";
+import { PONDO_RECORDS, formatPeso } from "../data/pondo";
 
 /**
  * Result kinds, in the order the search page groups them: a concrete record
  * answers a question, an index page only points at one.
  */
-export const SEARCH_KINDS = ["Barangay", "Official", "Hotline", "Page"] as const;
+export const SEARCH_KINDS = ["Barangay", "Service", "Pondo", "Official", "Hotline", "Page"] as const;
 
 export type SearchKind = (typeof SEARCH_KINDS)[number];
 
 /** Plural headings for the grouped results. */
 export const SEARCH_KIND_LABELS: Record<SearchKind, string> = {
   Barangay: "Barangays",
+  Service: "Services",
+  Pondo: "Pondo at Proyekto",
   Official: "Elected officials",
   Hotline: "Emergency hotlines",
   Page: "Pages",
@@ -31,6 +34,8 @@ export type SearchEntry = {
   summary: string;
   /** Extra terms that should match but need not be displayed. */
   keywords: string[];
+  /** Ranking boost so the flagship task answers first (decision route, typed record). */
+  priority?: number;
 };
 
 const PAGES: SearchEntry[] = [
@@ -38,11 +43,12 @@ const PAGES: SearchEntry[] = [
   { path: "/government", kind: "Page", title: "Government", summary: "Officials, the Sangguniang Bayan and the 21 barangays.", keywords: ["lgu", "municipal"] },
   { path: "/government/barangays", kind: "Page", title: "All 21 barangays", summary: "Population, PSGC codes, coordinates and directions.", keywords: ["barangay", "list", "population", "psgc"] },
   { path: "/government/officials", kind: "Page", title: "Elected officials", summary: "Mayor, vice mayor and Sangguniang Bayan, 2025–2028.", keywords: ["mayor", "vice mayor", "sangguniang bayan", "councilor", "kagawad"] },
-  { path: "/emergency", kind: "Page", title: "Emergency hotlines", summary: "Every published Kabugao emergency number, with +63 dialling from abroad.", keywords: ["emergency", "hotline", "911", "rescue", "police", "fire", "ambulance", "mdrrmo", "bfp", "rhu", "hospital", "tulong", "sunog", "pulis"] },
+  { path: "/emergency", kind: "Page", title: "Emergency hotlines", summary: "Every published Kabugao emergency number, with +63 dialling from abroad.", keywords: ["emergency", "hotline", "911", "rescue", "police", "fire", "ambulance", "mdrrmo", "bfp", "rhu", "hospital", "tulong", "sunog", "pulis", "numero"] },
   { path: "/statistics", kind: "Page", title: "Kabugao statistics", summary: "Selected official census and POPCEN population observations, 1960–2024.", keywords: ["statistics", "population", "census", "popcen", "psa", "nso", "1960", "2024"] },
-  { path: "/transparency", kind: "Page", title: "Transparency", summary: "Public records for Kabugao — in preparation.", keywords: ["transparency", "records", "public information", "sources", "in preparation"] },
-  { path: "/explore", kind: "Page", title: "Explore Kabugao", summary: "Places, rivers, heritage and Isnag culture.", keywords: ["tourism", "isnag", "isneg", "river", "falls", "heritage"] },
-  { path: "/services", kind: "Page", title: "Services", summary: "Certificates, permits, offices and contacts — in preparation.", keywords: ["permit", "certificate", "clearance", "office", "tax"] },
+  { path: "/transparency", kind: "Page", title: "Transparency", summary: "Public records for Kabugao, each labelled by kind with its source.", keywords: ["transparency", "records", "public information", "sources"] },
+  { path: "/pondo", kind: "Page", title: "Pondo at Proyekto", summary: "Public money labelled by kind — spent, appropriated, tender ceiling — never added together.", keywords: ["pondo", "budget", "funds", "projects", "proyekto", "pera"] },
+  { path: "/explore", kind: "Page", title: "Explore Kabugao", summary: "Dibagat and the Apayao River — archival photograph, June 2006, Andrew Garnett.", keywords: ["tourism", "isnag", "isneg", "river", "ilog", "heritage", "dibagat river"] },
+  { path: "/services", kind: "Page", title: "Serbisyo — Services", summary: "PSA copy vs local civil registration, barangay clearance, business permit.", keywords: ["permit", "certificate", "clearance", "office", "serbisyo", "dokumento"] },
   { path: "/about", kind: "Page", title: "About", summary: "Who runs BetterKabugao, and how it is funded.", keywords: ["volunteer", "independent", "bettergov", "cost", "contact"] },
   { path: "/sitemap", kind: "Page", title: "Sitemap", summary: "Every page on the site, grouped, as ordinary links.", keywords: ["sitemap", "site map", "index", "all pages", "directory"] },
 ];
@@ -72,10 +78,70 @@ const HOTLINE_ENTRIES: SearchEntry[] = HOTLINES.map((h) => ({
   kind: "Hotline",
   title: `${h.abbreviation} — ${h.name}`,
   summary: `${h.purpose} ${h.numbers.map(formatInternational).join(", ")}`,
-  keywords: [h.abbreviation, "emergency", "hotline", "number", ...h.numbers],
+  keywords: [
+    h.abbreviation, "emergency", "hotline", "number", ...h.numbers,
+    ...(h.id === "bfp" ? ["sunog", "fire", "apoy"] : []),
+    ...(h.id === "kmps" ? ["pulis", "police"] : []),
+    ...(h.id === "mdrrmo" ? ["tulong", "rescue", "baha", "flood", "landslide"] : []),
+    ...(h.id === "aph" || h.id === "rhu" ? ["ospital", "hospital", "medical", "tulong"] : []),
+  ],
+  priority: h.id === "mdrrmo" ? 55 : h.id === "bfp" || h.id === "kmps" ? 55 : 10,
 }));
 
+const SERVICE_ENTRIES: SearchEntry[] = [
+  {
+    path: "/services#birth-certificate",
+    kind: "Service",
+    title: "Birth certificate: which route is yours?",
+    summary: "PSA copy (Route A) vs local civil registration at the LCRO (Route B) — decide before you travel.",
+    keywords: ["birth certificate", "psa copy", "sertipiko", "kapanganakan", "lcro", "civil registry", "marriage certificate", "death certificate", "cenomar"],
+    priority: 90,
+  },
+  {
+    path: "/services#barangay-clearance",
+    kind: "Service",
+    title: "Barangay clearance",
+    summary: "Personal clearance starts at your barangay hall; business clearance is part of the mayor's permit process.",
+    keywords: ["barangay clearance", "clearance", "residency", "permit"],
+    priority: 60,
+  },
+  {
+    path: "/services#business-permit",
+    kind: "Service",
+    title: "Business permit",
+    summary: "eGovPH/eLGU readiness announced November 2025 — verify in the app; otherwise municipal hall / BPLO.",
+    keywords: ["business permit", "mayors permit", "egovph", "elgu", "negosyo"],
+    priority: 40,
+  },
+];
+
+const PONDO_ENTRIES: SearchEntry[] = PONDO_RECORDS.map((record) => ({
+  path: `/pondo#${record.id}`,
+  kind: "Pondo" as const,
+  title: record.titleEn,
+  summary: `${record.badgeEn} · ${record.amounts.map((a) => `${formatPeso(a.value)} (${a.type})`).join(" · ")}`,
+  keywords: [
+    "pondo", "budget", "fund", "pera", "proyekto",
+    ...(record.id === "bridge-fy2026" ? ["bridge", "tulay", "appropriation", "dpwh"] : []),
+    ...(record.id === "cctv-abc" ? ["cctv", "tender", "abc", "philgeps", "procurement"] : []),
+    ...(record.id === "ldf-fy2023" ? ["ldf", "local development fund", "blgf", "spent", "nagastos"] : []),
+  ],
+  priority: record.id === "ldf-fy2023" ? 70 : 65,
+}));
+
+const ELECTION_ENTRY: SearchEntry = {
+  path: "/government/officials#elections",
+  kind: "Page",
+  title: `Next barangay and SK elections — ${NEXT_BARANGAY_ELECTION.label}`,
+  summary: `Second Monday of November 2028 under ${NEXT_BARANGAY_ELECTION.law}.`,
+  keywords: ["election", "eleksyon", "barangay election", "sk", "ra 12326", "2028", "botohan"],
+  priority: 50,
+};
+
 export const SEARCH_INDEX: readonly SearchEntry[] = [
+  ...SERVICE_ENTRIES,
+  ...PONDO_ENTRIES,
+  ELECTION_ENTRY,
   ...PAGES,
   ...BARANGAY_ENTRIES,
   ...OFFICIAL_ENTRIES,
@@ -107,6 +173,7 @@ export function scoreEntry(entry: SearchEntry, query: string): number {
   }
   // Prefer concrete records over index pages when scores tie.
   if (entry.kind !== "Page") score += 5;
+  score += entry.priority ?? 0;
   return score;
 }
 

@@ -10,7 +10,6 @@ export const KABUGAO = {
   longitude: 121.1845,
   coordinatesLabel: "18.0246° N, 121.1845° E",
   elevationLabel: "132 m",
-  areaLabel: "935.12 km²",
   barangays: "21",
   population: "16,425",
   populationYear: "2024",
@@ -50,8 +49,8 @@ export const siteContent = {
       { label: "Barangay directory and maps", state: "done" },
       { label: "Elected municipal officials", state: "done" },
       { label: "Public project records", state: "progress" },
-      { label: "Service guides and contacts", state: "planned" },
-      { label: "Verified public data", state: "planned" },
+      { label: "Service guides and contacts", state: "done" },
+      { label: "Verified public data", state: "progress" },
     ],
     footnote: "One feature ships at a time. Follow the build, or contribute, on GitHub.",
   },
@@ -60,12 +59,11 @@ export const siteContent = {
     kicker: "What this will be",
     title: "Public information about Kabugao, in one readable place.",
     body:
-      "Kabugao is a municipality of Apayao — 21 barangays spread across 935.12 km² of the Cordillera, home to 16,425 people. Information about how it is governed exists, but it is scattered across national portals, PDFs and offices. BetterKabugao is being built to gather it, explain it in plain language, and keep it linked to its official source.",
+      "Kabugao is a municipality of Apayao — 21 barangays in the Cordillera, home to 16,425 people (2024 POPCEN). Information about how it is governed exists, but it is scattered across national portals, PDFs and offices. BetterKabugao is being built to gather it, explain it in plain language, and keep it linked to its official source.",
     facts: [
       { value: "Apayao", label: "province, Luzon" },
       { value: KABUGAO.barangays, label: "barangays" },
       { value: KABUGAO.population, label: `residents · ${KABUGAO.populationYear} POPCEN` },
-      { value: KABUGAO.areaLabel, label: "land area" },
     ],
     factsSource:
       "Population: 2024 POPCEN (Philippine Statistics Authority) — the 21 barangay figures sum to this total. PSGC 1408104000. Income class: 1st class, per Department of Finance Order 074.2024. Elevation from Copernicus DEM; coordinates from OpenStreetMap.",
@@ -76,9 +74,9 @@ export const siteContent = {
     kicker: "Public records",
     title: "Public records for Kabugao",
     body:
-      "Public records for Kabugao are being prepared. Nothing is published here until it can be verified against an official source, so this page shows only the fields a record will use and the official portals it will be checked against.",
+      "Public records for Kabugao, each labelled by what kind of number it is and traced to its official source. Anything still being verified is labelled so, never filled in with a guess.",
     schemaTitle: "What each record will show",
-    schemaNote: "Public project records are being prepared. No figures are published until verified against official sources.",
+    schemaNote: "Every figure is labelled by kind and traced to its official source.",
     schema: [
       "Title",
       "Location",
@@ -99,9 +97,9 @@ export const siteContent = {
   explore: {
     number: "04",
     kicker: "Explore Kabugao",
-    title: "The place itself — and how to visit it responsibly.",
+    title: "Dibagat, where the river bends.",
     body:
-      "Kabugao sits at 132 metres above sea level where the Cordillera folds into the Apayao river system. The portal will document its barangays, rivers, mountains and heritage, with local history written with the community rather than about it.",
+      "The Apayao River at Barangay Dibagat, photographed in June 2006 by Andrew Garnett. Tourism details are being verified, so no listings, fees or schedules are published yet.",
     topics: [
       "Destinations and landmarks",
       "Rivers, mountains and waterfalls",
@@ -113,7 +111,6 @@ export const siteContent = {
     geo: [
       { label: "Coordinates", value: KABUGAO.coordinatesLabel },
       { label: "Elevation", value: KABUGAO.elevationLabel },
-      { label: "Land area", value: KABUGAO.areaLabel },
     ],
   },
 
@@ -122,13 +119,13 @@ export const siteContent = {
     kicker: "Services and public information",
     title: "What you need, without the runaround.",
     body:
-      "Plain-language guides to the things residents actually need — what document to bring, which office to visit, what it costs and how long it takes.",
+      "Plain-language routing for the things residents actually need — which copy, which office, and what is still to confirm. No invented fees or hours.",
     groups: [
       { title: "Certificates and records", items: ["Birth, marriage and death records", "Barangay clearance", "Certification requests"] },
       { title: "Business and property", items: ["Business permits", "Real property tax", "Building permits"] },
       { title: "Offices and contacts", items: ["Municipal offices and hours", "Barangay officials directory", "Emergency and health contacts"] },
     ],
-    note: "Service guides are being drafted and checked with the offices concerned.",
+    note: "Fees, hours and requirements are not published until Kabugao's Citizen's Charter is obtained.",
   },
 
   mission: {

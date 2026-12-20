@@ -14,6 +14,16 @@ session (see `docs/skills/session-memory/SKILL.md`).
 > latest feature research and handoff are in
 > `docs/sessions/2026-09-13-feature-research-and-handoff.md`.
 
+## Decision log — 2026-12-20: V3 Field Guide implemented on a branch
+
+Robin approved proceeding without reviewing the preview. Decisions: EN
+default with FIL toggle, Filipino shortcut labels retained in both
+languages, Pondo after services. Implemented on `v3/field-guide` from
+`main` `c3d9448`, local commit only — no push, no production deploy, V1/V2
+untouched. Data corrections (RA 12326 election, withheld land area, typed
+never-summed pondo, needs-confirmation hotlines) are recorded in
+`docs/sessions/2026-12-20-v3-field-guide.md`.
+
 ## Decision log — 2026-09-13: one Command Center for the team
 
 The Project Manager task was promoted to the **BetterKabugao Command Center**

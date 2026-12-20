@@ -154,9 +154,8 @@ export function SearchPanel() {
         <div className="finder__empty">
           <h2>Nothing matches “{trimmed}”</h2>
           <p className="section__body">
-            The index covers the {BARANGAYS.length} barangays, the elected municipal
-            officials, the published hotlines and every page on the site. Transparency
-            records are not in it yet, because they are not published yet.
+            The index covers services, the {BARANGAYS.length} barangays, pondo records,
+            the elected municipal officials, the published hotlines and every page on the site.
           </p>
           <ul className="plain-list" aria-label="Recovery links">
             {RECOVERY_LINKS.filter((link) => link.to !== "/search").map((link) => (

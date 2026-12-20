@@ -40,7 +40,7 @@
       "@id": "https://betterkabugao.org/#place",
       "name": "Kabugao",
       "alternateName": "Municipality of Kabugao",
-      "description": "Capital municipality of Apayao province, Cordillera Administrative Region, Philippines. 21 barangays across 935.12 km².",
+      "description": "Municipality of Apayao province, Cordillera Administrative Region, Philippines. 21 barangays, 16,425 residents (2024 POPCEN).",
       "identifier": [
         {
           "@type": "PropertyValue",
@@ -72,11 +72,6 @@
           "@type": "PropertyValue",
           "name": "Barangays",
           "value": 21
-        },
-        {
-          "@type": "PropertyValue",
-          "name": "Land area",
-          "value": "935.12 km²"
         },
         {
           "@type": "PropertyValue",

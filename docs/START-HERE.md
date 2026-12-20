@@ -15,6 +15,14 @@ its docs/CSS cleanup landed at `657fbb2`).
 Update this file at the end of every session — see
 [§11](#11-before-you-finish-a-session).
 
+> **CURRENT STATUS OVERRIDE — 20 December 2026:** V3 "Field Guide to
+> Kabugao" is implemented on branch `v3/field-guide` (from `main`
+> `c3d9448`), committed locally, NOT pushed and NOT deployed. Robin pushes
+> the branch for the Cloudflare preview. Election date is 13 November 2028
+> (RA 12326); land area is withheld; pondo figures are typed and never
+> summed. Recap: `docs/sessions/2026-12-20-v3-field-guide.md`. Older
+> status rows below are historical.
+
 > **CURRENT STATUS OVERRIDE — 13 September 2026:** `main` is currently at
 > `16532fe` (`Merge Kabugao in View rebuild...`), fetched from `origin/main`
 > on this date. The Kabugao in View rebuild is now merged into `main`; older

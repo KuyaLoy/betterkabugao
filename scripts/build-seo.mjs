@@ -12,7 +12,7 @@ const root = new URL("../", import.meta.url);
 const SITE = "https://betterkabugao.org";
 const STATIC_SECTIONS = [
   "/", "/government", "/government/officials", "/government/barangays",
-  "/emergency", "/statistics", "/transparency", "/explore", "/services", "/about", "/search",
+  "/emergency", "/statistics", "/transparency", "/explore", "/services", "/pondo", "/about", "/search",
   "/sitemap",
 ];
 const ROUTE_LASTMOD = {
@@ -97,7 +97,7 @@ function structuredData(barangays, officials) {
         name: "Kabugao",
         alternateName: "Municipality of Kabugao",
         description:
-          "Capital municipality of Apayao province, Cordillera Administrative Region, Philippines. 21 barangays across 935.12 km².",
+          "Municipality of Apayao province, Cordillera Administrative Region, Philippines. 21 barangays, 16,425 residents (2024 POPCEN).",
         identifier: [{ "@type": "PropertyValue", propertyID: "PSGC", value: "1408104000" }],
         geo: { "@type": "GeoCoordinates", latitude: 18.0246, longitude: 121.1845, elevation: "132 m" },
         containedInPlace: {
@@ -108,7 +108,6 @@ function structuredData(barangays, officials) {
         additionalProperty: [
           { "@type": "PropertyValue", name: "Population (2024 POPCEN)", value: total },
           { "@type": "PropertyValue", name: "Barangays", value: barangays.length },
-          { "@type": "PropertyValue", name: "Land area", value: "935.12 km²" },
           { "@type": "PropertyValue", name: "Income classification", value: "1st class" },
         ],
         containsPlace: barangays.map((b) => ({

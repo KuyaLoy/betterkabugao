@@ -43,7 +43,9 @@ export type Hotline = {
 export const NATIONAL_EMERGENCY = "911";
 
 export const HOTLINE_SOURCE = {
-  label: "Municipality of Kabugao — Discover Kabugao (official Facebook page)",
+  label: "Discover Kabugao Facebook poster, 15 April 2026",
+  status: "Needs confirmation",
+  lastChecked: "2026-12-20",
   url: "https://www.facebook.com/discoverkabugao/posts/pfbid0uYTQokaZUS83ktzFzEXxNkHY3X3gs1cRE2N9ap8NQk133N4fDFwNwV9oahmpczSBl",
   published: "15 April 2026",
 } as const;

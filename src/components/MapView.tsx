@@ -8,8 +8,10 @@ import { directionsLink, findBarangay, mapLink } from "../data/barangays";
  *
  * - **Leaflet is loaded lazily.** The map is not needed to read the page, and
  *   every route here is prerendered to static HTML. A dynamic import keeps
- *   Leaflet out of the initial bundle, so a visitor on mobile data pays for it
- *   only when a page that shows a map is opened.
+ *   Leaflet out of the initial bundle, and an IntersectionObserver holds even
+ *   that (and the tile requests) until the map is near the viewport or the
+ *   visitor picks a barangay to preview — a below-the-fold map on mobile
+ *   data costs nothing until it is scrolled to (QA P3).
  * - **It never runs during prerendering.** Leaflet touches `window`, so the
  *   server render emits the fallback below instead: the same place links a
  *   visitor without JavaScript would need. The fallback is what Facebook and
@@ -67,6 +69,8 @@ function escapeHtml(value: string): string {
 
 export function MapView({ slugs, primarySlug, maxZoom, height, label, selectedSlug, onSelectSlug }: MapViewProps) {
   const [holder, setHolder] = useState<HTMLDivElement | null>(null);
+  const [wrap, setWrap] = useState<HTMLDivElement | null>(null);
+  const [nearViewport, setNearViewport] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const fallbackId = useId();
@@ -89,8 +93,32 @@ export function MapView({ slugs, primarySlug, maxZoom, height, label, selectedSl
     [key],
   );
 
+  // Load when scrolled near, or immediately when the visitor asks to preview
+  // a barangay on the map (selectedSlug) even if it is off-screen.
+  const shouldLoad = nearViewport || Boolean(selectedSlug);
+
   useEffect(() => {
-    if (!holder || barangays.length === 0) return;
+    if (!wrap || nearViewport) return;
+    if (typeof IntersectionObserver === "undefined") {
+      // No observer (very old browser): load rather than never show a map.
+      const raf = requestAnimationFrame(() => setNearViewport(true));
+      return () => cancelAnimationFrame(raf);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(wrap);
+    return () => observer.disconnect();
+  }, [wrap, nearViewport]);
+
+  useEffect(() => {
+    if (!holder || !shouldLoad || barangays.length === 0) return;
 
     const markers = markersRef.current;
     let cancelled = false;
@@ -142,9 +170,11 @@ export function MapView({ slugs, primarySlug, maxZoom, height, label, selectedSl
             html: `<span class="map-pin__dot"></span>${
               withLabels ? `<span class="map-pin__label">${escapeHtml(b.name)}</span>` : ""
             }`,
-            iconSize: [14, 14],
-            iconAnchor: [7, 7],
-            popupAnchor: [0, -8],
+            // 44x44 hit area (tap-target minimum); the visible dot is
+            // centred inside it by CSS, so the pin still marks the place.
+            iconSize: [44, 44],
+            iconAnchor: [22, 22],
+            popupAnchor: [0, -22],
           }),
         });
         marker.bindPopup(
@@ -175,7 +205,7 @@ export function MapView({ slugs, primarySlug, maxZoom, height, label, selectedSl
       markers.clear();
       setReady(false);
     };
-  }, [holder, barangays, primarySlug, maxZoom]);
+  }, [holder, shouldLoad, barangays, primarySlug, maxZoom]);
 
   // Highlight the selected pin and centre on it, driven from the parent's
   // selection state. Runs only after the markers exist, and on every change,
@@ -198,7 +228,7 @@ export function MapView({ slugs, primarySlug, maxZoom, height, label, selectedSl
   if (!subject) return null;
 
   return (
-    <div className={`map map--${height}`}>
+    <div className={`map map--${height}`} ref={setWrap}>
       <div
         ref={setHolder}
         className="map__canvas"
@@ -212,8 +242,12 @@ export function MapView({ slugs, primarySlug, maxZoom, height, label, selectedSl
       {!ready ? (
         <div className="map__fallback" id={fallbackId}>
           <p className="map__fallback-text">
-            {failed ? "The interactive map could not load." : "Loading the interactive map…"} You can
-            open {subject.name} directly:
+            {failed
+              ? "The interactive map could not load."
+              : shouldLoad
+                ? "Loading the interactive map…"
+                : "The interactive map loads as you scroll to it."}{" "}
+            You can open {subject.name} directly:
           </p>
           <p className="map__fallback-links">
             <a href={mapLink(subject)} target="_blank" rel="noreferrer">

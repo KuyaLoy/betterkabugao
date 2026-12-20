@@ -23,7 +23,7 @@ export function GovernmentPage() {
         <div className="shell">
           <p className="kv-intro">
             Start with the people and the places that make up the municipal government. Each section
-            opens its own page; records still being prepared are labelled so.
+            opens its own page; anything still being verified is labelled so.
           </p>
           <ul className="kv-guide">
             <li className="kv-guide__item">
@@ -57,16 +57,16 @@ export function GovernmentPage() {
               </Link>
             </li>
             <li className="kv-guide__item">
-              <Link className="kv-guide__link" to="/transparency">
+              <Link className="kv-guide__link" to="/pondo">
                 <span className="kv-guide__main">
-                  <span className="kv-guide__title">Transparency</span>
+                  <span className="kv-guide__title">Pondo at Proyekto</span>
                   <span className="kv-guide__desc">
-                    Public records for Kabugao, in preparation — every figure traced to its official
-                    source before it is published.
+                    Public money labelled by kind — spent, appropriated, tender ceiling — each traced
+                    to its official source and never added together.
                   </span>
                 </span>
                 <span className="kv-guide__meta">
-                  <span className="kv-guide__status kv-guide__status--soon">In preparation</span>
+                  <span className="kv-guide__status kv-guide__status--live">Available</span>
                   <span className="kv-guide__go" aria-hidden="true">→</span>
                 </span>
               </Link>
@@ -78,7 +78,7 @@ export function GovernmentPage() {
   );
 }
 
-/** /transparency — states the plan honestly, publishes no unverified figure. */
+/** /transparency — real records, labelled by kind; no empty schema. */
 export function TransparencyPage() {
   const meta = metaFor("/transparency");
   const { transparency } = siteContent;
@@ -91,126 +91,67 @@ export function TransparencyPage() {
         title={transparency.title}
         description={transparency.body}
         breadcrumbs={meta.breadcrumbs}
-        badges={<em className="pill">In preparation</em>}
-      />
-      <section className="section">
-        <div className="shell split">
-          <div>
-            <h2>{transparency.schemaTitle}</h2>
-            <p className="section__body">
-              These are the fields each record will use. They are shown empty on purpose: nothing is
-              published here until it is verified against an official source.
-            </p>
-            <div className="sources">
-              <h3>{transparency.sourcesTitle}</h3>
-              <ul>
-                {transparency.sources.map((source) => (
-                  <li key={source.label}>
-                    <a href={source.href} target="_blank" rel="noreferrer">
-                      {source.label}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="schema">
-            <div className="schema__head">
-              <h3>Project record</h3>
-              <span className="schema__badge">Preview</span>
-            </div>
-            <dl className="schema__grid">
-              {transparency.schema.map((field) => (
-                <div className="schema__field" key={field}>
-                  <dt>{field}</dt>
-                  <dd>Awaiting verified data</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="schema__foot">{transparency.schemaNote}</p>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
-/** /explore */
-export function ExplorePage() {
-  const meta = metaFor("/explore");
-  const { explore } = siteContent;
-
-  return (
-    <>
-      <PageHeader
-        variant="hero"
-        eyebrow={explore.kicker}
-        title={explore.title}
-        description={explore.body}
-        breadcrumbs={meta.breadcrumbs}
-        badges={<em className="pill">Planned</em>}
-      />
-      <section className="section">
-        <div className="shell split">
-          <div>
-            <h2>What this section will cover</h2>
-            <ul className="topics">
-              {explore.topics.map((topic) => (
-                <li key={topic}>{topic}</li>
-              ))}
-            </ul>
-            <p className="section__note">
-              Local history and culture will be documented with the community, not about it.
-            </p>
-          </div>
-          <div className="geo">
-            {explore.geo.map((row) => (
-              <div className="geo__row" key={row.label}>
-                <span className="geo__label">{row.label}</span>
-                <span className="geo__value">{row.value}</span>
-              </div>
-            ))}
-            <p className="geo__caption">
-              Kabugao sits in the Cordillera highlands of northern Luzon, along the Apayao river system.
-            </p>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
-/** /services */
-export function ServicesPage() {
-  const meta = metaFor("/services");
-  const { services } = siteContent;
-
-  return (
-    <>
-      <PageHeader
-        variant="hero"
-        eyebrow={services.kicker}
-        title={services.title}
-        description={services.body}
-        breadcrumbs={meta.breadcrumbs}
-        badges={<em className="pill">Planned</em>}
       />
       <section className="section">
         <div className="shell">
-          <div className="service-groups">
-            {services.groups.map((group) => (
-              <div className="service-group" key={group.title}>
-                <h3>{group.title}</h3>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <ul className="kv-guide">
+            <li className="kv-guide__item">
+              <Link className="kv-guide__link" to="/pondo">
+                <span className="kv-guide__main">
+                  <span className="kv-guide__title">Pondo at Proyekto</span>
+                  <span className="kv-guide__desc">
+                    Three separate money records — BLGF FY2023 fund spent, FY2026 bridge
+                    appropriation, PhilGEPS CCTV tender ceiling — labelled by kind, never summed.
+                  </span>
+                </span>
+                <span className="kv-guide__meta">
+                  <span className="kv-guide__status kv-guide__status--live">Available</span>
+                  <span className="kv-guide__go" aria-hidden="true">→</span>
+                </span>
+              </Link>
+            </li>
+            <li className="kv-guide__item">
+              <Link className="kv-guide__link" to="/projects">
+                <span className="kv-guide__main">
+                  <span className="kv-guide__title">Public Works Watch</span>
+                  <span className="kv-guide__desc">
+                    Selected source-linked project records; amounts keep their official type and date.
+                  </span>
+                </span>
+                <span className="kv-guide__meta">
+                  <span className="kv-guide__status kv-guide__status--live">Available</span>
+                  <span className="kv-guide__go" aria-hidden="true">→</span>
+                </span>
+              </Link>
+            </li>
+            <li className="kv-guide__item">
+              <Link className="kv-guide__link" to="/statistics">
+                <span className="kv-guide__main">
+                  <span className="kv-guide__title">Statistics</span>
+                  <span className="kv-guide__desc">
+                    Selected official population observations, 1960–2024, with sources.
+                  </span>
+                </span>
+                <span className="kv-guide__meta">
+                  <span className="kv-guide__status kv-guide__status--live">Available</span>
+                  <span className="kv-guide__go" aria-hidden="true">→</span>
+                </span>
+              </Link>
+            </li>
+          </ul>
+          <div className="sources">
+            <h3>{transparency.sourcesTitle}</h3>
+            <ul>
+              {transparency.sources.map((source) => (
+                <li key={source.label}>
+                  <a href={source.href} target="_blank" rel="noreferrer">
+                    {source.label}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="section__note">{services.note}</p>
         </div>
       </section>
     </>

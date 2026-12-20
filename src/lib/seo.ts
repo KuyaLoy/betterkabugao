@@ -30,6 +30,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   "/transparency": "Transparency",
   "/explore": "Explore Kabugao",
   "/services": "Services",
+  "/pondo": "Pondo at Proyekto",
   "/about": "About",
   "/search": "Search",
   "/sitemap": "Sitemap",
@@ -37,9 +38,9 @@ const SEGMENT_LABELS: Record<string, string> = {
 
 const STATIC_META: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Kabugao, Apayao — public information, barangays and officials",
+    title: "BetterKabugao — a field guide to Kabugao, Apayao",
     description:
-      "Public information about the municipality of Kabugao, Apayao: all 21 barangays with population and directions, elected municipal officials, and sourced local data. Independent and volunteer-run.",
+      "An independent, community-run field guide to Kabugao, Apayao: services, barangays, public funds and essential contacts, with the source beside every figure.",
   },
   "/government": {
     title: "Government of Kabugao",
@@ -71,19 +72,24 @@ const STATIC_META: Record<string, { title: string; description: string }> = {
     description: "A manually reviewed, source-linked register of selected Kabugao public-works records. Amounts and historical status retain the official source label and date.",
   },
   "/transparency": {
-    title: "Public records for Kabugao — in preparation",
+    title: "Public records for Kabugao",
     description:
-      "Public records for the municipality of Kabugao are in preparation. Nothing is published here until it is verified against an official source. Independent and volunteer-run.",
+      "Public records for Kabugao, each labelled by kind with its source: pondo evidence, project records and what is still being verified. Independent and volunteer-run.",
   },
   "/explore": {
     title: "Explore Kabugao — places, heritage and culture",
     description:
-      "Kabugao in the Cordillera highlands: the Apayao river system, barangays, Isnag heritage and responsible tourism.",
+      "Dibagat and the Apayao River, Kabugao — archival June 2006 photograph by Andrew Garnett. Tourism details are being verified; no listings yet.",
   },
   "/services": {
-    title: "Services and public information",
+    title: "Serbisyo — services in Kabugao",
     description:
-      "Plain-language guides to municipal services in Kabugao — certificates, permits, offices and contacts. In preparation.",
+      "PSA document copy vs local civil registration, barangay clearance and business permit routing for Kabugao, in plain words. No invented fees or hours.",
+  },
+  "/pondo": {
+    title: "Pondo at Proyekto — public money, labelled by kind",
+    description:
+      "Kabugao public money labelled by what kind of number it is: BLGF FY2023 Local Development Fund spent, FY2026 bridge appropriation, and a PhilGEPS CCTV tender ceiling. Separate scopes, never added together.",
   },
   "/about": {
     title: "About BetterKabugao",
@@ -159,6 +165,7 @@ export const ALL_PATHS: readonly string[] = [
   "/transparency",
   "/explore",
   "/services",
+  "/pondo",
   "/about",
   "/search",
   "/sitemap",
@@ -202,6 +209,7 @@ const SITEMAP_LABELS: Record<string, string> = {
   "/projects": "Public Works Watch",
   "/explore": "Explore Kabugao",
   "/services": "Services",
+  "/pondo": "Pondo at Proyekto",
   "/about": "About this project",
   "/search": "Search",
   "/sitemap": "Sitemap",
@@ -223,7 +231,7 @@ const GROUP_ORDER: ReadonlyArray<{
   },
   { id: "barangays", title: "Barangays", barangays: true },
   { id: "safety", title: "Safety", paths: ["/emergency"] },
-  { id: "explore", title: "Explore and services", paths: ["/explore", "/services"] },
+  { id: "explore", title: "Explore and services", paths: ["/explore", "/services", "/pondo"] },
   { id: "project", title: "Project and meta", paths: ["/about", "/sitemap"] },
 ];
 

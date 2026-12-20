@@ -24,9 +24,9 @@ export function EmergencyPage() {
         variant="hero"
         eyebrow="Emergency"
         title="Emergency hotlines for Kabugao"
-        description="The numbers the Municipality of Kabugao published for emergencies, written so they dial from anywhere — including from abroad, for a relative at home."
+        description="911 first, then the local Kabugao numbers transcribed from a Discover Kabugao poster dated 15 April 2026 (needs confirmation), written so they dial from anywhere."
         breadcrumbs={meta.breadcrumbs}
-        badges={<em className="pill">Source published {HOTLINE_SOURCE.published}</em>}
+        badges={<em className="pill">{HOTLINE_SOURCE.status} · source {HOTLINE_SOURCE.published}</em>}
       />
 
       <section className="section" aria-labelledby="hotline-list">
@@ -35,15 +35,20 @@ export function EmergencyPage() {
             Hotline list
           </h2>
 
-          <a className="hotline-card" href={`tel:${NATIONAL_EMERGENCY}`}>
+          {/* Not a second tel:911 link: the one Emergency 911 call action is
+              the header button (plan: one visible 911 action). This card
+              keeps the number large and points at that button. */}
+          <div className="hotline-card">
             <span className="hotline-card__kicker">Anywhere in the Philippines</span>
             <span className="hotline-card__name">National emergency hotline</span>
             <span className="hotline-card__number">{NATIONAL_EMERGENCY}</span>
             <span className="hotline-card__note">
-              Police, fire and medical, free from any phone. Use this if a number below does not
-              connect.
+              DILG Unified 911 — national, free, 24/7, distinct from the local mobile numbers below.
+              In a life-threatening emergency, tap the red <strong>Emergency 911</strong> button at
+              the top of this page to call, or dial 911 — use it first, or if a number below does
+              not connect.
             </span>
-          </a>
+          </div>
 
           <h3 className="sub-head stack-top">Kabugao offices</h3>
           <ul className="hotline-list">
@@ -86,11 +91,12 @@ export function EmergencyPage() {
           </div>
 
           <p className="section__note">
-            Source:{" "}
+            <strong>{HOTLINE_SOURCE.status}.</strong> Source:{" "}
             <a href={HOTLINE_SOURCE.url} target="_blank" rel="noreferrer">
               {HOTLINE_SOURCE.label}
             </a>
-            , published {HOTLINE_SOURCE.published}. Retrieved and transcribed 18 August 2026.
+            , published {HOTLINE_SOURCE.published} — a single source, not yet re-verified against
+            the poster or corroborated by a second source. Last checked {HOTLINE_SOURCE.lastChecked}.
           </p>
         </div>
       </section>

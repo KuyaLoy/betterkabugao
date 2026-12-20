@@ -47,7 +47,7 @@ try {
     const recordText = await snapshot.innerText();
     record(
       "shows the complete 2024 Kabugao snapshot without implying missing years",
-      ["16,425", "16,411", "3,662", "929.88 km²", "17.7 people/km²", "static, source-linked reference"].every((value) => recordText.includes(value)),
+      ["16,425", "16,411", "3,662", "static, source-linked reference"].every((value) => recordText.includes(value)),
       recordText.replace(/\s+/g, " ").slice(0, 240),
     );
     const sourceLinks = await snapshot.locator(".stats-snapshot__source-list a").evaluateAll((links) =>

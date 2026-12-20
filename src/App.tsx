@@ -6,17 +6,17 @@ import { BarangayDetailPage } from "./pages/BarangayDetailPage";
 import { BarangaysPage } from "./pages/BarangaysPage";
 import { HomePage } from "./pages/HomePage";
 import { OfficialsPage } from "./pages/OfficialsPage";
+import { ScrollManager } from "./components/ScrollManager";
 import { SearchOverlay } from "./components/SearchOverlay";
 import { SitemapPage } from "./pages/SitemapPage";
 import { StatisticsPage } from "./pages/StatisticsPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
+import { ExplorePage, PondoPage, ServicesPage } from "./pages/FieldGuidePages";
 import {
   AboutPage,
-  ExplorePage,
   GovernmentPage,
   NotFoundPage,
   SearchPage,
-  ServicesPage,
   TransparencyPage,
 } from "./pages/SimplePages";
 
@@ -26,8 +26,9 @@ export function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
+      <ScrollManager />
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/government" element={<GovernmentPage />} />
@@ -39,6 +40,7 @@ export function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/transparency" element={<TransparencyPage />} />
           <Route path="/explore" element={<ExplorePage />} />
+          <Route path="/pondo" element={<PondoPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/search" element={<SearchPage />} />

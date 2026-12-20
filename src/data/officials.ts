@@ -51,10 +51,24 @@ export const SANGGUNIAN: readonly Official[] = [
  * stale — it lists Frederick Amid as Badduat's punong barangay, while he is now
  * Municipal Vice Mayor. Publishing it would risk naming the wrong people.
  */
+/**
+ * Next regular barangay and SK elections: second Monday of November 2028
+ * under Republic Act 12326 (approved 24 September 2026) — 13 November 2028.
+ * Source: LawPhil republication of RA 12326, last checked 2026-12-20;
+ * Official Gazette copy still to be obtained for the source card.
+ */
+export const NEXT_BARANGAY_ELECTION = {
+  date: "2028-11-13",
+  label: "13 November 2028",
+  law: "Republic Act 12326",
+  sourceUrl: "https://lawphil.net/statutes/repacts/ra2026/ra_12326_2026.html",
+  lastChecked: "2026-12-20",
+} as const;
+
 export const BARANGAY_OFFICIALS_NOTE = {
   heading: "Barangay officials are not published by any government source",
   body:
     "We checked the municipality's own eLGU platform, COMELEC, DILG and the provincial government. None publishes the punong barangay or kagawad of Kabugao's 21 barangays. Rather than repeat an unverified list, we are requesting the official roster from the municipality.",
   election:
-    "Barangay and SK elections were moved to 2 November 2026 by Republic Act 12232, so the current officials hold over until then.",
+    "The next regular barangay and SK elections are on 13 November 2028 (second Monday of November 2028) under Republic Act 12326.",
 } as const;
