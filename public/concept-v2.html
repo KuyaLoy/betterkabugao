@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -414,6 +414,241 @@ nav a.active{color:var(--gold);text-decoration:underline;text-underline-offset:5
 .view-head{padding:clamp(36px,5vw,64px) 0 0}
 .crumb{font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .crumb a{color:var(--navy-800);font-weight:700}
+
+/* ===== HOME (Caloocan-feel, Kabugao content): friendly, numbered, plain language ===== */
+.hero{position:relative;border-radius:0 0 clamp(24px,4vw,44px) clamp(24px,4vw,44px)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:340px;height:340px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(255,185,0,.32),transparent 68%)}
+.hero::after{width:260px;height:260px;left:-110px;bottom:60px;background:radial-gradient(circle,rgba(0,102,235,.4),transparent 68%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .eyebrow{display:inline-flex;background:rgba(255,185,0,.16);border:1px solid rgba(255,185,0,.5);color:#FFE9A8;padding:7px 14px;border-radius:999px;letter-spacing:.1em}
+.hero .eyebrow::before{display:none}
+.hero h1{font-size:clamp(2.55rem,5.4vw,4.45rem);max-width:13ch}
+.hero p.sub{font-size:1.16rem}
+.hero .byline{margin-top:14px;color:#FFE9A8;font-weight:700;font-size:var(--fs-small)}
+.hero .byline span{color:#C9DDFB;font-weight:400}
+.search-label{margin-top:30px;font-family:var(--font-display);font-weight:800;font-size:1.28rem;color:#fff}
+.hero .searchbox{margin-top:12px;border-radius:999px;padding:7px}
+.hero .searchbox input{padding-inline:20px}
+.hero .searchbox button{border-radius:999px;padding-inline:26px}
+.task-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.task-chips a{background:#fff;color:var(--navy-900);text-decoration:none;font-weight:700;font-size:var(--fs-small);padding:9px 16px;border-radius:999px;box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.task-chips a:hover{transform:translateY(-2px) rotate(-.5deg);background:#FFF1CC}
+.quick-label{margin-top:20px;font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.12em;text-transform:uppercase;color:#9FC0F2}
+.hero .quick{margin-top:9px}
+.hero-photo{position:relative;border-radius:34px;border:6px solid rgba(255,255,255,.92)}
+.float-card{border-radius:20px}
+.fc1{transform:rotate(-2deg)}.fc2{transform:rotate(1.5deg)}
+.hm-sec{padding-block:clamp(52px,7vw,88px)}
+.hm-sec.alt{background:#fff}
+.hm-sec.soft{background:linear-gradient(180deg,var(--paper),#EAF2FE)}
+.hm-head{display:flex;gap:20px;align-items:flex-start;max-width:820px}
+.hm-num{flex:0 0 auto;width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--navy-950);font-family:var(--font-display);font-weight:800;font-size:1.3rem;display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(245,137,0,.8);transform:rotate(-4deg)}
+.hm-head h2{margin:2px 0 10px;max-width:22ch}
+.hm-head .eyebrow{color:#9C5200}
+.hm-grid{display:grid;gap:16px;margin-top:36px}
+.hm-figs{grid-template-columns:repeat(4,minmax(0,1fr))}.hm-figs3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hm-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.hm-card:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:var(--shadow)}
+.hm-card .k{font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.hm-card .big{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,3.4vw,2.9rem);color:var(--navy-900);line-height:1.05;margin:10px 0 6px}
+.hm-card .big em{font-style:normal;color:var(--accent);font-size:.45em}
+.hm-card p{color:var(--muted);font-size:var(--fs-small)}
+.hm-note{margin-top:20px;background:#FFF8E6;border:1px dashed #E8C766;border-radius:20px;padding:16px 20px;color:#6B4E00;font-size:var(--fs-small);max-width:860px}
+.hm-svc{grid-template-columns:repeat(4,minmax(0,1fr))}
+a.hm-scard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+a.hm-scard:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:var(--shadow);border-color:var(--gold)}
+.hm-scard .ico{width:52px;height:52px;border-radius:18px;background:var(--blue-pale);display:grid;place-items:center}
+.hm-scard:nth-child(3n) .ico{background:#FFF1CC}.hm-scard:nth-child(4n) .ico{background:#DCF3E8}
+.hm-scard .ico svg{width:27px;height:27px;stroke:var(--navy-800);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hm-scard h3{font-size:1.18rem;line-height:1.2}
+.hm-scard p{color:var(--muted);font-size:var(--fs-small);flex:1}
+.hm-scard .go{font-weight:800;color:var(--blue);font-size:var(--fs-small);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hm-two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;margin-top:36px;align-items:start}
+.hm-panel{background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(24px,3.4vw,38px);box-shadow:var(--shadow-sm)}
+.hm-panel.navy{background:linear-gradient(150deg,var(--navy-950),var(--navy-800));color:#EAF2FF;border:0}
+.hm-panel.navy h3{color:#fff}.hm-panel.navy p{color:#C9DDFB}
+.hm-panel h3{font-size:1.55rem;margin-bottom:8px}
+.hm-rank{display:grid;gap:8px;margin-top:20px}
+.hm-rank button{display:grid;grid-template-columns:118px minmax(0,1fr) 64px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:11px 16px;font:700 var(--fs-small) var(--font-body);color:var(--ink);cursor:pointer;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.hm-rank button:hover{transform:translateX(4px);border-color:var(--gold)}
+.hm-rank .bar{height:12px;background:var(--blue-pale);border-radius:999px;overflow:hidden}
+.hm-rank .bar i{display:block;height:100%;width:var(--w);max-width:none;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:999px}
+.hm-rank .n{font-family:var(--font-mono);text-align:right;color:var(--muted)}
+.hm-rank .gap{text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.2em}
+.hm-people{display:grid;gap:10px;margin-top:18px}
+.hm-person{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 18px}
+.hm-person .ini{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy-950);font-family:var(--font-display);font-weight:800;display:grid;place-items:center}
+.hm-person b{display:block;color:var(--navy-950);line-height:1.25}
+.hm-person span{color:var(--muted);font-size:var(--fs-small)}
+.hm-sb{margin-top:16px;color:var(--muted);font-size:var(--fs-small)}
+.hm-call{display:flex;justify-content:space-between;gap:12px;align-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:13px 18px;margin-top:10px;color:#fff;text-decoration:none;font-weight:700;transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.hm-call:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.hm-call b{font-family:var(--font-mono);color:var(--gold);white-space:nowrap}
+.hm-call911{display:block;text-align:center;background:var(--danger);color:#fff;text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:1.5rem;border-radius:22px;padding:18px;margin-top:18px;transition:transform var(--dur) var(--ease)}
+.hm-call911:hover{transform:translateY(-2px) rotate(-.4deg)}
+.hm-link{display:inline-flex;margin-top:20px;font-weight:800;color:var(--blue);text-decoration:none}
+.hm-panel.navy .hm-link{color:var(--gold)}
+.hm-link:hover{text-decoration:underline;text-underline-offset:4px}
+.hm-timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:38px;position:relative}
+.hm-timeline::before{content:"";position:absolute;left:4%;right:4%;top:13px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue-soft),var(--gold))}
+.hm-tl{position:relative;padding:38px 14px 0;text-align:center}
+.hm-tl::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--blue)}
+.hm-tl.dip::before{border-color:var(--accent)}
+.hm-tl b{font-family:var(--font-display);font-weight:800;font-size:1.45rem;color:var(--navy-900);display:block;line-height:1.1}
+.hm-tl span{font-family:var(--font-mono);font-size:var(--fs-micro);color:var(--muted);letter-spacing:.08em}
+.hm-tl p{color:var(--muted);font-size:var(--fs-small);margin-top:6px}
+.hm-cta{background:linear-gradient(140deg,var(--navy-900),var(--navy-800));border-radius:36px;padding:clamp(30px,5vw,56px);color:#EAF2FF;display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow)}
+.hm-cta h2{color:#fff;margin:0 0 10px;max-width:24ch}
+.hm-cta p{color:#C9DDFB;max-width:58ch}
+.hm-cta .btn{flex:0 0 auto}
+@media(max-width:980px){.hm-figs,.hm-figs3,.hm-svc{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hm-timeline{grid-template-columns:1fr;gap:18px}.hm-timeline::before{left:13px;right:auto;top:4%;bottom:4%;width:4px;height:auto}.hm-tl{text-align:left;padding:0 0 0 46px}.hm-tl::before{left:4px;transform:none;top:2px}}
+@media(max-width:520px){.hm-svc,.hm-figs3{grid-template-columns:minmax(0,1fr)}.hm-head{gap:14px}.hm-num{width:46px;height:46px;font-size:1.1rem}.hm-rank button{grid-template-columns:96px minmax(0,1fr) 52px;padding:10px 12px;gap:9px}.hero .searchbox button{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){.fc1,.fc2,.hm-num{transform:none}}
+.hero-stats div>b>span{font-family:var(--font-display);font-size:inherit;letter-spacing:0;text-transform:none;color:#fff}
+.hero-grid{align-items:start}.hero-visual{margin-top:clamp(0px,4vw,54px)}
+@media(max-width:640px){.float-card{position:static;max-width:none;margin-top:12px;transform:none}.hero-visual{margin-top:8px}}
+
+
+/* ===== SIMPLE FLAT: white + logo blue #00295E, gold sunrise accent only ===== */
+:root{--paper:#FFFFFF;--ink:#1B2A4A;--muted:#495057;--line:#DCE6F2;--blue:#0057C2;--blue-pale:#EEF4FC;
+--shadow:0 10px 30px -18px rgba(0,41,94,.25);--shadow-sm:0 4px 16px -10px rgba(0,41,94,.18);
+--r-lg:20px;--fs-body:1rem;--fs-h2:clamp(1.7rem,3.2vw,2.5rem)}
+body{background:#fff;line-height:1.65}
+section{padding-block:clamp(44px,6vw,72px)}
+#progress{background:var(--blue);height:3px}
+.alert{background:#EEF4FC;color:var(--navy-900)}
+.alert b{color:var(--navy-900)}
+header.site{background:#fff;color:var(--navy-900);border-bottom:1px solid var(--line);backdrop-filter:none}
+.nav nav a{color:#33475F}.nav nav a:hover{background:#EEF4FC;color:var(--navy-900)}
+nav a.active{color:var(--blue)}
+.burger{background:var(--blue);color:#fff}
+.mmenu{background:#fff}.mmenu a{color:var(--navy-900);border-bottom:1px solid var(--line)}
+.hdr911{background:#C81E1E;color:#fff}
+.lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin-left:14px;flex:0 0 auto}
+.lang-toggle button{border:0;background:#fff;color:var(--muted);font:700 .85rem var(--font-body);padding:8px 13px;cursor:pointer;min-height:40px}
+.lang-toggle button[aria-pressed="true"]{background:var(--navy-900);color:#fff}
+.eyebrow{color:var(--blue)}
+h1,h2,h3{color:var(--navy-900)}
+.lede{font-size:1.05rem}
+.btn{background:var(--blue);color:#fff;box-shadow:none}
+.btn:hover{box-shadow:none;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn.blue{background:var(--blue)}
+.chip{background:#EEF4FC;color:var(--navy-900)}
+/* hero: white, flat */
+.hero{background:#fff;color:var(--ink);border-radius:0;border-bottom:1px solid var(--line)}
+.hero::before,.hero::after{display:none}
+.hero .eyebrow{background:#EEF4FC;border-color:var(--line);color:var(--blue)}
+.hero h1{color:var(--navy-900);font-size:clamp(2.3rem,4.6vw,3.6rem)}
+.hero h1 .hl{color:var(--blue);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:5px;text-underline-offset:6px}
+.hero p.sub{color:var(--muted);font-size:1.08rem}
+.hero .byline{color:var(--navy-900)}.hero .byline span{color:var(--muted)}
+.search-label{color:var(--navy-900);font-size:1.15rem}
+.hero .searchbox{border:1.5px solid var(--line);box-shadow:var(--shadow-sm)}
+.task-chips a{background:#EEF4FC;color:var(--navy-900);box-shadow:none;border:1px solid var(--line)}
+.task-chips a:hover{background:#DCE9FD;transform:translateY(-1px)}
+.quick-label{color:var(--muted)}
+.hero .quick button{background:#fff;color:var(--navy-900);border:1.5px solid var(--line)}
+.hero .quick button:hover{background:#EEF4FC}
+#searchmsg{color:#9C5200}
+.hero-stats div b,.hero-stats div>b>span{color:var(--navy-900)}
+.hero-stats div span{color:var(--muted)}
+.hero-photo{border:1px solid var(--line);border-radius:20px;box-shadow:none}
+.float-card{border:1px solid var(--line);box-shadow:var(--shadow-sm);border-radius:16px;transform:none}
+.float-card b{color:var(--navy-900)}
+.ticker{background:#F7FAFF;border-top:1px solid var(--line)}
+.ticker span{color:var(--muted)}.ticker b{color:var(--blue)}
+/* home sections */
+.hm-sec{padding-block:clamp(44px,6vw,72px)}
+.hm-sec.alt{background:#fff}.hm-sec.soft{background:#F7FAFF}
+.hm-num{background:var(--navy-900);color:#fff;box-shadow:none;transform:none;width:48px;height:48px;font-size:1.05rem}
+.hm-head .eyebrow{color:var(--blue)}
+.hm-card,a.hm-scard,.hm-panel{border-radius:20px;box-shadow:none}
+.hm-card:hover,a.hm-scard:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+a.hm-scard:hover{border-color:var(--blue-soft)}
+.hm-card .k{color:var(--blue)}.hm-card .big{color:var(--navy-900)}.hm-card .big em{color:var(--blue)}
+.hm-note{background:#FFF9E8;border-color:#F0D98C;color:#6B4E00}
+.hm-scard .ico,.hm-scard:nth-child(3n) .ico,.hm-scard:nth-child(4n) .ico{background:#EEF4FC;border-radius:14px}
+.hm-panel.navy{background:#EEF4FC;color:var(--ink);border:1px solid var(--line)}
+.hm-panel.navy h3{color:var(--navy-900)}.hm-panel.navy p{color:var(--muted)}
+.hm-panel.navy .hm-link{color:var(--blue)}
+.hm-rank .bar{display:block}.hm-rank .bar i{background:var(--blue)}
+.hm-rank button:hover{transform:none;border-color:var(--blue-soft)}
+.hm-person{background:#F7FAFF}.hm-person .ini{background:var(--navy-900);color:#fff}
+.hm-call{background:#fff;border:1px solid var(--line);color:var(--navy-900)}
+.hm-call:hover{background:#fff;border-color:var(--blue-soft);transform:none}
+.hm-call b{color:var(--blue)}
+.hm-call911{background:#C81E1E;border-radius:16px;font-size:1.25rem}
+.hm-call911:hover{transform:none}
+.hm-timeline::before{background:var(--line)}
+.hm-tl::before{border-color:var(--blue)}.hm-tl.dip::before{border-color:var(--gold)}
+.hm-tl b{color:var(--navy-900)}
+.hm-cta{background:#EEF4FC;color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:none}
+.hm-cta h2{color:var(--navy-900)}.hm-cta p{color:var(--muted)}
+/* other views: flat white/blue */
+.bcard{border-radius:20px;box-shadow:none}.bcard::before{display:none}
+.bcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.bcard.wide{background:#EEF4FC;color:var(--ink);border:1px solid var(--line)}
+.bcard.wide h3{color:var(--navy-900)}.bcard.wide p{color:var(--muted)}.bcard.wide .go{color:var(--blue)}
+.bcard.wide .ico{background:#fff}.bcard.wide .ico svg{stroke:var(--navy-800)}
+.svc-detail{background:#F7FAFF;color:var(--ink);border:1px solid var(--line)}
+.svc-detail h3{color:var(--navy-900)}.svc-detail p{color:var(--muted)}.svc-detail ol{color:var(--ink)}
+.deadlines article{background:#fff;border-color:var(--line)}.deadlines b{color:var(--navy-900)}
+.steps-sec{background:#fff;color:var(--ink)}.steps-sec h2{color:var(--navy-900)}.steps-sec .lede{color:var(--muted)}
+.step .num{color:var(--blue)}.step h3{color:var(--navy-900)}.step p{color:var(--muted)}
+.step-visual{background:#EEF4FC;box-shadow:none;border:1px solid var(--line)}
+.sp2,.sp3{background:#EEF4FC}
+.step-panel .big{color:var(--navy-900)}.step-panel .big em{color:var(--blue)}.step-panel p{color:var(--muted)}
+.map-card{background:#fff;box-shadow:none}
+.panel{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.panel .k{color:var(--blue)}.panel h3{color:var(--navy-900)}.panel .popnum{color:var(--navy-900)}
+.panel dt{color:var(--muted)}.panel dd{color:var(--navy-900)}.panel .note{color:var(--muted)}
+.rail-sec{background:#F7FAFF}
+.rcard{box-shadow:none;border-radius:20px}.rcard::after{background:var(--blue)}
+.rcard .rp{color:var(--navy-900)}.rcard button{background:#EEF4FC;color:var(--navy-900)}
+.rcard button:hover{background:var(--blue);color:#fff}
+.rail-progress i{background:var(--blue)}
+.scard{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-sm);border-radius:20px}
+.sc1,.sc2,.sc3,.sc4{background:#fff}
+.scard .role{color:var(--blue)}.scard h3{color:var(--navy-900)}.scard p{color:var(--muted)}
+.scard .ghost-num{color:#EEF4FC}
+.scard .initials{background:var(--navy-900);color:#fff;box-shadow:none}
+.sb-grid div{background:#F7FAFF;border-color:var(--line)}.sb-grid b{color:var(--navy-900)}.sb-grid span{color:var(--muted)}
+.notice-actions a{background:var(--blue);color:#fff}
+.notice-actions a.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.dash{background:#fff;color:var(--ink)}.dash h2{color:var(--navy-900)}.dash .lede{color:var(--muted)}
+.kpi,.dcard{background:#fff;border:1px solid var(--line);border-radius:20px}
+.kpi .k{color:var(--muted)}.kpi b{color:var(--navy-900)}.kpi b em{color:var(--blue)}.kpi p{color:var(--muted)}
+.dcard h3{color:var(--navy-900)}.dcard .sub2{color:var(--muted)}
+.chart{border-bottom-color:var(--line)}
+.bar i{background:var(--blue)}.bar.dip i{background:var(--gold)}
+.bar span{color:var(--muted)}.bar b{color:var(--navy-900)}
+th{color:var(--muted);border-bottom-color:var(--line)}td{color:var(--ink);border-bottom-color:var(--line)}
+tr:hover td{background:#F7FAFF}
+.filters button[aria-pressed="true"]{background:var(--navy-900);border-color:var(--navy-900)}
+.hot{border-radius:20px;box-shadow:none}.hot:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.hot911{background:#C81E1E}
+.race{border-radius:20px}
+.vbar .track{background:#EEF4FC}.vbar .fill{background:var(--blue)}.vbar.alt .fill{background:var(--gold)}.vbar.dim .fill{background:#C9D9F2}
+.school{border-left-color:var(--blue)}
+.ink{color:var(--navy-900)}.ink .iw.gold{color:#9C5200}
+.frame{border-top-color:var(--blue);box-shadow:none;border-radius:20px}
+.frame .stamp{background:#EEF4FC;color:var(--navy-900)}.frame .days{color:var(--navy-900)}
+.letter{background:#EEF4FC;color:var(--ink);border:1px solid var(--line)}
+.letter blockquote{color:var(--navy-900)}.letter p{color:var(--muted)}
+.resibo{background:#F7FAFF;color:var(--ink)}.resibo h2{color:var(--navy-900)}.resibo .lede{color:var(--muted)}
+.receipt{box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.faq-item{border-radius:16px}.faq-item .plus{background:#EEF4FC;color:var(--navy-800)}
+footer.mega{background:#fff;color:var(--muted);border-top:1px solid var(--line);border-radius:0}
+footer.mega h4{color:var(--navy-900)}footer.mega a{color:var(--muted)}footer.mega a:hover{color:var(--blue)}
+footer.mega .mega-word{-webkit-text-stroke:2px #DCE6F2}
+.foot-base{border-top-color:var(--line)}
+.toast{background:var(--navy-900)}
+.tcard{box-shadow:none;border-radius:20px}
+@media(max-width:900px){.lang-toggle{margin-left:8px}.lang-toggle button{padding:7px 10px}}
+@media(max-width:480px){.nav{gap:6px}.nav .logo{height:32px}.hdr911{padding:8px 10px}.burger{padding:8px 10px}.lang-toggle button{padding:7px 8px;font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -432,19 +667,20 @@ nav a.active{color:var(--gold);text-decoration:underline;text-underline-offset:5
     <path d="M85 24V4h9v20Z" />
     <path d="m101 28 13-18 7 6-12 16Z" />
   </g>
-  <g id="kabugao-silhouette-h" fill="#FFFFFF">
+  <g id="kabugao-silhouette-h" fill="#00295E">
     <path d="M88.8 23.5 97.7 24.1 102.4 54.8 144 97.4 133.6 122.9 112.3 111.5 106.5 112 75.8 120.8 58.7 136.5 51.9 132.8 37.9 135.4 34.2 129.7 32.1 108.9 16 95.9 36.3 95.3 49.8 79.7 80 24.6Z" />
   </g>
-  <g id="wordmark-h">
-    <g fill="#99C2F7"><path d="M150 0L150 1490L720 1490Q881 1490 988 1439Q1095 1388 1148 1301Q1201 1214 1201 1103Q1201 1012 1166 947.5Q1131 883 1072.5 843Q1014 803 941 786L941 771Q1020 767 1093 723Q1166 679 1212.5 599Q1259 519 1259 406Q1259 290 1203 198Q1147 106 1034.5 53Q922 0 751 0ZM417 223L709 223Q857 223 922.5 280Q988 337 988 426Q988 493 955 546.5Q922 600 861.5 631Q801 662 718 662L417 662ZM417 855L686 855Q757 855 813 881Q869 907 901.5 955Q934 1003 934 1069Q934 1156 873 1212Q812 1268 692 1268L417 1268Z" transform="translate(176.00 62.00) scale(0.01465 -0.01465)" /><path d="M632 -23Q463 -23 341.5 48Q220 119 154.5 248Q89 377 89 552Q89 725 153.5 855Q218 985 336.5 1058.5Q455 1132 615 1132Q717 1132 809.5 1099Q902 1066 973.5 997Q1045 928 1085.5 821.5Q1126 715 1126 568L1126 486L212 486L212 663L997 663L875 611Q875 705 846 776.5Q817 848 759.5 888Q702 928 616 928Q530 928 470 887.5Q410 847 378.5 779.5Q347 712 347 629L347 507Q347 401 383 328Q419 255 484 218Q549 181 635 181Q692 181 738.5 197.5Q785 214 819 246.5Q853 279 870 326L1109 277Q1082 187 1017 119.5Q952 52 854.5 14.5Q757 -23 632 -23Z" transform="translate(195.78 62.00) scale(0.01465 -0.01465)" /><path d="M655 1118L655 914L20 914L20 1118ZM179 1384L439 1384L439 315Q439 254 465 225.5Q491 197 550 197Q568 197 597.5 201.5Q627 206 645 210L686 9Q643 -4 598 -9.5Q553 -15 512 -15Q351 -15 265 65Q179 145 179 293Z" transform="translate(213.51 62.00) scale(0.01465 -0.01465)" /><path d="M655 1118L655 914L20 914L20 1118ZM179 1384L439 1384L439 315Q439 254 465 225.5Q491 197 550 197Q568 197 597.5 201.5Q627 206 645 210L686 9Q643 -4 598 -9.5Q553 -15 512 -15Q351 -15 265 65Q179 145 179 293Z" transform="translate(223.90 62.00) scale(0.01465 -0.01465)" /><path d="M632 -23Q463 -23 341.5 48Q220 119 154.5 248Q89 377 89 552Q89 725 153.5 855Q218 985 336.5 1058.5Q455 1132 615 1132Q717 1132 809.5 1099Q902 1066 973.5 997Q1045 928 1085.5 821.5Q1126 715 1126 568L1126 486L212 486L212 663L997 663L875 611Q875 705 846 776.5Q817 848 759.5 888Q702 928 616 928Q530 928 470 887.5Q410 847 378.5 779.5Q347 712 347 629L347 507Q347 401 383 328Q419 255 484 218Q549 181 635 181Q692 181 738.5 197.5Q785 214 819 246.5Q853 279 870 326L1109 277Q1082 187 1017 119.5Q952 52 854.5 14.5Q757 -23 632 -23Z" transform="translate(234.20 62.00) scale(0.01465 -0.01465)" /><path d="M138 0L138 1118L390 1118L390 931L402 931Q432 1028 507 1080.5Q582 1133 678 1133Q700 1133 727 1131Q754 1129 773 1126L773 887Q757 892 721 896Q685 900 650 900Q578 900 520.5 869Q463 838 430.5 783.5Q398 729 398 658L398 0Z" transform="translate(251.94 62.00) scale(0.01465 -0.01465)" /></g>
-    <g fill="#FFFFFF"><path d="M381 301L381 609Q424 697 466 770Q508 843 560.5 917Q613 991 686 1083L1018 1490L1442 1490L816 743L784 756ZM116 0L116 1490L469 1490L469 1124L462 721L469 549L469 0ZM1048 0L645 637L868 898L1463 0Z" transform="translate(176.00 108.00) scale(0.02441 -0.02441)" /><path d="M428 -20Q321 -20 237.5 16.5Q154 53 107 126.5Q60 200 60 310Q60 403 92.5 467Q125 531 183 571Q241 611 316 632Q391 653 476 660Q571 668 629 677.5Q687 687 714 706Q741 725 741 759L741 763Q741 802 723 829Q705 856 671 870Q637 884 589 884Q541 884 503.5 870Q466 856 442 830Q418 804 408 769L92 810Q114 906 178.5 978.5Q243 1051 347.5 1091.5Q452 1132 592 1132Q696 1132 786.5 1107.5Q877 1083 945 1035.5Q1013 988 1051 918.5Q1089 849 1089 759L1089 0L761 0L761 157L752 157Q722 99 675.5 60Q629 21 567.5 0.5Q506 -20 428 -20ZM534 211Q593 211 640.5 235Q688 259 716 301Q744 343 744 398L744 505Q729 497 706.5 490Q684 483 657 477.5Q630 472 603 467.5Q576 463 551 459Q500 452 464 435Q428 418 409 391Q390 364 390 326Q390 289 409 263.5Q428 238 460 224.5Q492 211 534 211Z" transform="translate(212.91 108.00) scale(0.02441 -0.02441)" /><path d="M786 -16Q701 -16 638.5 12.5Q576 41 535 86Q494 131 472 181L460 181L460 0L115 0L115 1490L464 1490L464 926L472 926Q493 977 533.5 1024Q574 1071 636.5 1101.5Q699 1132 788 1132Q906 1132 1007.5 1070.5Q1109 1009 1171.5 881.5Q1234 754 1234 558Q1234 368 1174 240.5Q1114 113 1012 48.5Q910 -16 786 -16ZM667 256Q734 256 780.5 293.5Q827 331 851 399.5Q875 468 875 558Q875 649 851 716.5Q827 784 781 821.5Q735 859 667 859Q600 859 553 822.5Q506 786 481 718.5Q456 651 456 558Q456 467 481 399Q506 331 553.5 293.5Q601 256 667 256Z" transform="translate(242.33 108.00) scale(0.02441 -0.02441)" /><path d="M503 -14Q386 -14 298.5 38Q211 90 163 185Q115 280 115 406L115 1118L464 1118L464 474Q464 380 512.5 326.5Q561 273 646 273Q704 273 746.5 297.5Q789 322 813 368.5Q837 415 837 480L837 1118L1186 1118L1186 0L858 0L852 282L867 282Q825 148 737 67Q649 -14 503 -14Z" transform="translate(274.22 108.00) scale(0.02441 -0.02441)" /><path d="M630 -442Q484 -442 375 -405Q266 -368 198.5 -302Q131 -236 111 -149L414 -87Q424 -117 451 -142.5Q478 -168 522 -183.5Q566 -199 628 -199Q735 -199 792.5 -151Q850 -103 850 -3L850 195L823 195Q803 145 763.5 104Q724 63 663.5 39Q603 15 520 15Q397 15 295.5 72.5Q194 130 133 250.5Q72 371 72 559Q72 755 135 882Q198 1009 299.5 1070.5Q401 1132 519 1132Q608 1132 671.5 1102Q735 1072 776.5 1024.5Q818 977 839 926L849 926L849 1118L1194 1118L1194 25Q1194 -129 1122.5 -233Q1051 -337 924 -389.5Q797 -442 630 -442ZM639 271Q706 271 753 305Q800 339 825 404.5Q850 470 850 560Q850 652 825 719Q800 786 753.5 822.5Q707 859 639 859Q572 859 525.5 821.5Q479 784 455 717Q431 650 431 560Q431 470 455 405Q479 340 525.5 305.5Q572 271 639 271Z" transform="translate(305.98 108.00) scale(0.02441 -0.02441)" /><path d="M428 -20Q321 -20 237.5 16.5Q154 53 107 126.5Q60 200 60 310Q60 403 92.5 467Q125 531 183 571Q241 611 316 632Q391 653 476 660Q571 668 629 677.5Q687 687 714 706Q741 725 741 759L741 763Q741 802 723 829Q705 856 671 870Q637 884 589 884Q541 884 503.5 870Q466 856 442 830Q418 804 408 769L92 810Q114 906 178.5 978.5Q243 1051 347.5 1091.5Q452 1132 592 1132Q696 1132 786.5 1107.5Q877 1083 945 1035.5Q1013 988 1051 918.5Q1089 849 1089 759L1089 0L761 0L761 157L752 157Q722 99 675.5 60Q629 21 567.5 0.5Q506 -20 428 -20ZM534 211Q593 211 640.5 235Q688 259 716 301Q744 343 744 398L744 505Q729 497 706.5 490Q684 483 657 477.5Q630 472 603 467.5Q576 463 551 459Q500 452 464 435Q428 418 409 391Q390 364 390 326Q390 289 409 263.5Q428 238 460 224.5Q492 211 534 211Z" transform="translate(337.94 108.00) scale(0.02441 -0.02441)" /><path d="M634 -21Q459 -21 333 51.5Q207 124 139.5 253.5Q72 383 72 555Q72 728 139.5 857.5Q207 987 333 1059.5Q459 1132 634 1132Q809 1132 935 1059.5Q1061 987 1128 857.5Q1195 728 1195 555Q1195 383 1128 253.5Q1061 124 935 51.5Q809 -21 634 -21ZM634 246Q701 246 747 285Q793 324 816.5 394Q840 464 840 557Q840 650 816.5 719.5Q793 789 747 827Q701 865 634 865Q567 865 521 827Q475 789 451.5 719.5Q428 650 428 557Q428 464 451.5 394Q475 324 521 285Q567 246 634 246Z" transform="translate(367.36 108.00) scale(0.02441 -0.02441)" /></g>
-    <g fill="#99C2F7"><path d="M326 -17Q259 -17 212.5 29Q166 75 166 143Q166 210 212.5 256Q259 302 326 302Q394 302 440.5 256Q487 210 487 143Q487 75 440.5 29Q394 -17 326 -17Z" transform="translate(402.31 108.00) scale(0.01172 -0.01172)" /><path d="M623 -23Q460 -23 340 49.5Q220 122 154.5 251.5Q89 381 89 553Q89 727 154.5 857.5Q220 988 340 1060Q460 1132 623 1132Q787 1132 907 1060Q1027 988 1092.5 857.5Q1158 727 1158 553Q1158 381 1092.5 251.5Q1027 122 907 49.5Q787 -23 623 -23ZM623 188Q714 188 774.5 237Q835 286 864.5 369Q894 452 894 554Q894 657 864.5 740Q835 823 774.5 872Q714 921 623 921Q532 921 472.5 872Q413 823 383.5 740.5Q354 658 354 554Q354 452 383.5 369Q413 286 472.5 237Q532 188 623 188Z" transform="translate(409.97 108.00) scale(0.01172 -0.01172)" /><path d="M138 0L138 1118L390 1118L390 931L402 931Q432 1028 507 1080.5Q582 1133 678 1133Q700 1133 727 1131Q754 1129 773 1126L773 887Q757 892 721 896Q685 900 650 900Q578 900 520.5 869Q463 838 430.5 783.5Q398 729 398 658L398 0Z" transform="translate(424.58 108.00) scale(0.01172 -0.01172)" /><path d="M620 -442Q486 -442 386.5 -408Q287 -374 223.5 -315.5Q160 -257 132 -183L352 -104Q370 -135 401.5 -168Q433 -201 485.5 -222.5Q538 -244 619 -244Q740 -244 813 -187.5Q886 -131 886 -11L886 200L864 200Q845 160 808 117.5Q771 75 708.5 46Q646 17 549 17Q421 17 316.5 77.5Q212 138 150.5 259Q89 380 89 562Q89 746 151 873Q213 1000 317.5 1066Q422 1132 551 1132Q650 1132 714 1099Q778 1066 816 1019.5Q854 973 874 933L888 933L888 1118L1143 1118L1143 -3Q1143 -152 1075 -249.5Q1007 -347 889 -394.5Q771 -442 620 -442ZM622 222Q707 222 766 262.5Q825 303 856 380Q887 457 887 564Q887 670 856.5 749.5Q826 829 767 873.5Q708 918 622 918Q534 918 474.5 871.5Q415 825 385 745.5Q355 666 355 564Q355 461 385.5 384Q416 307 475.5 264.5Q535 222 622 222Z" transform="translate(433.58 108.00) scale(0.01172 -0.01172)" /></g>
+  <g id="wordmark-h" data-dark="1">
+    <g fill="#00295E"><path d="M150 0L150 1490L720 1490Q881 1490 988 1439Q1095 1388 1148 1301Q1201 1214 1201 1103Q1201 1012 1166 947.5Q1131 883 1072.5 843Q1014 803 941 786L941 771Q1020 767 1093 723Q1166 679 1212.5 599Q1259 519 1259 406Q1259 290 1203 198Q1147 106 1034.5 53Q922 0 751 0ZM417 223L709 223Q857 223 922.5 280Q988 337 988 426Q988 493 955 546.5Q922 600 861.5 631Q801 662 718 662L417 662ZM417 855L686 855Q757 855 813 881Q869 907 901.5 955Q934 1003 934 1069Q934 1156 873 1212Q812 1268 692 1268L417 1268Z" transform="translate(176.00 62.00) scale(0.01465 -0.01465)" /><path d="M632 -23Q463 -23 341.5 48Q220 119 154.5 248Q89 377 89 552Q89 725 153.5 855Q218 985 336.5 1058.5Q455 1132 615 1132Q717 1132 809.5 1099Q902 1066 973.5 997Q1045 928 1085.5 821.5Q1126 715 1126 568L1126 486L212 486L212 663L997 663L875 611Q875 705 846 776.5Q817 848 759.5 888Q702 928 616 928Q530 928 470 887.5Q410 847 378.5 779.5Q347 712 347 629L347 507Q347 401 383 328Q419 255 484 218Q549 181 635 181Q692 181 738.5 197.5Q785 214 819 246.5Q853 279 870 326L1109 277Q1082 187 1017 119.5Q952 52 854.5 14.5Q757 -23 632 -23Z" transform="translate(195.78 62.00) scale(0.01465 -0.01465)" /><path d="M655 1118L655 914L20 914L20 1118ZM179 1384L439 1384L439 315Q439 254 465 225.5Q491 197 550 197Q568 197 597.5 201.5Q627 206 645 210L686 9Q643 -4 598 -9.5Q553 -15 512 -15Q351 -15 265 65Q179 145 179 293Z" transform="translate(213.51 62.00) scale(0.01465 -0.01465)" /><path d="M655 1118L655 914L20 914L20 1118ZM179 1384L439 1384L439 315Q439 254 465 225.5Q491 197 550 197Q568 197 597.5 201.5Q627 206 645 210L686 9Q643 -4 598 -9.5Q553 -15 512 -15Q351 -15 265 65Q179 145 179 293Z" transform="translate(223.90 62.00) scale(0.01465 -0.01465)" /><path d="M632 -23Q463 -23 341.5 48Q220 119 154.5 248Q89 377 89 552Q89 725 153.5 855Q218 985 336.5 1058.5Q455 1132 615 1132Q717 1132 809.5 1099Q902 1066 973.5 997Q1045 928 1085.5 821.5Q1126 715 1126 568L1126 486L212 486L212 663L997 663L875 611Q875 705 846 776.5Q817 848 759.5 888Q702 928 616 928Q530 928 470 887.5Q410 847 378.5 779.5Q347 712 347 629L347 507Q347 401 383 328Q419 255 484 218Q549 181 635 181Q692 181 738.5 197.5Q785 214 819 246.5Q853 279 870 326L1109 277Q1082 187 1017 119.5Q952 52 854.5 14.5Q757 -23 632 -23Z" transform="translate(234.20 62.00) scale(0.01465 -0.01465)" /><path d="M138 0L138 1118L390 1118L390 931L402 931Q432 1028 507 1080.5Q582 1133 678 1133Q700 1133 727 1131Q754 1129 773 1126L773 887Q757 892 721 896Q685 900 650 900Q578 900 520.5 869Q463 838 430.5 783.5Q398 729 398 658L398 0Z" transform="translate(251.94 62.00) scale(0.01465 -0.01465)" /></g>
+    <g fill="#00295E"><path d="M381 301L381 609Q424 697 466 770Q508 843 560.5 917Q613 991 686 1083L1018 1490L1442 1490L816 743L784 756ZM116 0L116 1490L469 1490L469 1124L462 721L469 549L469 0ZM1048 0L645 637L868 898L1463 0Z" transform="translate(176.00 108.00) scale(0.02441 -0.02441)" /><path d="M428 -20Q321 -20 237.5 16.5Q154 53 107 126.5Q60 200 60 310Q60 403 92.5 467Q125 531 183 571Q241 611 316 632Q391 653 476 660Q571 668 629 677.5Q687 687 714 706Q741 725 741 759L741 763Q741 802 723 829Q705 856 671 870Q637 884 589 884Q541 884 503.5 870Q466 856 442 830Q418 804 408 769L92 810Q114 906 178.5 978.5Q243 1051 347.5 1091.5Q452 1132 592 1132Q696 1132 786.5 1107.5Q877 1083 945 1035.5Q1013 988 1051 918.5Q1089 849 1089 759L1089 0L761 0L761 157L752 157Q722 99 675.5 60Q629 21 567.5 0.5Q506 -20 428 -20ZM534 211Q593 211 640.5 235Q688 259 716 301Q744 343 744 398L744 505Q729 497 706.5 490Q684 483 657 477.5Q630 472 603 467.5Q576 463 551 459Q500 452 464 435Q428 418 409 391Q390 364 390 326Q390 289 409 263.5Q428 238 460 224.5Q492 211 534 211Z" transform="translate(212.91 108.00) scale(0.02441 -0.02441)" /><path d="M786 -16Q701 -16 638.5 12.5Q576 41 535 86Q494 131 472 181L460 181L460 0L115 0L115 1490L464 1490L464 926L472 926Q493 977 533.5 1024Q574 1071 636.5 1101.5Q699 1132 788 1132Q906 1132 1007.5 1070.5Q1109 1009 1171.5 881.5Q1234 754 1234 558Q1234 368 1174 240.5Q1114 113 1012 48.5Q910 -16 786 -16ZM667 256Q734 256 780.5 293.5Q827 331 851 399.5Q875 468 875 558Q875 649 851 716.5Q827 784 781 821.5Q735 859 667 859Q600 859 553 822.5Q506 786 481 718.5Q456 651 456 558Q456 467 481 399Q506 331 553.5 293.5Q601 256 667 256Z" transform="translate(242.33 108.00) scale(0.02441 -0.02441)" /><path d="M503 -14Q386 -14 298.5 38Q211 90 163 185Q115 280 115 406L115 1118L464 1118L464 474Q464 380 512.5 326.5Q561 273 646 273Q704 273 746.5 297.5Q789 322 813 368.5Q837 415 837 480L837 1118L1186 1118L1186 0L858 0L852 282L867 282Q825 148 737 67Q649 -14 503 -14Z" transform="translate(274.22 108.00) scale(0.02441 -0.02441)" /><path d="M630 -442Q484 -442 375 -405Q266 -368 198.5 -302Q131 -236 111 -149L414 -87Q424 -117 451 -142.5Q478 -168 522 -183.5Q566 -199 628 -199Q735 -199 792.5 -151Q850 -103 850 -3L850 195L823 195Q803 145 763.5 104Q724 63 663.5 39Q603 15 520 15Q397 15 295.5 72.5Q194 130 133 250.5Q72 371 72 559Q72 755 135 882Q198 1009 299.5 1070.5Q401 1132 519 1132Q608 1132 671.5 1102Q735 1072 776.5 1024.5Q818 977 839 926L849 926L849 1118L1194 1118L1194 25Q1194 -129 1122.5 -233Q1051 -337 924 -389.5Q797 -442 630 -442ZM639 271Q706 271 753 305Q800 339 825 404.5Q850 470 850 560Q850 652 825 719Q800 786 753.5 822.5Q707 859 639 859Q572 859 525.5 821.5Q479 784 455 717Q431 650 431 560Q431 470 455 405Q479 340 525.5 305.5Q572 271 639 271Z" transform="translate(305.98 108.00) scale(0.02441 -0.02441)" /><path d="M428 -20Q321 -20 237.5 16.5Q154 53 107 126.5Q60 200 60 310Q60 403 92.5 467Q125 531 183 571Q241 611 316 632Q391 653 476 660Q571 668 629 677.5Q687 687 714 706Q741 725 741 759L741 763Q741 802 723 829Q705 856 671 870Q637 884 589 884Q541 884 503.5 870Q466 856 442 830Q418 804 408 769L92 810Q114 906 178.5 978.5Q243 1051 347.5 1091.5Q452 1132 592 1132Q696 1132 786.5 1107.5Q877 1083 945 1035.5Q1013 988 1051 918.5Q1089 849 1089 759L1089 0L761 0L761 157L752 157Q722 99 675.5 60Q629 21 567.5 0.5Q506 -20 428 -20ZM534 211Q593 211 640.5 235Q688 259 716 301Q744 343 744 398L744 505Q729 497 706.5 490Q684 483 657 477.5Q630 472 603 467.5Q576 463 551 459Q500 452 464 435Q428 418 409 391Q390 364 390 326Q390 289 409 263.5Q428 238 460 224.5Q492 211 534 211Z" transform="translate(337.94 108.00) scale(0.02441 -0.02441)" /><path d="M634 -21Q459 -21 333 51.5Q207 124 139.5 253.5Q72 383 72 555Q72 728 139.5 857.5Q207 987 333 1059.5Q459 1132 634 1132Q809 1132 935 1059.5Q1061 987 1128 857.5Q1195 728 1195 555Q1195 383 1128 253.5Q1061 124 935 51.5Q809 -21 634 -21ZM634 246Q701 246 747 285Q793 324 816.5 394Q840 464 840 557Q840 650 816.5 719.5Q793 789 747 827Q701 865 634 865Q567 865 521 827Q475 789 451.5 719.5Q428 650 428 557Q428 464 451.5 394Q475 324 521 285Q567 246 634 246Z" transform="translate(367.36 108.00) scale(0.02441 -0.02441)" /></g>
+    <g fill="#00295E"><path d="M326 -17Q259 -17 212.5 29Q166 75 166 143Q166 210 212.5 256Q259 302 326 302Q394 302 440.5 256Q487 210 487 143Q487 75 440.5 29Q394 -17 326 -17Z" transform="translate(402.31 108.00) scale(0.01172 -0.01172)" /><path d="M623 -23Q460 -23 340 49.5Q220 122 154.5 251.5Q89 381 89 553Q89 727 154.5 857.5Q220 988 340 1060Q460 1132 623 1132Q787 1132 907 1060Q1027 988 1092.5 857.5Q1158 727 1158 553Q1158 381 1092.5 251.5Q1027 122 907 49.5Q787 -23 623 -23ZM623 188Q714 188 774.5 237Q835 286 864.5 369Q894 452 894 554Q894 657 864.5 740Q835 823 774.5 872Q714 921 623 921Q532 921 472.5 872Q413 823 383.5 740.5Q354 658 354 554Q354 452 383.5 369Q413 286 472.5 237Q532 188 623 188Z" transform="translate(409.97 108.00) scale(0.01172 -0.01172)" /><path d="M138 0L138 1118L390 1118L390 931L402 931Q432 1028 507 1080.5Q582 1133 678 1133Q700 1133 727 1131Q754 1129 773 1126L773 887Q757 892 721 896Q685 900 650 900Q578 900 520.5 869Q463 838 430.5 783.5Q398 729 398 658L398 0Z" transform="translate(424.58 108.00) scale(0.01172 -0.01172)" /><path d="M620 -442Q486 -442 386.5 -408Q287 -374 223.5 -315.5Q160 -257 132 -183L352 -104Q370 -135 401.5 -168Q433 -201 485.5 -222.5Q538 -244 619 -244Q740 -244 813 -187.5Q886 -131 886 -11L886 200L864 200Q845 160 808 117.5Q771 75 708.5 46Q646 17 549 17Q421 17 316.5 77.5Q212 138 150.5 259Q89 380 89 562Q89 746 151 873Q213 1000 317.5 1066Q422 1132 551 1132Q650 1132 714 1099Q778 1066 816 1019.5Q854 973 874 933L888 933L888 1118L1143 1118L1143 -3Q1143 -152 1075 -249.5Q1007 -347 889 -394.5Q771 -442 620 -442ZM622 222Q707 222 766 262.5Q825 303 856 380Q887 457 887 564Q887 670 856.5 749.5Q826 829 767 873.5Q708 918 622 918Q534 918 474.5 871.5Q415 825 385 745.5Q355 666 355 564Q355 461 385.5 384Q416 307 475.5 264.5Q535 222 622 222Z" transform="translate(433.58 108.00) scale(0.01172 -0.01172)" /></g>
   </g>
 </svg>
 
   <nav aria-label="Pangunahing menu">
     <a href="#/">Home</a><a href="#/barangay">Barangay</a><a href="#/serbisyo">Serbisyo</a><a href="#/opisyal">Opisyal</a><a href="#/hotline">Hotline</a><a href="#/datos">Datos</a><a href="#/paaralan">Paaralan</a><a href="#/about">About</a>
   </nav>
+  <div class="lang-toggle" role="group" aria-label="Language / Wika"><button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-fil" aria-pressed="false">FIL</button></div>
   <a class="hdr911" href="tel:911" aria-label="Emergency, tawagan ang 911">☎ 911</a>
    <button class="burger" id="burger" aria-expanded="false" aria-controls="mmenu">Menu ☰</button>
 </div>
@@ -452,20 +688,30 @@ nav a.active{color:var(--gold);text-decoration:underline;text-underline-offset:5
   <a href="#/serbisyo">Serbisyo — ano ang kailangan mo?</a><a href="#/barangay">Mapa ng bayan</a><a href="#/barangay">21 barangay</a><a href="#/opisyal">Sino ang namumuno?</a><a href="#/datos">Datos at transparency</a><a href="#/hotline">Hotline — tumawag</a><a href="#/datos">Eleksyon 2025</a><a href="#/paaralan">Paaralan</a><a href="#/about">Mga hindi pa nakapaskil</a><a href="#/about">FAQ</a>
 </div></header>
 <main>
-<!-- HERO -->
+<!-- HOME: friendly numbered sections, real Kabugao content only -->
 <section class="hero" id="top" data-view="home" style="padding-top:clamp(44px,6vw,84px)">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Kabugao, Apayao · Cordillera · PSGC 1408104000</p>
-      <h1 id="hero-h1">16,425 tao. 21 barangay. <span class="hl">Lahat ng datos, nakapaskil.</span></h1>
-      <p class="sub">Mapa, opisyal, serbisyo, hotline, eleksyon, paaralan — may petsa, may pirma, may source. Ang hindi pa inilalabas ng munisipyo, sinasabi rin nang tapat dito — isang malinaw na paalala, hindi blankong card.</p>
-      <form class="searchbox" id="searchform" role="search">
-        <input id="search" type="search" placeholder="Hanapin ang barangay mo — hal. Lenneng" aria-label="Hanapin ang barangay" autocomplete="off" aria-expanded="false" aria-controls="search-results">
+      <p class="eyebrow">Kabugao, Apayao · Cordillera</p>
+      <h1 id="hero-h1">Maligayang pagdating sa <span class="hl">BetterKabugao</span></h1>
+      <p class="sub">Isang maluwag na bayan sa Cordillera, sa tabi ng Apayao River — 16,425 tao sa 21 barangay. Dito, ang serbisyo, opisyal, hotline, at datos ng bayan ay nakaayos sa simpleng salita, may source bawat numero.</p>
+      <p class="byline">Community-run portal ni Robin Tapiru, <span>isang concerned citizen — hindi ito ang official website ng munisipyo.</span></p>
+      <p class="search-label" id="search-label">Ano ang kailangan mo ngayon?</p>
+      <form class="searchbox" id="searchform" role="search" aria-labelledby="search-label">
+        <input id="search" type="search" placeholder="Hal. Lenneng" aria-label="Hanapin ang barangay" autocomplete="off" aria-expanded="false" aria-controls="search-results">
         <button type="submit">Hanapin</button>
         <div id="search-results" role="listbox" aria-label="Mga resulta"></div>
       </form>
       <p id="searchmsg" role="status"></p>
-      <div class="quick" aria-label="Mabilisang hanap">
+      <div class="task-chips" aria-label="Madalas kailanganin">
+        <a href="#/serbisyo">Kumuha ng barangay clearance</a>
+        <a href="#/serbisyo">Business permit</a>
+        <a href="#/serbisyo">Birth record</a>
+        <a href="#/hotline">Tumawag sa hotline</a>
+        <a href="#/paaralan">Hanapin ang paaralan</a>
+      </div>
+      <p class="quick-label">O dumiretso sa barangay</p>
+      <div class="quick" aria-label="Mabilisang hanap ng barangay">
         <button type="button" data-q="Poblacion">Poblacion</button>
         <button type="button" data-q="Lenneng">Lenneng</button>
         <button type="button" data-q="Dibagat">Dibagat</button>
@@ -487,22 +733,133 @@ nav a.active{color:var(--gold);text-decoration:underline;text-underline-offset:5
       <div class="float-card fc2"><b>21 barangay</b><span>mula Poblacion (2,724) hanggang Waga (159) — PSA 2024</span></div>
     </div>
   </div>
-  <div class="ticker" aria-label="Buod ng datos"><div class="ticker-track" id="ticker-track"><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>16,425</b> residente · PSA 2024</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>21</b> barangay, lahat may mapa</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>929.88 km²</b> lupa ng bayan</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>82.6%</b> turnout, Eleksyon 2025</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>40</b> paaralan · 3,699 mag-aaral</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>21 puwang. 0 pangalan.</b> punong barangay</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>₱670</b> domain · <b>₱0</b> sa tao ng Kabugao</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;Emergency? <b>911 muna</b></span></div></div>
+  <div class="ticker" aria-label="Buod ng datos"><div class="ticker-track" id="ticker-track"><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>16,425</b> residente · PSA 2024</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>21</b> barangay, lahat may mapa</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>929.88 km²</b> lupa ng bayan</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>82.6%</b> turnout, Eleksyon 2025</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>40</b> paaralan · 3,699 mag-aaral</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;Mayor <b>Bensmar B. Ligwang</b> · 2025–2028</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>₱670</b> domain · <b>₱0</b> sa tao ng Kabugao</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;Emergency? <b>911 muna</b></span></div></div>
 </section>
-<!-- HOME TEASER: overview only, full pages are separate views -->
-<section class="teaser" data-view="home"><div class="wrap">
-  <p class="eyebrow rv">Simulan dito</p>
-  <h2 class="rv">Ano ang hinahanap mo?</h2>
-  <p class="lede rv d1">Overview lang ang home na ito. Bawat paksa ay may sariling page — pindutin ang card, doon ang buong laman.</p>
-  <div class="teaser-grid">
-    <a class="tcard rv" href="#/barangay"><span class="tk">Mapa · 21 barangay</span><span class="big">Poblacion 2,724</span><h3>Aling barangay ka?</h3><p>Totoong mapa ng 21 barangay, populasyon ng bawat isa, mula Poblacion hanggang Waga (159).</p><span class="go">Buksan ang mapa →</span></a>
-    <a class="tcard gold rv d1" href="#/serbisyo"><span class="tk">Serbisyo · 8 gabay</span><h3>Ano ang kailangan mo?</h3><p>Business permit, birth records, barangay clearance, cedula, buwis, health certificate — hakbang bawat isa.</p><span class="go">Tingnan ang serbisyo →</span></a>
-    <a class="tcard navy rv d2" href="#/opisyal"><span class="tk">Opisyal · 2025–2028</span><h3>Sino ang namumuno?</h3><p>Mayor Bensmar B. Ligwang, Vice Mayor Frederick C. Amid, at ang 8 Sangguniang Bayan members.</p><span class="go">Kilalanin sila →</span></a>
-    <a class="tcard red rv" href="#/hotline"><span class="tk">Hotline · tumawag</span><span class="big">911 muna</span><h3>Emergency?</h3><p>911 palagi muna, tapos ang lokal na opisina — pindutin lang ang numero para tumawag.</p><span class="go">Lahat ng hotline →</span></a>
-    <a class="tcard rv d1" href="#/datos"><span class="tk">Datos · Eleksyon 2025</span><span class="big">82.6% turnout</span><h3>Ang bayan, sa numero</h3><p>16,425 residente, 929.88 km², at ang buong Eleksyon 2025 — bawat numero may source.</p><span class="go">Buksan ang datos →</span></a>
-    <a class="tcard gold rv d2" href="#/paaralan"><span class="tk">Paaralan · DepEd</span><span class="big">40 paaralan</span><h3>Saan nag-aaral ang bata?</h3><p>3,699 mag-aaral sa buong Kabugao. Hanapin ang paaralan ng barangay mo.</p><span class="go">Hanapin ang paaralan →</span></a>
+
+<section class="hm-sec alt" data-view="home"><div class="wrap">
+  <div class="hm-head rv"><span class="hm-num" aria-hidden="true">01</span><div>
+    <p class="eyebrow">Ang bayan sa numero</p>
+    <h2>Kabugao, sa apat na numero.</h2>
+    <p class="lede">Hindi ito hula at hindi ito press release. Bawat numero ay may source sa tabi nito — at kung wala pa kaming beripikadong datos, sinasabi namin nang diretso.</p>
+  </div></div>
+  <div class="hm-grid hm-figs">
+    <article class="hm-card rv"><span class="k">Residente · PSA 2024 POPCEN</span><p class="big"><span data-count="16425">16,425</span></p><p>Tao sa buong bayan. Ang suma ng 21 barangay ay sakto sa total na ito.</p></article>
+    <article class="hm-card rv d1"><span class="k">Barangay · may mapa</span><p class="big"><span data-count="21">21</span></p><p>Mula Poblacion (2,724) hanggang Waga (159) — lahat may hugis sa mapa.</p></article>
+    <article class="hm-card rv d2"><span class="k">Lupa · PSA OpenSTAT 2024</span><p class="big"><span data-count="929.88" data-dec="2">929.88</span><em> km²</em></p><p>Mga 17.7 tao bawat km². Maluwag ang bayan — hindi siksikan.</p></article>
+    <article class="hm-card rv d3"><span class="k">Paaralan · DepEd SY2024–25</span><p class="big"><span data-count="40">40</span></p><p>Paaralan para sa 3,699 mag-aaral sa buong Kabugao.</p></article>
   </div>
-  <p class="src" style="margin-top:22px">Bakit ganito ang site, ano ang hinihingi namin sa munisipyo, at ang ₱670/₱0 resibo — nasa <a href="#/about"><b>About page</b></a>.</p>
+  <p class="hm-note rv"><b>Paano basahin ito:</b> ang mga numero dito ay galing sa PSA, DepEd, eLGU ng munisipyo, at COMELEC — hindi sa BetterKabugao. Walang imbentong fee o figure dito; hangga’t walang Citizen’s Charter ng Kabugao, walang presyong hindi beripikado ang ilalagay namin. <a href="#/datos"><b>Buong datos at eleksyon →</b></a></p>
+</div></section>
+
+<section class="hm-sec soft" data-view="home"><div class="wrap">
+  <div class="hm-head rv"><span class="hm-num" aria-hidden="true">02</span><div>
+    <p class="eyebrow">Serbisyo at impormasyon</p>
+    <h2>Ano ang kailangan mo?</h2>
+    <p class="lede">Hanapin ayon sa gagawin mo, hindi ayon sa pangalan ng opisina. Pindutin ang card — nandoon ang mga hakbang at kung saan pupunta.</p>
+  </div></div>
+  <div class="hm-grid hm-svc">
+    <a class="hm-scard rv" href="#/serbisyo"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span><h3>Magbukas o mag-renew ng negosyo</h3><p>Business permit — Business Permits and Licensing Office, o sa eGovPH app.</p><span class="go"><span class="chip green">Pwede online</span><span>Mga hakbang →</span></span></a>
+    <a class="hm-scard rv" href="#/serbisyo"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><h3>Kumuha ng birth, marriage, o death record</h3><p>Local Civil Registry Office ang may hawak ng lokal na record.</p><span class="go"><span class="chip gold">I-verify muna</span><span>Mga hakbang →</span></span></a>
+    <a class="hm-scard rv" href="#/serbisyo"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><h3>Kumuha ng barangay clearance</h3><p>Sa barangay hall ninyo ito ini-issue. Magdala ng valid ID.</p><span class="go"><span class="chip ">Sa opisina</span><span>Mga hakbang →</span></span></a>
+    <a class="hm-scard rv" href="#/serbisyo"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><h3>Kumuha ng cedula</h3><p>Community tax — Municipal Treasurer’s Office.</p><span class="go"><span class="chip gold">I-verify muna</span><span>Mga hakbang →</span></span></a>
+    <a class="hm-scard rv" href="#/serbisyo"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M10 21v-5h4v5"/></svg></span><h3>Magbayad ng real property tax</h3><p>Treasurer at Assessor. Apat na hulog sa isang taon ayon sa batas.</p><span class="go"><span class="chip ">Sa opisina</span><span>Mga hakbang →</span></span></a>
+    <a class="hm-scard rv" href="#/serbisyo"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C7 17 4 13.5 4 9.5A8 8 0 0 1 12 3a8 8 0 0 1 8 6.5c0 4-3 7.5-8 11.5z"/><path d="M12 8v6M9 11h6"/></svg></span><h3>Kumuha ng health certificate</h3><p>Rural Health Unit ang nag-i-issue; depende sa trabaho ang requirements.</p><span class="go"><span class="chip ">Sa opisina</span><span>Mga hakbang →</span></span></a>
+    <a class="hm-scard rv" href="#/serbisyo"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h9l5 5v13"/><path d="M14 3v6h6M8 14h8M8 17h5"/></svg></span><h3>Magpatayo ng bahay o gusali</h3><p>Building permit — Municipal Engineering Office. Kumonsulta bago magtayo.</p><span class="go"><span class="chip ">Sa opisina</span><span>Mga hakbang →</span></span></a>
+    <a class="hm-scard rv" href="#/serbisyo"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.7-8-11a4.6 4.6 0 0 1 8-3.2A4.6 4.6 0 0 1 20 10c0 6.3-8 11-8 11z"/></svg></span><h3>Humingi ng social welfare assistance</h3><p>MSWDO ang humahawak ng social welfare programs ng bayan.</p><span class="go"><span class="chip ">Sa opisina</span><span>Mga hakbang →</span></span></a>
+  </div>
+  <p class="src">Tapat na paalala: wala pa kaming kopya ng Citizen’s Charter ng Kabugao, kaya walang fee o processing time dito na hindi galing sa official source. I-confirm sa opisina bago magbayad, at hingin nang nakasulat ang requirements.</p>
+</div></section>
+
+<section class="hm-sec alt" data-view="home"><div class="wrap">
+  <div class="hm-head rv"><span class="hm-num" aria-hidden="true">03</span><div>
+    <p class="eyebrow">Aling barangay ka?</p>
+    <h2>21 barangay, 21 kuwento.</h2>
+    <p class="lede">Halos magkasing-dami ang Poblacion (2,724) at Lenneng (2,709) — pero ang Poblacion ay mga 4 km² lang, ang Lenneng ay mga 175 km². At ang Waga? 159 tao. Pindutin ang pangalan, dadalhin ka sa mapa.</p>
+  </div></div>
+  <div class="hm-two">
+    <div class="hm-panel rv">
+      <h3>Pinakamarami hanggang pinakakaunti</h3>
+      <p style="color:var(--muted);font-size:var(--fs-small)">Residente, PSA 2024 POPCEN. Ang bar ay ayon sa laki ng Poblacion.</p>
+      <div class="hm-rank" id="home-rank">
+        <button type="button" data-home-bgy="Poblacion"><span>Poblacion</span><span class="bar"><i style="--w:100%"></i></span><span class="n">2,724</span></button>
+        <button type="button" data-home-bgy="Lenneng"><span>Lenneng</span><span class="bar"><i style="--w:99%"></i></span><span class="n">2,709</span></button>
+        <button type="button" data-home-bgy="Badduat"><span>Badduat</span><span class="bar"><i style="--w:40%"></i></span><span class="n">1,087</span></button>
+        <button type="button" data-home-bgy="Luttuacan"><span>Luttuacan</span><span class="bar"><i style="--w:39%"></i></span><span class="n">1,070</span></button>
+        <button type="button" data-home-bgy="Madatag"><span>Madatag</span><span class="bar"><i style="--w:34%"></i></span><span class="n">916</span></button>
+        <p class="gap" aria-hidden="true">· · · 15 pa · · ·</p>
+        <button type="button" data-home-bgy="Waga"><span>Waga</span><span class="bar"><i style="--w:6%"></i></span><span class="n">159</span></button>
+      </div>
+      <a class="hm-link" href="#/barangay">Buksan ang buong mapa ng 21 barangay →</a>
+    </div>
+    <div class="hm-panel navy rv d1">
+      <h3>Maluwag, hindi siksikan.</h3>
+      <p>929.88 km² ang lupa ng bayan para sa 16,425 tao — mga 17.7 tao bawat km² (PSA OpenSTAT 2024). Ang pinakamalaking barangay ayon sa lupa ay ang Lenneng, mga 175 km²; ang pinakamaliit ay ang Poblacion, mga 4 km².</p>
+      <p style="margin-top:14px">Ang Apayao River ang dumadaloy sa Barangay Dibagat (701 residente) — iyon ang nasa larawan sa itaas, kuha ni Andrew Garnett, public domain.</p>
+      <a class="hm-link" href="#/paaralan">Hanapin ang paaralan ng barangay mo →</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="hm-sec soft" data-view="home"><div class="wrap">
+  <div class="hm-head rv"><span class="hm-num" aria-hidden="true">04</span><div>
+    <p class="eyebrow">Mga tao at numero</p>
+    <h2>Sino ang namumuno, sino ang tatawagan?</h2>
+    <p class="lede">Pangalan at role, walang blankong picture box. At pag emergency, huwag nang mag-scroll — 911 muna, palagi.</p>
+  </div></div>
+  <div class="hm-two">
+    <div class="hm-panel rv">
+      <h3>Opisyal ng bayan, 2025–2028</h3>
+      <div class="hm-people">
+        <div class="hm-person"><span class="ini" aria-hidden="true">BL</span><div><b>Bensmar B. Ligwang</b><span>Municipal Mayor</span></div></div>
+        <div class="hm-person"><span class="ini" aria-hidden="true">FA</span><div><b>Frederick C. Amid</b><span>Municipal Vice Mayor — pinamumunuan ang Sangguniang Bayan</span></div></div>
+      </div>
+      <p class="hm-sb"><b>Sangguniang Bayan (8):</b> Arne Paul F. Ligwang · Benjie Ace L. Talimbatog · Carl Lewis M. Amid · Jayson Enciso · Jayvan Ree Mamba · Venancio Culdong · Pedro Dandan · Van Aldwin Culdong.</p>
+      <p class="src">Source: eLGU platform ng munisipyo, chineck 17 August 2026, tinugma sa COMELEC 2025 results.</p>
+      <a class="hm-link" href="#/opisyal">Kilalanin ang mga opisyal →</a>
+    </div>
+    <div class="hm-panel navy rv d1">
+      <h3>Emergency? Ito ang tawagan.</h3>
+      <p>Sunog, krimen, aksidente, medical — 911 muna bago ang kahit anong lokal na numero.</p>
+      <a class="hm-call911" href="tel:911">☎ Tawagan ang 911</a>
+      <a class="hm-call" href="tel:+639275919022"><span>MDRRMO — rescue, baha, sakuna</span><b>+63 927 591 9022</b></a>
+      <a class="hm-call" href="tel:+639670387227"><span>Kabugao Police Station</span><b>+63 967 038 7227</b></a>
+      <a class="hm-call" href="tel:+639156076569"><span>Bureau of Fire Protection</span><b>+63 915 607 6569</b></a>
+      <a class="hm-call" href="tel:+639977706611"><span>Apayao Provincial Hospital</span><b>+63 997 770 6611</b></a>
+      <p class="src" style="color:#9FC0F2">Source: Municipality of Kabugao, “Discover Kabugao” official Facebook page, 15 April 2026.</p>
+      <a class="hm-link" href="#/hotline">Lahat ng hotline →</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="hm-sec alt" data-view="home"><div class="wrap">
+  <div class="hm-head rv"><span class="hm-num" aria-hidden="true">05</span><div>
+    <p class="eyebrow">Kilalanin ang Kabugao</p>
+    <h2>Ang bayan, sa paglipas ng taon.</h2>
+    <p class="lede">Mula 5,961 tao noong 1960 hanggang 16,425 noong 2024 — kasama ang totoong dip noong 2015, hindi pinakinis. PSA census at POPCEN counts ito, hindi estimates.</p>
+  </div></div>
+  <div class="hm-timeline rv">
+    <div class="hm-tl"><b>5,961</b><span>1960</span><p>Unang bilang sa seryeng ito.</p></div>
+    <div class="hm-tl"><b>11,198</b><span>1990</span><p>Halos dumoble sa loob ng 30 taon.</p></div>
+    <div class="hm-tl"><b>16,170</b><span>2010</span><p>Pinakamataas bago ang dip.</p></div>
+    <div class="hm-tl dip"><b>15,537</b><span>2015</span><p>Bumaba — totoong dip, kaya nakapaskil.</p></div>
+    <div class="hm-tl"><b>16,425</b><span>2024</span><p>Pinakabagong POPCEN count.</p></div>
+  </div>
+  <div class="hm-grid hm-figs hm-figs3">
+    <article class="hm-card rv"><span class="k">Ilog</span><p class="big" style="font-size:1.6rem">Apayao River</p><p>Dumadaloy sa Barangay Dibagat — ang larawan sa itaas ng page na ito, ni Andrew Garnett (Wikimedia Commons, public domain).</p></article>
+    <article class="hm-card rv d1"><span class="k">Eleksyon 2025</span><p class="big">82.6<em>%</em></p><p>Turnout — 9,975 bumoto sa 12,081 rehistrado, 27 clustered precincts (COMELEC data).</p></article>
+    <article class="hm-card rv d2"><span class="k">Kalusugan</span><p class="big" style="font-size:1.6rem">Provincial Hospital</p><p>Ang Apayao Provincial Hospital ay nasa Kabugao mismo — nasa hotline ang numero nito.</p></article>
+  </div>
+  <p class="src">Source: PSA census / POPCEN counts, 1960–2024; COMELEC 2025 data via ABS-CBN Halalan at Rappler mirrors. <a href="#/datos"><b>Buong datos →</b></a></p>
+</div></section>
+
+<section class="hm-sec" data-view="home" style="padding-top:0"><div class="wrap">
+  <div class="hm-cta rv">
+    <div>
+      <h2>Ginawa ito ng isang citizen, sa ₱670.</h2>
+      <p>₱0 ang gastos sa tao ng Kabugao. Kung kaya ito ng isang concerned citizen, kaya rin ng buong pamahalaan na ipaskil ang datos ng bayan — bukas, beripikado, madaling buksan ng kahit sino. May nakita kang mali? Sabihin lang, itatama namin may source at petsa.</p>
+    </div>
+    <a class="btn" href="#/about">Bakit ginawa ito →</a>
+  </div>
 </div></section>
 <!-- BENTO SERVICES -->
 <section id="serbisyo" data-view="serbisyo"><div class="wrap">
@@ -764,13 +1121,13 @@ nav a.active{color:var(--gold);text-decoration:underline;text-underline-offset:5
     <path d="M85 24V4h9v20Z" />
     <path d="m101 28 13-18 7 6-12 16Z" />
   </g>
-  <g id="kabugao-silhouette-f" fill="#FFFFFF">
+  <g id="kabugao-silhouette-f" fill="#00295E">
     <path d="M88.8 23.5 97.7 24.1 102.4 54.8 144 97.4 133.6 122.9 112.3 111.5 106.5 112 75.8 120.8 58.7 136.5 51.9 132.8 37.9 135.4 34.2 129.7 32.1 108.9 16 95.9 36.3 95.3 49.8 79.7 80 24.6Z" />
   </g>
-  <g id="wordmark-f">
-    <g fill="#99C2F7"><path d="M150 0L150 1490L720 1490Q881 1490 988 1439Q1095 1388 1148 1301Q1201 1214 1201 1103Q1201 1012 1166 947.5Q1131 883 1072.5 843Q1014 803 941 786L941 771Q1020 767 1093 723Q1166 679 1212.5 599Q1259 519 1259 406Q1259 290 1203 198Q1147 106 1034.5 53Q922 0 751 0ZM417 223L709 223Q857 223 922.5 280Q988 337 988 426Q988 493 955 546.5Q922 600 861.5 631Q801 662 718 662L417 662ZM417 855L686 855Q757 855 813 881Q869 907 901.5 955Q934 1003 934 1069Q934 1156 873 1212Q812 1268 692 1268L417 1268Z" transform="translate(176.00 62.00) scale(0.01465 -0.01465)" /><path d="M632 -23Q463 -23 341.5 48Q220 119 154.5 248Q89 377 89 552Q89 725 153.5 855Q218 985 336.5 1058.5Q455 1132 615 1132Q717 1132 809.5 1099Q902 1066 973.5 997Q1045 928 1085.5 821.5Q1126 715 1126 568L1126 486L212 486L212 663L997 663L875 611Q875 705 846 776.5Q817 848 759.5 888Q702 928 616 928Q530 928 470 887.5Q410 847 378.5 779.5Q347 712 347 629L347 507Q347 401 383 328Q419 255 484 218Q549 181 635 181Q692 181 738.5 197.5Q785 214 819 246.5Q853 279 870 326L1109 277Q1082 187 1017 119.5Q952 52 854.5 14.5Q757 -23 632 -23Z" transform="translate(195.78 62.00) scale(0.01465 -0.01465)" /><path d="M655 1118L655 914L20 914L20 1118ZM179 1384L439 1384L439 315Q439 254 465 225.5Q491 197 550 197Q568 197 597.5 201.5Q627 206 645 210L686 9Q643 -4 598 -9.5Q553 -15 512 -15Q351 -15 265 65Q179 145 179 293Z" transform="translate(213.51 62.00) scale(0.01465 -0.01465)" /><path d="M655 1118L655 914L20 914L20 1118ZM179 1384L439 1384L439 315Q439 254 465 225.5Q491 197 550 197Q568 197 597.5 201.5Q627 206 645 210L686 9Q643 -4 598 -9.5Q553 -15 512 -15Q351 -15 265 65Q179 145 179 293Z" transform="translate(223.90 62.00) scale(0.01465 -0.01465)" /><path d="M632 -23Q463 -23 341.5 48Q220 119 154.5 248Q89 377 89 552Q89 725 153.5 855Q218 985 336.5 1058.5Q455 1132 615 1132Q717 1132 809.5 1099Q902 1066 973.5 997Q1045 928 1085.5 821.5Q1126 715 1126 568L1126 486L212 486L212 663L997 663L875 611Q875 705 846 776.5Q817 848 759.5 888Q702 928 616 928Q530 928 470 887.5Q410 847 378.5 779.5Q347 712 347 629L347 507Q347 401 383 328Q419 255 484 218Q549 181 635 181Q692 181 738.5 197.5Q785 214 819 246.5Q853 279 870 326L1109 277Q1082 187 1017 119.5Q952 52 854.5 14.5Q757 -23 632 -23Z" transform="translate(234.20 62.00) scale(0.01465 -0.01465)" /><path d="M138 0L138 1118L390 1118L390 931L402 931Q432 1028 507 1080.5Q582 1133 678 1133Q700 1133 727 1131Q754 1129 773 1126L773 887Q757 892 721 896Q685 900 650 900Q578 900 520.5 869Q463 838 430.5 783.5Q398 729 398 658L398 0Z" transform="translate(251.94 62.00) scale(0.01465 -0.01465)" /></g>
-    <g fill="#FFFFFF"><path d="M381 301L381 609Q424 697 466 770Q508 843 560.5 917Q613 991 686 1083L1018 1490L1442 1490L816 743L784 756ZM116 0L116 1490L469 1490L469 1124L462 721L469 549L469 0ZM1048 0L645 637L868 898L1463 0Z" transform="translate(176.00 108.00) scale(0.02441 -0.02441)" /><path d="M428 -20Q321 -20 237.5 16.5Q154 53 107 126.5Q60 200 60 310Q60 403 92.5 467Q125 531 183 571Q241 611 316 632Q391 653 476 660Q571 668 629 677.5Q687 687 714 706Q741 725 741 759L741 763Q741 802 723 829Q705 856 671 870Q637 884 589 884Q541 884 503.5 870Q466 856 442 830Q418 804 408 769L92 810Q114 906 178.5 978.5Q243 1051 347.5 1091.5Q452 1132 592 1132Q696 1132 786.5 1107.5Q877 1083 945 1035.5Q1013 988 1051 918.5Q1089 849 1089 759L1089 0L761 0L761 157L752 157Q722 99 675.5 60Q629 21 567.5 0.5Q506 -20 428 -20ZM534 211Q593 211 640.5 235Q688 259 716 301Q744 343 744 398L744 505Q729 497 706.5 490Q684 483 657 477.5Q630 472 603 467.5Q576 463 551 459Q500 452 464 435Q428 418 409 391Q390 364 390 326Q390 289 409 263.5Q428 238 460 224.5Q492 211 534 211Z" transform="translate(212.91 108.00) scale(0.02441 -0.02441)" /><path d="M786 -16Q701 -16 638.5 12.5Q576 41 535 86Q494 131 472 181L460 181L460 0L115 0L115 1490L464 1490L464 926L472 926Q493 977 533.5 1024Q574 1071 636.5 1101.5Q699 1132 788 1132Q906 1132 1007.5 1070.5Q1109 1009 1171.5 881.5Q1234 754 1234 558Q1234 368 1174 240.5Q1114 113 1012 48.5Q910 -16 786 -16ZM667 256Q734 256 780.5 293.5Q827 331 851 399.5Q875 468 875 558Q875 649 851 716.5Q827 784 781 821.5Q735 859 667 859Q600 859 553 822.5Q506 786 481 718.5Q456 651 456 558Q456 467 481 399Q506 331 553.5 293.5Q601 256 667 256Z" transform="translate(242.33 108.00) scale(0.02441 -0.02441)" /><path d="M503 -14Q386 -14 298.5 38Q211 90 163 185Q115 280 115 406L115 1118L464 1118L464 474Q464 380 512.5 326.5Q561 273 646 273Q704 273 746.5 297.5Q789 322 813 368.5Q837 415 837 480L837 1118L1186 1118L1186 0L858 0L852 282L867 282Q825 148 737 67Q649 -14 503 -14Z" transform="translate(274.22 108.00) scale(0.02441 -0.02441)" /><path d="M630 -442Q484 -442 375 -405Q266 -368 198.5 -302Q131 -236 111 -149L414 -87Q424 -117 451 -142.5Q478 -168 522 -183.5Q566 -199 628 -199Q735 -199 792.5 -151Q850 -103 850 -3L850 195L823 195Q803 145 763.5 104Q724 63 663.5 39Q603 15 520 15Q397 15 295.5 72.5Q194 130 133 250.5Q72 371 72 559Q72 755 135 882Q198 1009 299.5 1070.5Q401 1132 519 1132Q608 1132 671.5 1102Q735 1072 776.5 1024.5Q818 977 839 926L849 926L849 1118L1194 1118L1194 25Q1194 -129 1122.5 -233Q1051 -337 924 -389.5Q797 -442 630 -442ZM639 271Q706 271 753 305Q800 339 825 404.5Q850 470 850 560Q850 652 825 719Q800 786 753.5 822.5Q707 859 639 859Q572 859 525.5 821.5Q479 784 455 717Q431 650 431 560Q431 470 455 405Q479 340 525.5 305.5Q572 271 639 271Z" transform="translate(305.98 108.00) scale(0.02441 -0.02441)" /><path d="M428 -20Q321 -20 237.5 16.5Q154 53 107 126.5Q60 200 60 310Q60 403 92.5 467Q125 531 183 571Q241 611 316 632Q391 653 476 660Q571 668 629 677.5Q687 687 714 706Q741 725 741 759L741 763Q741 802 723 829Q705 856 671 870Q637 884 589 884Q541 884 503.5 870Q466 856 442 830Q418 804 408 769L92 810Q114 906 178.5 978.5Q243 1051 347.5 1091.5Q452 1132 592 1132Q696 1132 786.5 1107.5Q877 1083 945 1035.5Q1013 988 1051 918.5Q1089 849 1089 759L1089 0L761 0L761 157L752 157Q722 99 675.5 60Q629 21 567.5 0.5Q506 -20 428 -20ZM534 211Q593 211 640.5 235Q688 259 716 301Q744 343 744 398L744 505Q729 497 706.5 490Q684 483 657 477.5Q630 472 603 467.5Q576 463 551 459Q500 452 464 435Q428 418 409 391Q390 364 390 326Q390 289 409 263.5Q428 238 460 224.5Q492 211 534 211Z" transform="translate(337.94 108.00) scale(0.02441 -0.02441)" /><path d="M634 -21Q459 -21 333 51.5Q207 124 139.5 253.5Q72 383 72 555Q72 728 139.5 857.5Q207 987 333 1059.5Q459 1132 634 1132Q809 1132 935 1059.5Q1061 987 1128 857.5Q1195 728 1195 555Q1195 383 1128 253.5Q1061 124 935 51.5Q809 -21 634 -21ZM634 246Q701 246 747 285Q793 324 816.5 394Q840 464 840 557Q840 650 816.5 719.5Q793 789 747 827Q701 865 634 865Q567 865 521 827Q475 789 451.5 719.5Q428 650 428 557Q428 464 451.5 394Q475 324 521 285Q567 246 634 246Z" transform="translate(367.36 108.00) scale(0.02441 -0.02441)" /></g>
-    <g fill="#99C2F7"><path d="M326 -17Q259 -17 212.5 29Q166 75 166 143Q166 210 212.5 256Q259 302 326 302Q394 302 440.5 256Q487 210 487 143Q487 75 440.5 29Q394 -17 326 -17Z" transform="translate(402.31 108.00) scale(0.01172 -0.01172)" /><path d="M623 -23Q460 -23 340 49.5Q220 122 154.5 251.5Q89 381 89 553Q89 727 154.5 857.5Q220 988 340 1060Q460 1132 623 1132Q787 1132 907 1060Q1027 988 1092.5 857.5Q1158 727 1158 553Q1158 381 1092.5 251.5Q1027 122 907 49.5Q787 -23 623 -23ZM623 188Q714 188 774.5 237Q835 286 864.5 369Q894 452 894 554Q894 657 864.5 740Q835 823 774.5 872Q714 921 623 921Q532 921 472.5 872Q413 823 383.5 740.5Q354 658 354 554Q354 452 383.5 369Q413 286 472.5 237Q532 188 623 188Z" transform="translate(409.97 108.00) scale(0.01172 -0.01172)" /><path d="M138 0L138 1118L390 1118L390 931L402 931Q432 1028 507 1080.5Q582 1133 678 1133Q700 1133 727 1131Q754 1129 773 1126L773 887Q757 892 721 896Q685 900 650 900Q578 900 520.5 869Q463 838 430.5 783.5Q398 729 398 658L398 0Z" transform="translate(424.58 108.00) scale(0.01172 -0.01172)" /><path d="M620 -442Q486 -442 386.5 -408Q287 -374 223.5 -315.5Q160 -257 132 -183L352 -104Q370 -135 401.5 -168Q433 -201 485.5 -222.5Q538 -244 619 -244Q740 -244 813 -187.5Q886 -131 886 -11L886 200L864 200Q845 160 808 117.5Q771 75 708.5 46Q646 17 549 17Q421 17 316.5 77.5Q212 138 150.5 259Q89 380 89 562Q89 746 151 873Q213 1000 317.5 1066Q422 1132 551 1132Q650 1132 714 1099Q778 1066 816 1019.5Q854 973 874 933L888 933L888 1118L1143 1118L1143 -3Q1143 -152 1075 -249.5Q1007 -347 889 -394.5Q771 -442 620 -442ZM622 222Q707 222 766 262.5Q825 303 856 380Q887 457 887 564Q887 670 856.5 749.5Q826 829 767 873.5Q708 918 622 918Q534 918 474.5 871.5Q415 825 385 745.5Q355 666 355 564Q355 461 385.5 384Q416 307 475.5 264.5Q535 222 622 222Z" transform="translate(433.58 108.00) scale(0.01172 -0.01172)" /></g>
+  <g id="wordmark-f" data-dark="1">
+    <g fill="#00295E"><path d="M150 0L150 1490L720 1490Q881 1490 988 1439Q1095 1388 1148 1301Q1201 1214 1201 1103Q1201 1012 1166 947.5Q1131 883 1072.5 843Q1014 803 941 786L941 771Q1020 767 1093 723Q1166 679 1212.5 599Q1259 519 1259 406Q1259 290 1203 198Q1147 106 1034.5 53Q922 0 751 0ZM417 223L709 223Q857 223 922.5 280Q988 337 988 426Q988 493 955 546.5Q922 600 861.5 631Q801 662 718 662L417 662ZM417 855L686 855Q757 855 813 881Q869 907 901.5 955Q934 1003 934 1069Q934 1156 873 1212Q812 1268 692 1268L417 1268Z" transform="translate(176.00 62.00) scale(0.01465 -0.01465)" /><path d="M632 -23Q463 -23 341.5 48Q220 119 154.5 248Q89 377 89 552Q89 725 153.5 855Q218 985 336.5 1058.5Q455 1132 615 1132Q717 1132 809.5 1099Q902 1066 973.5 997Q1045 928 1085.5 821.5Q1126 715 1126 568L1126 486L212 486L212 663L997 663L875 611Q875 705 846 776.5Q817 848 759.5 888Q702 928 616 928Q530 928 470 887.5Q410 847 378.5 779.5Q347 712 347 629L347 507Q347 401 383 328Q419 255 484 218Q549 181 635 181Q692 181 738.5 197.5Q785 214 819 246.5Q853 279 870 326L1109 277Q1082 187 1017 119.5Q952 52 854.5 14.5Q757 -23 632 -23Z" transform="translate(195.78 62.00) scale(0.01465 -0.01465)" /><path d="M655 1118L655 914L20 914L20 1118ZM179 1384L439 1384L439 315Q439 254 465 225.5Q491 197 550 197Q568 197 597.5 201.5Q627 206 645 210L686 9Q643 -4 598 -9.5Q553 -15 512 -15Q351 -15 265 65Q179 145 179 293Z" transform="translate(213.51 62.00) scale(0.01465 -0.01465)" /><path d="M655 1118L655 914L20 914L20 1118ZM179 1384L439 1384L439 315Q439 254 465 225.5Q491 197 550 197Q568 197 597.5 201.5Q627 206 645 210L686 9Q643 -4 598 -9.5Q553 -15 512 -15Q351 -15 265 65Q179 145 179 293Z" transform="translate(223.90 62.00) scale(0.01465 -0.01465)" /><path d="M632 -23Q463 -23 341.5 48Q220 119 154.5 248Q89 377 89 552Q89 725 153.5 855Q218 985 336.5 1058.5Q455 1132 615 1132Q717 1132 809.5 1099Q902 1066 973.5 997Q1045 928 1085.5 821.5Q1126 715 1126 568L1126 486L212 486L212 663L997 663L875 611Q875 705 846 776.5Q817 848 759.5 888Q702 928 616 928Q530 928 470 887.5Q410 847 378.5 779.5Q347 712 347 629L347 507Q347 401 383 328Q419 255 484 218Q549 181 635 181Q692 181 738.5 197.5Q785 214 819 246.5Q853 279 870 326L1109 277Q1082 187 1017 119.5Q952 52 854.5 14.5Q757 -23 632 -23Z" transform="translate(234.20 62.00) scale(0.01465 -0.01465)" /><path d="M138 0L138 1118L390 1118L390 931L402 931Q432 1028 507 1080.5Q582 1133 678 1133Q700 1133 727 1131Q754 1129 773 1126L773 887Q757 892 721 896Q685 900 650 900Q578 900 520.5 869Q463 838 430.5 783.5Q398 729 398 658L398 0Z" transform="translate(251.94 62.00) scale(0.01465 -0.01465)" /></g>
+    <g fill="#00295E"><path d="M381 301L381 609Q424 697 466 770Q508 843 560.5 917Q613 991 686 1083L1018 1490L1442 1490L816 743L784 756ZM116 0L116 1490L469 1490L469 1124L462 721L469 549L469 0ZM1048 0L645 637L868 898L1463 0Z" transform="translate(176.00 108.00) scale(0.02441 -0.02441)" /><path d="M428 -20Q321 -20 237.5 16.5Q154 53 107 126.5Q60 200 60 310Q60 403 92.5 467Q125 531 183 571Q241 611 316 632Q391 653 476 660Q571 668 629 677.5Q687 687 714 706Q741 725 741 759L741 763Q741 802 723 829Q705 856 671 870Q637 884 589 884Q541 884 503.5 870Q466 856 442 830Q418 804 408 769L92 810Q114 906 178.5 978.5Q243 1051 347.5 1091.5Q452 1132 592 1132Q696 1132 786.5 1107.5Q877 1083 945 1035.5Q1013 988 1051 918.5Q1089 849 1089 759L1089 0L761 0L761 157L752 157Q722 99 675.5 60Q629 21 567.5 0.5Q506 -20 428 -20ZM534 211Q593 211 640.5 235Q688 259 716 301Q744 343 744 398L744 505Q729 497 706.5 490Q684 483 657 477.5Q630 472 603 467.5Q576 463 551 459Q500 452 464 435Q428 418 409 391Q390 364 390 326Q390 289 409 263.5Q428 238 460 224.5Q492 211 534 211Z" transform="translate(212.91 108.00) scale(0.02441 -0.02441)" /><path d="M786 -16Q701 -16 638.5 12.5Q576 41 535 86Q494 131 472 181L460 181L460 0L115 0L115 1490L464 1490L464 926L472 926Q493 977 533.5 1024Q574 1071 636.5 1101.5Q699 1132 788 1132Q906 1132 1007.5 1070.5Q1109 1009 1171.5 881.5Q1234 754 1234 558Q1234 368 1174 240.5Q1114 113 1012 48.5Q910 -16 786 -16ZM667 256Q734 256 780.5 293.5Q827 331 851 399.5Q875 468 875 558Q875 649 851 716.5Q827 784 781 821.5Q735 859 667 859Q600 859 553 822.5Q506 786 481 718.5Q456 651 456 558Q456 467 481 399Q506 331 553.5 293.5Q601 256 667 256Z" transform="translate(242.33 108.00) scale(0.02441 -0.02441)" /><path d="M503 -14Q386 -14 298.5 38Q211 90 163 185Q115 280 115 406L115 1118L464 1118L464 474Q464 380 512.5 326.5Q561 273 646 273Q704 273 746.5 297.5Q789 322 813 368.5Q837 415 837 480L837 1118L1186 1118L1186 0L858 0L852 282L867 282Q825 148 737 67Q649 -14 503 -14Z" transform="translate(274.22 108.00) scale(0.02441 -0.02441)" /><path d="M630 -442Q484 -442 375 -405Q266 -368 198.5 -302Q131 -236 111 -149L414 -87Q424 -117 451 -142.5Q478 -168 522 -183.5Q566 -199 628 -199Q735 -199 792.5 -151Q850 -103 850 -3L850 195L823 195Q803 145 763.5 104Q724 63 663.5 39Q603 15 520 15Q397 15 295.5 72.5Q194 130 133 250.5Q72 371 72 559Q72 755 135 882Q198 1009 299.5 1070.5Q401 1132 519 1132Q608 1132 671.5 1102Q735 1072 776.5 1024.5Q818 977 839 926L849 926L849 1118L1194 1118L1194 25Q1194 -129 1122.5 -233Q1051 -337 924 -389.5Q797 -442 630 -442ZM639 271Q706 271 753 305Q800 339 825 404.5Q850 470 850 560Q850 652 825 719Q800 786 753.5 822.5Q707 859 639 859Q572 859 525.5 821.5Q479 784 455 717Q431 650 431 560Q431 470 455 405Q479 340 525.5 305.5Q572 271 639 271Z" transform="translate(305.98 108.00) scale(0.02441 -0.02441)" /><path d="M428 -20Q321 -20 237.5 16.5Q154 53 107 126.5Q60 200 60 310Q60 403 92.5 467Q125 531 183 571Q241 611 316 632Q391 653 476 660Q571 668 629 677.5Q687 687 714 706Q741 725 741 759L741 763Q741 802 723 829Q705 856 671 870Q637 884 589 884Q541 884 503.5 870Q466 856 442 830Q418 804 408 769L92 810Q114 906 178.5 978.5Q243 1051 347.5 1091.5Q452 1132 592 1132Q696 1132 786.5 1107.5Q877 1083 945 1035.5Q1013 988 1051 918.5Q1089 849 1089 759L1089 0L761 0L761 157L752 157Q722 99 675.5 60Q629 21 567.5 0.5Q506 -20 428 -20ZM534 211Q593 211 640.5 235Q688 259 716 301Q744 343 744 398L744 505Q729 497 706.5 490Q684 483 657 477.5Q630 472 603 467.5Q576 463 551 459Q500 452 464 435Q428 418 409 391Q390 364 390 326Q390 289 409 263.5Q428 238 460 224.5Q492 211 534 211Z" transform="translate(337.94 108.00) scale(0.02441 -0.02441)" /><path d="M634 -21Q459 -21 333 51.5Q207 124 139.5 253.5Q72 383 72 555Q72 728 139.5 857.5Q207 987 333 1059.5Q459 1132 634 1132Q809 1132 935 1059.5Q1061 987 1128 857.5Q1195 728 1195 555Q1195 383 1128 253.5Q1061 124 935 51.5Q809 -21 634 -21ZM634 246Q701 246 747 285Q793 324 816.5 394Q840 464 840 557Q840 650 816.5 719.5Q793 789 747 827Q701 865 634 865Q567 865 521 827Q475 789 451.5 719.5Q428 650 428 557Q428 464 451.5 394Q475 324 521 285Q567 246 634 246Z" transform="translate(367.36 108.00) scale(0.02441 -0.02441)" /></g>
+    <g fill="#00295E"><path d="M326 -17Q259 -17 212.5 29Q166 75 166 143Q166 210 212.5 256Q259 302 326 302Q394 302 440.5 256Q487 210 487 143Q487 75 440.5 29Q394 -17 326 -17Z" transform="translate(402.31 108.00) scale(0.01172 -0.01172)" /><path d="M623 -23Q460 -23 340 49.5Q220 122 154.5 251.5Q89 381 89 553Q89 727 154.5 857.5Q220 988 340 1060Q460 1132 623 1132Q787 1132 907 1060Q1027 988 1092.5 857.5Q1158 727 1158 553Q1158 381 1092.5 251.5Q1027 122 907 49.5Q787 -23 623 -23ZM623 188Q714 188 774.5 237Q835 286 864.5 369Q894 452 894 554Q894 657 864.5 740Q835 823 774.5 872Q714 921 623 921Q532 921 472.5 872Q413 823 383.5 740.5Q354 658 354 554Q354 452 383.5 369Q413 286 472.5 237Q532 188 623 188Z" transform="translate(409.97 108.00) scale(0.01172 -0.01172)" /><path d="M138 0L138 1118L390 1118L390 931L402 931Q432 1028 507 1080.5Q582 1133 678 1133Q700 1133 727 1131Q754 1129 773 1126L773 887Q757 892 721 896Q685 900 650 900Q578 900 520.5 869Q463 838 430.5 783.5Q398 729 398 658L398 0Z" transform="translate(424.58 108.00) scale(0.01172 -0.01172)" /><path d="M620 -442Q486 -442 386.5 -408Q287 -374 223.5 -315.5Q160 -257 132 -183L352 -104Q370 -135 401.5 -168Q433 -201 485.5 -222.5Q538 -244 619 -244Q740 -244 813 -187.5Q886 -131 886 -11L886 200L864 200Q845 160 808 117.5Q771 75 708.5 46Q646 17 549 17Q421 17 316.5 77.5Q212 138 150.5 259Q89 380 89 562Q89 746 151 873Q213 1000 317.5 1066Q422 1132 551 1132Q650 1132 714 1099Q778 1066 816 1019.5Q854 973 874 933L888 933L888 1118L1143 1118L1143 -3Q1143 -152 1075 -249.5Q1007 -347 889 -394.5Q771 -442 620 -442ZM622 222Q707 222 766 262.5Q825 303 856 380Q887 457 887 564Q887 670 856.5 749.5Q826 829 767 873.5Q708 918 622 918Q534 918 474.5 871.5Q415 825 385 745.5Q355 666 355 564Q355 461 385.5 384Q416 307 475.5 264.5Q535 222 622 222Z" transform="translate(433.58 108.00) scale(0.01172 -0.01172)" /></g>
   </g>
 </svg>
 <p style="margin-top:16px">BetterKabugao — nakapaskil ang datos ng Kabugao, Apayao. Independent at volunteer-run ni Robin Tapiru, bahagi ng BetterGov.ph / BetterLGU volunteer network. Hindi ito ang official website ng munisipyo.</p></div>
@@ -817,7 +1174,7 @@ var h1=document.getElementById("hero-h1");
   requestAnimationFrame(function(){requestAnimationFrame(function(){document.querySelector(".hero").classList.add("in")})});
 })();
 /* ticker */
-(function(){var items=["<b>16,425</b> residente · PSA 2024","<b>21</b> barangay, lahat may mapa","<b>929.88 km²</b> lupa ng bayan","<b>82.6%</b> turnout, Eleksyon 2025","<b>40</b> paaralan · 3,699 mag-aaral","<b>21 puwang. 0 pangalan.</b> punong barangay","<b>₱670</b> domain · <b>₱0</b> sa tao ng Kabugao","Emergency? <b>911 muna</b>"];
+(function(){var items=["<b>16,425</b> residente · PSA 2024","<b>21</b> barangay, lahat may mapa","<b>929.88 km²</b> lupa ng bayan","<b>82.6%</b> turnout, Eleksyon 2025","<b>40</b> paaralan · 3,699 mag-aaral","Mayor <b>Bensmar B. Ligwang</b> · 2025–2028","<b>₱670</b> domain · <b>₱0</b> sa tao ng Kabugao","Emergency? <b>911 muna</b>"];
   var track=document.getElementById("ticker-track");
   var dup=document.createElement("span");dup.setAttribute("aria-hidden","true");dup.style.display="contents";
   dup.innerHTML=track.innerHTML;track.appendChild(dup);})();
@@ -864,6 +1221,7 @@ document.getElementById("searchform").addEventListener("submit",function(e){
   else{smsg.textContent="Walang barangay na “"+input.value+"” sa Kabugao. Subukan ang Poblacion, Lenneng, o Waga.";results.classList.remove("open")}
 });
 document.querySelectorAll(".quick button").forEach(function(btn){btn.addEventListener("click",function(){input.value=btn.getAttribute("data-q");gotoBarangay(btn.getAttribute("data-q"))})});
+document.querySelectorAll("[data-home-bgy]").forEach(function(btn){btn.addEventListener("click",function(){gotoBarangay(btn.getAttribute("data-home-bgy"))})});
 document.addEventListener("click",function(e){if(!e.target.closest(".searchbox"))results.classList.remove("open")});
 /* map + panel */
 var panel={name:document.getElementById("p-name"),pop:document.getElementById("p-pop"),share:document.getElementById("p-share"),area:document.getElementById("p-area"),psgc:document.getElementById("p-psgc"),schools:document.getElementById("p-schools")};
@@ -1010,6 +1368,57 @@ function applyRoute(){
 }
 window.addEventListener("hashchange",applyRoute);
 applyRoute();
+})();
+</script>
+
+<script>
+/* EN/FIL toggle: English default, Filipino originals restored exactly.
+   Scope: nav, headings, buttons, hero, teasers, section titles. Names/numbers untouched. */
+(function(){
+"use strict";
+var DICT={"Lumaktaw sa mapa": "Skip to the map", "Paunawa:": "Notice:", "Hindi ito ang official website ng Municipality of Kabugao. Independent at volunteer-run ni Robin Tapiru, bahagi ng BetterGov.ph / BetterLGU network.": "This is not the official website of the Municipality of Kabugao. It is independent and volunteer-run by Robin Tapiru, part of the BetterGov.ph / BetterLGU network.", "Emergency — tawagan ang 911": "Emergency — call 911", "Serbisyo": "Services", "Opisyal": "Officials", "Datos": "Data", "Paaralan": "Schools", "Serbisyo — ano ang kailangan mo?": "Services — what do you need?", "Mapa ng bayan": "Town map", "Sino ang namumuno?": "Who leads the town?", "Datos at transparency": "Data and transparency", "Hotline — tumawag": "Hotlines — call", "Eleksyon 2025": "2025 Elections", "Mga hindi pa nakapaskil": "Not yet published", "Isara ✕": "Close ✕", "Isang maluwag na bayan sa Cordillera, sa tabi ng Apayao River — 16,425 tao sa 21 barangay. Dito, ang serbisyo, opisyal, hotline, at datos ng bayan ay nakaayos sa simpleng salita, may source bawat numero.": "A spacious town in the Cordillera, beside the Apayao River — 16,425 people in 21 barangays. Here, the town's services, officials, hotlines, and data are laid out in plain language, with a source for every number.", "Community-run portal ni Robin Tapiru,": "A community-run portal by Robin Tapiru,", "isang concerned citizen — hindi ito ang official website ng munisipyo.": "a concerned citizen — this is not the municipal government's official website.", "Ano ang kailangan mo ngayon?": "What do you need today?", "Hanapin": "Search", "Kumuha ng barangay clearance": "Get a barangay clearance", "Tumawag sa hotline": "Call a hotline", "Hanapin ang paaralan": "Find a school", "O dumiretso sa barangay": "Or go straight to a barangay", "Residente · PSA 2024": "Residents · PSA 2024", "Barangay, may mapa": "Barangays, mapped", "Gastos sa tao ng Kabugao": "Cost to the people of Kabugao", "Domain, bulsa ni Robin": "Domain, from Robin's pocket", "ANG APAYAO RIVER SA BARANGAY DIBAGAT · LARAWAN NI ANDREW GARNETT, WIKIMEDIA COMMONS, PUBLIC DOMAIN": "THE APAYAO RIVER IN BARANGAY DIBAGAT · PHOTO BY ANDREW GARNETT, WIKIMEDIA COMMONS, PUBLIC DOMAIN", "lupa ng bayan (PSA OpenSTAT 2024) — mga 17.7 tao bawat km²": "of town land (PSA OpenSTAT 2024) — about 17.7 people per km²", "mula Poblacion (2,724) hanggang Waga (159) — PSA 2024": "from Poblacion (2,724) to Waga (159) — PSA 2024", "residente · PSA 2024": "residents · PSA 2024", "barangay, lahat may mapa": "barangays, all mapped", "lupa ng bayan": "of town land", "turnout, Eleksyon 2025": "turnout, 2025 elections", "paaralan · 3,699 mag-aaral": "schools · 3,699 students", "sa tao ng Kabugao": "to the people of Kabugao", "911 muna": "911 first", "Ang bayan sa numero": "The town in numbers", "Kabugao, sa apat na numero.": "Kabugao, in four numbers.", "Hindi ito hula at hindi ito press release. Bawat numero ay may source sa tabi nito — at kung wala pa kaming beripikadong datos, sinasabi namin nang diretso.": "These are not guesses and not a press release. Every number has its source beside it — and where we have no verified data yet, we say so plainly.", "Residente · PSA 2024 POPCEN": "Residents · PSA 2024 POPCEN", "Tao sa buong bayan. Ang suma ng 21 barangay ay sakto sa total na ito.": "People in the whole town. The 21 barangays add up exactly to this total.", "Barangay · may mapa": "Barangays · mapped", "Mula Poblacion (2,724) hanggang Waga (159) — lahat may hugis sa mapa.": "From Poblacion (2,724) to Waga (159) — every one has a shape on the map.", "Lupa · PSA OpenSTAT 2024": "Land · PSA OpenSTAT 2024", "Mga 17.7 tao bawat km². Maluwag ang bayan — hindi siksikan.": "About 17.7 people per km². The town has room — it is not crowded.", "Paaralan · DepEd SY2024–25": "Schools · DepEd SY2024–25", "Paaralan para sa 3,699 mag-aaral sa buong Kabugao.": "Schools for 3,699 students across Kabugao.", "Paano basahin ito:": "How to read this:", "ang mga numero dito ay galing sa PSA, DepEd, eLGU ng munisipyo, at COMELEC — hindi sa BetterKabugao. Walang imbentong fee o figure dito; hangga’t walang Citizen’s Charter ng Kabugao, walang presyong hindi beripikado ang ilalagay namin.": "the numbers here come from PSA, DepEd, the municipality's eLGU, and COMELEC — not from BetterKabugao. There are no invented fees or figures here; until Kabugao's Citizen's Charter is available, we will not post any unverified price. ", "Buong datos at eleksyon →": "Full data and elections →", "Serbisyo at impormasyon": "Services and information", "Ano ang kailangan mo?": "What do you need?", "Hanapin ayon sa gagawin mo, hindi ayon sa pangalan ng opisina. Pindutin ang card — nandoon ang mga hakbang at kung saan pupunta.": "Search by what you need to do, not by office name. Tap a card — the steps and where to go are there.", "Magbukas o mag-renew ng negosyo": "Open or renew a business", "Business permit — Business Permits and Licensing Office, o sa eGovPH app.": "Business permit — Business Permits and Licensing Office, or the eGovPH app.", "Pwede online": "Available online", "Mga hakbang →": "Steps →", "Kumuha ng birth, marriage, o death record": "Get a birth, marriage, or death record", "Local Civil Registry Office ang may hawak ng lokal na record.": "The Local Civil Registry Office holds the local record.", "I-verify muna": "Verify first", "Sa barangay hall ninyo ito ini-issue. Magdala ng valid ID.": "Your barangay hall issues this. Bring a valid ID.", "Sa opisina": "At the office", "Kumuha ng cedula": "Get a cedula", "Community tax — Municipal Treasurer’s Office.": "Community tax — Municipal Treasurer's Office.", "Magbayad ng real property tax": "Pay real property tax", "Treasurer at Assessor. Apat na hulog sa isang taon ayon sa batas.": "Treasurer and Assessor. Four installments a year, by law.", "Kumuha ng health certificate": "Get a health certificate", "Rural Health Unit ang nag-i-issue; depende sa trabaho ang requirements.": "The Rural Health Unit issues it; requirements depend on the job.", "Magpatayo ng bahay o gusali": "Build a house or building", "Building permit — Municipal Engineering Office. Kumonsulta bago magtayo.": "Building permit — Municipal Engineering Office. Consult them before building.", "Humingi ng social welfare assistance": "Ask for social welfare assistance", "MSWDO ang humahawak ng social welfare programs ng bayan.": "The MSWDO runs the town's social welfare programs.", "Tapat na paalala: wala pa kaming kopya ng Citizen’s Charter ng Kabugao, kaya walang fee o processing time dito na hindi galing sa official source. I-confirm sa opisina bago magbayad, at hingin nang nakasulat ang requirements.": "An honest note: we do not yet have a copy of Kabugao's Citizen's Charter, so there is no fee or processing time here that does not come from an official source. Confirm with the office before paying, and ask for the requirements in writing.", "Aling barangay ka?": "Which barangay are you in?", "21 barangay, 21 kuwento.": "21 barangays, 21 stories.", "Halos magkasing-dami ang Poblacion (2,724) at Lenneng (2,709) — pero ang Poblacion ay mga 4 km² lang, ang Lenneng ay mga 175 km². At ang Waga? 159 tao. Pindutin ang pangalan, dadalhin ka sa mapa.": "Poblacion (2,724) and Lenneng (2,709) have almost the same population — but Poblacion is only about 4 km², while Lenneng is about 175 km². And Waga? 159 people. Tap a name and it will take you to the map.", "Pinakamarami hanggang pinakakaunti": "Largest to smallest", "Residente, PSA 2024 POPCEN. Ang bar ay ayon sa laki ng Poblacion.": "Residents, PSA 2024 POPCEN. Bars are scaled to Poblacion.", "· · · 15 pa · · ·": "· · · 15 more · · ·", "Buksan ang buong mapa ng 21 barangay →": "Open the full map of 21 barangays →", "Maluwag, hindi siksikan.": "Spacious, not crowded.", "929.88 km² ang lupa ng bayan para sa 16,425 tao — mga 17.7 tao bawat km² (PSA OpenSTAT 2024). Ang pinakamalaking barangay ayon sa lupa ay ang Lenneng, mga 175 km²; ang pinakamaliit ay ang Poblacion, mga 4 km².": "The town has 929.88 km² of land for 16,425 people — about 17.7 people per km² (PSA OpenSTAT 2024). The largest barangay by land is Lenneng, about 175 km²; the smallest is Poblacion, about 4 km².", "Ang Apayao River ang dumadaloy sa Barangay Dibagat (701 residente) — iyon ang nasa larawan sa itaas, kuha ni Andrew Garnett, public domain.": "The Apayao River flows through Barangay Dibagat (701 residents) — that is the photo above, by Andrew Garnett, public domain.", "Hanapin ang paaralan ng barangay mo →": "Find your barangay's school →", "Mga tao at numero": "People and numbers", "Sino ang namumuno, sino ang tatawagan?": "Who leads, and who do you call?", "Pangalan at role, walang blankong picture box. At pag emergency, huwag nang mag-scroll — 911 muna, palagi.": "Names and roles, no blank picture boxes. And in an emergency, do not scroll — 911 first, always.", "Opisyal ng bayan, 2025–2028": "Town officials, 2025–2028", "Municipal Vice Mayor — pinamumunuan ang Sangguniang Bayan": "Municipal Vice Mayor — presides over the Sangguniang Bayan", "Source: eLGU platform ng munisipyo, chineck 17 August 2026, tinugma sa COMELEC 2025 results.": "Source: the municipality's eLGU platform, checked 17 August 2026, matched against COMELEC 2025 results.", "Kilalanin ang mga opisyal →": "Meet the officials →", "Emergency? Ito ang tawagan.": "Emergency? Call these numbers.", "Sunog, krimen, aksidente, medical — 911 muna bago ang kahit anong lokal na numero.": "Fire, crime, accident, medical — 911 first, before any local number.", "☎ Tawagan ang 911": "☎ Call 911", "MDRRMO — rescue, baha, sakuna": "MDRRMO — rescue, flood, disaster", "Source: Municipality of Kabugao, “Discover Kabugao” official Facebook page, 15 April 2026.": "Source: Municipality of Kabugao, “Discover Kabugao” official Facebook page, 15 April 2026.", "Lahat ng hotline →": "All hotlines →", "Kilalanin ang Kabugao": "Get to know Kabugao", "Ang bayan, sa paglipas ng taon.": "The town, over the years.", "Mula 5,961 tao noong 1960 hanggang 16,425 noong 2024 — kasama ang totoong dip noong 2015, hindi pinakinis. PSA census at POPCEN counts ito, hindi estimates.": "From 5,961 people in 1960 to 16,425 in 2024 — including the real dip in 2015, not smoothed over. These are PSA census and POPCEN counts, not estimates.", "Unang bilang sa seryeng ito.": "First count in this series.", "Halos dumoble sa loob ng 30 taon.": "Almost doubled in 30 years.", "Pinakamataas bago ang dip.": "The peak before the dip.", "Bumaba — totoong dip, kaya nakapaskil.": "It went down — a real dip, so it stays posted.", "Pinakabagong POPCEN count.": "Latest POPCEN count.", "Ilog": "River", "Dumadaloy sa Barangay Dibagat — ang larawan sa itaas ng page na ito, ni Andrew Garnett (Wikimedia Commons, public domain).": "Flows through Barangay Dibagat — the photo at the top of this page, by Andrew Garnett (Wikimedia Commons, public domain).", "Turnout — 9,975 bumoto sa 12,081 rehistrado, 27 clustered precincts (COMELEC data).": "Turnout — 9,975 voted out of 12,081 registered, 27 clustered precincts (COMELEC data).", "Kalusugan": "Health", "Ang Apayao Provincial Hospital ay nasa Kabugao mismo — nasa hotline ang numero nito.": "The Apayao Provincial Hospital is in Kabugao itself — its number is in the hotlines.", "Source: PSA census / POPCEN counts, 1960–2024; COMELEC 2025 data via ABS-CBN Halalan at Rappler mirrors.": "Source: PSA census / POPCEN counts, 1960–2024; COMELEC 2025 data via ABS-CBN Halalan and Rappler mirrors. ", "Buong datos →": "Full data →", "Ginawa ito ng isang citizen, sa ₱670.": "Built by one citizen, for ₱670.", "₱0 ang gastos sa tao ng Kabugao. Kung kaya ito ng isang concerned citizen, kaya rin ng buong pamahalaan na ipaskil ang datos ng bayan — bukas, beripikado, madaling buksan ng kahit sino. May nakita kang mali? Sabihin lang, itatama namin may source at petsa.": "It cost the people of Kabugao ₱0. If one concerned citizen can do this, the whole government can also publish the town's data — open, verified, and easy for anyone to open. See something wrong? Tell us and we will correct it, with source and date.", "Bakit ginawa ito →": "Why this was built →", "Kabanata 01 · Serbisyo": "Chapter 01 · Services", "Kumuha ng numero. Tapat kami: wala pa kaming kopya ng Citizen's Charter ng Kabugao, kaya walang fee o processing time dito na hindi galing sa official source. Pindutin ang serbisyo para sa mga hakbang.": "Take a number. Honestly: we do not yet have a copy of Kabugao's Citizen's Charter, so there is no fee or processing time here that does not come from an official source. Tap a service for the steps.", "Business permit (bago at renewal)": "Business permit (new and renewal)", "Unang 20 araw ng Enero": "First 20 days of January", "Business permit renewal at annual business tax": "Business permit renewal and annual business tax", "20 Ene · 20 Abr · 20 Hul · 20 Okt": "20 Jan · 20 Apr · 20 Jul · 20 Oct", "31 Mar · 30 Hun · 30 Set · 31 Dis": "31 Mar · 30 Jun · 30 Sep · 31 Dec", "Real property tax, apat na hulog": "Real property tax, four installments", "Paano gamitin ang paskilan": "How to use this board", "Tatlong hakbang, walang pila sa dilim.": "Three steps, no queuing in the dark.", "I-scroll — ang panel sa kanan ang sumasabay sa bawat hakbang.": "Scroll — the panel on the right follows each step.", "HAKBANG 01": "STEP 01", "HAKBANG 02": "STEP 02", "HAKBANG 03": "STEP 03", "Hanapin muna dito.": "Look here first.", "I-verify bago pumila.": "Verify before you queue.", "Pumila nang may hawak.": "Queue with something in hand.", "Kabanata 02 · Mapa": "Chapter 02 · Map", "Ang mapa ng bayan, buo na.": "The town map, complete.", "Boundary polygons mula NAMRIA/PSA — pinasimple ang hugis para mabasa sa telepono, hindi ito survey. Mas madilim ang tinta, mas maraming tao. Pindutin ang barangay.": "Boundary polygons from NAMRIA/PSA — shapes simplified so they read well on a phone; this is not a survey. Darker ink means more people. Tap a barangay.", "↑ Hilaga · residente, PSA 2024": "↑ North · residents, PSA 2024", "Napiling barangay": "Selected barangay", "Lupa (approx.)": "Land (approx.)", "Paaralang naka-map": "Mapped schools", "Pinakamaraming tao hanggang pinakakaunti — pindutin ang pangalan, gagalaw ang mapa:": "Largest to smallest — tap a name and the map will move:", "Ang 21 barangay": "The 21 barangays", "Mula Poblacion hanggang Waga.": "From Poblacion to Waga.", "I-SCROLL ↓ · ANG RILES ANG GAGALAW →": "SCROLL ↓ · THE RAIL MOVES →", "Tingnan sa mapa ↑": "View on map ↑", "Walang paaralang naka-map sa OSM": "No school mapped in OSM", "Kabanata 03 · Opisyal": "Chapter 03 · Officials", "Termino 2025–2028, galing mismo sa eLGU platform ng munisipyo (kinuha 17 August 2026) at tinugma sa COMELEC 2025 results. I-scroll, nagpapatong ang mga card — pangalan at role lang, walang blankong picture box.": "Term 2025–2028, from the municipality's own eLGU platform (retrieved 17 August 2026) and matched against COMELEC 2025 results. Scroll and the cards stack — names and roles only, no blank picture boxes.", "Municipal Mayor · Termino 2025–2028": "Municipal Mayor · Term 2025–2028", "Municipal Vice Mayor · Termino 2025–2028": "Municipal Vice Mayor · Term 2025–2028", "Sangguniang Bayan · 8 halal na miyembro": "Sangguniang Bayan · 8 elected members", "Ang konseho ng bayan": "The town council", "Punong barangay at kagawad · 21 barangay": "Barangay captains and councilors · 21 barangays", "Isang paalala, hindi 21 blanko.": "One reminder, not 21 blanks.", "Tingnan ang request letter ↓": "See the request letter ↓", "Mga numerong matatawagan": "Numbers you can call", "Ang bayan, sa numero.": "The town, in numbers.", "Bawat KPI ay may source. Ang graph ay hindi pinakinis — kasama ang totoong dip noong 2015.": "Every KPI has a source. The graph is not smoothed — the real 2015 dip is in it.", "Populasyon · PSA 2024": "Population · PSA 2024", "21 barangay; ang suma ng bawat isa ay sakto sa total.": "21 barangays; they add up exactly to the total.", "Mga 17.7 tao bawat km² — maluwag ang bayan.": "About 17.7 people per km² — the town has room.", "Bumoto · Eleksyon 2025": "Voted · 2025 elections", "sa 12,081 rehistrado — 82.6% turnout, 27 clustered precincts.": "out of 12,081 registered — 82.6% turnout, 27 clustered precincts.", "3,699 mag-aaral. 21 ang naka-map sa OSM; 19 ang hindi pa.": "3,699 students. 21 are mapped in OSM; 19 are not yet.", "Populasyon ng Kabugao, 1960–2024": "Kabugao population, 1960–2024", "Pinakamalaking barangay": "Largest barangays", "Tao": "People", "Bahagi": "Share", "Ang pinakamaliit: Waga, 159 residente. Buong listahan nasa mapa sa itaas.": "The smallest: Waga, 159 residents. The full list is on the map above.", "Kabanata 04 · Hotline": "Chapter 04 · Hotlines", "Pag emergency, ito ang tawagan.": "In an emergency, call these.", "911 muna, palagi. Tapos ang lokal na opisina. Lahat ng numero ay naka-+63 para gumana kahit kamag-anak mo sa abroad ang tumatawag. Pindutin lang para tumawag.": "911 first, always. Then the local office. All numbers use +63 so they work even if a relative abroad is calling. Just tap to call.", "Lahat": "All", "Sunog": "Fire", "Krimen": "Crime", "Baha / sakuna": "Flood / disaster", "Medical / tulong": "Medical / help", "Lahat ng opisina ang nakapaskil.": "All offices are listed.", "Sunog, krimen, aksidente, medical emergency — dito muna, bago ang kahit anong lokal na numero.": "Fire, crime, accident, medical emergency — call here first, before any local number.", "Rescue, baha, landslide, bagyo, evacuation": "Rescue, flood, landslide, typhoon, evacuation", "Sunog at fire rescue": "Fire and fire rescue", "Ang provincial hospital, nasa Kabugao": "The provincial hospital, in Kabugao", "Health services at medical assistance": "Health services and medical assistance", "Assistance para sa pamilyang nasa krisis": "Assistance for families in crisis", "Police mobile force sa Kabugao": "Police mobile force in Kabugao", "Communications at public information": "Communications and public information", "Kopyahin": "Copy", "Kabanata 05 · Eleksyon": "Chapter 05 · Elections", "Eleksyon 2025, naka-archive.": "2025 elections, archived.", "Vice Mayor — labanang dikit": "Vice Mayor — a close race", "573 boto ang lamang": "573-vote margin", "Mayor — walang kalaban": "Mayor — unopposed", "Kabanata 06 · Paaralan": "Chapter 06 · Schools", "Paaralan at populasyon, nasa ledger.": "Schools and population, in the ledger.", "21 paaralang naka-map, sa 40": "21 schools mapped, of 40", "Bakit nakapaskil": "Why this is posted", "Kabanata 07 · Singilin": "Chapter 07 · Accountability", "Mga hindi pa nakapaskil.": "Not yet published.", "Tatlong bagay ang hinihingi namin sa munisipyo na i-publish. Bawat isa: ano ito, saan namin chineck, at bakit mahalaga sa residente.": "Three things we are asking the municipality to publish. For each: what it is, where we checked, and why it matters to residents.", "Hinihingi pa sa munisipyo": "Still being requested from the municipality", "Punong barangay at kagawad, lahat ng barangay": "Barangay captains and councilors, all barangays", "Citizen's Charter: fees at processing time": "Citizen's Charter: fees and processing time", "Bakit mahalaga:": "Why it matters:", "Kopyahin ang request letter": "Copy the request letter", "Kabanata 08 · Resibo": "Chapter 08 · Receipt", "Kung kaya ito ng isang citizen — kaya niyo rin.": "If one citizen can do this — so can you.", "Domain, sariling bulsa ni Robin": "Domain, from Robin's own pocket", "Barangay na may datos at mapa": "Barangays with data and map", "Opisyal na roster ng barangay": "Official barangay roster", "HINIHINTAY": "WAITING", "Madalas itanong": "Frequently asked", "Bago ka magtanong sa munisipyo…": "Before you ask the municipality…", "Official website ba ito ng Municipality of Kabugao?": "Is this the official website of the Municipality of Kabugao?", "Saan galing ang mga numero?": "Where do the numbers come from?", "Bakit walang pangalan ang mga punong barangay?": "Why are there no barangay captain names?", "Magkano ang permit / clearance / cedula?": "How much is a permit / clearance / cedula?", "May mali akong nakita. Paano itatama?": "I saw an error. How is it corrected?", "Emergency — ano ang unang tawagan?": "Emergency — what should I call first?", "Mag-navigate": "Navigate", "Mapa": "Map", "Kailangan mo agad?": "Need something now?", "Hotline ng mga opisina": "Office hotlines", "Mga source": "Sources", "BetterKabugao — nakapaskil ang datos ng Kabugao, Apayao. Independent at volunteer-run ni Robin Tapiru, bahagi ng BetterGov.ph / BetterLGU volunteer network. Hindi ito ang official website ng munisipyo.": "BetterKabugao — Kabugao, Apayao data, posted in public. Independent and volunteer-run by Robin Tapiru, part of the BetterGov.ph / BetterLGU volunteer network. This is not the municipality's official website.", "BETTERKABUGAO.ORG · IPINASKIL 16 DEC 2026": "BETTERKABUGAO.ORG · POSTED 16 DEC 2026", "₱670 DOMAIN · ₱0 SA TAO NG KABUGAO": "₱670 DOMAIN · ₱0 TO THE PEOPLE OF KABUGAO", "Balik sa itaas ↑": "Back to top ↑", "residente (PSA 2024) · 4 km² approx. lupa": "residents (PSA 2024) · approx. 4 km² of land", "residente (PSA 2024) · 175 km² approx. lupa": "residents (PSA 2024) · approx. 175 km² of land", "residente (PSA 2024) · 29 km² approx. lupa": "residents (PSA 2024) · approx. 29 km² of land", "residente (PSA 2024) · 13 km² approx. lupa": "residents (PSA 2024) · approx. 13 km² of land", "residente (PSA 2024) · 18 km² approx. lupa": "residents (PSA 2024) · approx. 18 km² of land", "residente (PSA 2024) · 150 km² approx. lupa": "residents (PSA 2024) · approx. 150 km² of land", "residente (PSA 2024) · 21 km² approx. lupa": "residents (PSA 2024) · approx. 21 km² of land", "residente (PSA 2024) · 99 km² approx. lupa": "residents (PSA 2024) · approx. 99 km² of land", "residente (PSA 2024) · 67 km² approx. lupa": "residents (PSA 2024) · approx. 67 km² of land", "residente (PSA 2024) · 69 km² approx. lupa": "residents (PSA 2024) · approx. 69 km² of land", "residente (PSA 2024) · 90 km² approx. lupa": "residents (PSA 2024) · approx. 90 km² of land", "residente (PSA 2024) · 5 km² approx. lupa": "residents (PSA 2024) · approx. 5 km² of land", "residente (PSA 2024) · 15 km² approx. lupa": "residents (PSA 2024) · approx. 15 km² of land", "residente (PSA 2024) · 8 km² approx. lupa": "residents (PSA 2024) · approx. 8 km² of land", "residente (PSA 2024) · 62 km² approx. lupa": "residents (PSA 2024) · approx. 62 km² of land"};
+var TITLES={home:["BetterKabugao — Kabugao, Apayao","BetterKabugao — Kabugao, Apayao"],
+barangay:["Barangays and Map — BetterKabugao","Barangay at Mapa — BetterKabugao"],
+serbisyo:["Services — BetterKabugao","Serbisyo — BetterKabugao"],
+opisyal:["Officials — BetterKabugao","Opisyal — BetterKabugao"],
+hotline:["Hotlines — BetterKabugao","Hotline — BetterKabugao"],
+datos:["Data and Elections — BetterKabugao","Datos at Eleksyon — BetterKabugao"],
+paaralan:["Schools — BetterKabugao","Paaralan — BetterKabugao"],
+about:["About — BetterKabugao","About — BetterKabugao"]};
+var H1={en:'Welcome to <span class="hl">BetterKabugao</span>',
+fil:'Maligayang pagdating sa <span class="hl">BetterKabugao</span>'};
+var orig=new WeakMap(), current="en";
+function norm(s){return s.replace(/\s+/g," ").trim()}
+function apply(lang){
+  current=lang;
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(n.parentElement&&n.parentElement.closest("script,style,svg"))return;
+    if(!orig.has(n))orig.set(n,{o:norm(n.nodeValue),
+      lead:/^\s/.test(n.nodeValue)?" ":"",trail:/\s$/.test(n.nodeValue)?" ":""});
+    var rec=orig.get(n),o=rec.o;if(!o)return;
+    n.nodeValue=rec.lead+((lang==="en"&&DICT[o])?DICT[o]:o)+rec.trail;
+  });
+  var h1=document.getElementById("hero-h1");if(h1)h1.innerHTML=H1[lang];
+  var hero=document.querySelector(".hero");if(hero)hero.classList.add("in");
+  var s=document.getElementById("search");
+  if(s)s.placeholder=lang==="en"?"E.g. Lenneng":"Hal. Lenneng";
+  var ss=document.getElementById("school-search");
+  if(ss)ss.placeholder=lang==="en"?"Search a school or barangay…":"Hanapin ang paaralan o barangay…";
+  document.documentElement.lang=lang==="en"?"en":"fil";
+  document.getElementById("lang-en").setAttribute("aria-pressed",lang==="en");
+  document.getElementById("lang-fil").setAttribute("aria-pressed",lang==="fil");
+  var view=(location.hash.replace("#/","")||"home");
+  if(TITLES[view])document.title=TITLES[view][lang==="en"?0:1];
+  try{localStorage.setItem("bk-lang",lang)}catch(e){}
+}
+document.getElementById("lang-en").addEventListener("click",function(){apply("en")});
+document.getElementById("lang-fil").addEventListener("click",function(){apply("fil")});
+window.addEventListener("hashchange",function(){setTimeout(function(){apply(current)},0)});
+document.addEventListener("click",function(){setTimeout(function(){apply(current)},0)});
+var saved="en";try{saved=localStorage.getItem("bk-lang")||"en"}catch(e){}
+apply(saved==="fil"?"fil":"en");
 })();
 </script>
 </body>
