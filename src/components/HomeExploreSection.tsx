@@ -25,8 +25,8 @@ export function HomeExploreSection() {
           </h2>
           <p>
             {t(
-              "The Apayao River runs through Barangay Dibagat — 701 residents in the PSA 2024 count — between forested Cordillera slopes. This archival view was photographed in June 2006, so the river and forest may look different today.",
-              "Dumadaloy ang Apayao River sa Barangay Dibagat — 701 residente sa bilang ng PSA 2024 — sa pagitan ng magubat na dalisdis ng Cordillera. Kinunan ang lumang tanawing ito noong Hunyo 2006, kaya maaaring iba na ang itsura ng ilog at gubat ngayon.",
+              "The Apayao River runs through Barangay Dibagat — 701 residents in the PSA 2024 count — between forested Cordillera slopes. The river and forest may look different today.",
+              "Dumadaloy ang Apayao River sa Barangay Dibagat — 701 residente sa bilang ng PSA 2024 — sa pagitan ng magubat na dalisdis ng Cordillera. Maaaring iba na ang itsura ng ilog at gubat ngayon.",
             )}
           </p>
           <p>
@@ -37,7 +37,7 @@ export function HomeExploreSection() {
           </p>
           <p className="v31-explore-actions">
             <Link className="v31-cta" to="/explore/dibagat-river/">
-              {t("View place guide", "Tingnan ang gabay sa lugar")}{" "}
+              {t("View place story", "Tingnan ang kuwento ng lugar")}{" "}
               <span aria-hidden="true">→</span>
             </Link>
             <Link className="v31-text-link" to="/government/barangays/dibagat">

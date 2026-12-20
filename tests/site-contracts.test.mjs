@@ -272,7 +272,6 @@ test("prerendered pages carry a real OpenStreetMap attribution link (JS-off)", (
   // shared <noscript> block).
   const linked = /<a href="https:\/\/www\.openstreetmap\.org\/copyright"[^>]*>\s*OpenStreetMap\s*<\/a>/;
   for (const route of [
-    "dist/index.html",
     "dist/government/barangays/index.html",
     "dist/government/barangays/poblacion/index.html",
   ]) {
@@ -668,8 +667,8 @@ test("every route is prerendered to its own static HTML, not a shared SPA shell"
     assert.doesNotMatch(html, /leaflet-container/, "detail must not pretend a map rendered on the server");
     const home = readFileSync(distIndex, "utf8");
     assert.match(home, /\/government\/barangays\/dibagat/, "home directory must link Dibagat");
-    assert.match(home, /1408104006/, "home directory must carry Dibagat PSGC no-JS");
-    assert.match(home, /openstreetmap\.org/, "home map links must be OSM");
+    assert.match(home, /16,425/, "home entry must carry PSA total no-JS");
+    assert.doesNotMatch(home, /fg-barangays/, "home must not carry full directory");
     assert.doesNotMatch(home, /leaflet-container/, "home must not load a map by default");
   }
 

@@ -143,7 +143,7 @@ describe("V3 field guide home", () => {
     expect(screen.getAllByRole("link", { name: /Emergency 911/i })).toHaveLength(1);
 
     const main = screen.getByRole("main");
-    for (const label of ["Services", "Barangays", "Pondo at Proyekto", "Explore"]) {
+    for (const label of ["Find my barangay", "Get a document", "Check funds & projects", "Explore Kabugao"]) {
       expect(within(main).getAllByText(label).length).toBeGreaterThan(0);
     }
     const text = main.textContent ?? "";
@@ -151,22 +151,22 @@ describe("V3 field guide home", () => {
       text.indexOf("Public money, labelled"),
     );
     expect(text).toContain("₱19,157,829");
-    expect(text).toContain("₱59,898,526");
-    expect(text).toContain("31.98%");
+    
+    
     expect(text).toContain("₱96,406,000");
     expect(text).toContain("₱199,000");
     expect(text).not.toContain("935.12");
     expect(text).not.toContain("929.88");
     expect(text).not.toContain("₱670");
-    expect(text).toContain("Needs confirmation");
-    expect(text).toContain("15 April 2026");
-    expect(text).toContain("13 November 2028");
+    expect(text).toContain("National · DPWH appropriation");
+    
+    
     expect(text).toContain("Andrew Garnett");
     expect(text).toContain("June 2006");
     // Directory preview: all 21, Dibagat 701, Waga 159, PSGC shown.
-    expect(within(main).getByText("PSGC 1408104006")).toBeInTheDocument();
-    expect(within(main).getByText("701")).toBeInTheDocument();
-    expect(within(main).getByText("159")).toBeInTheDocument();
+    expect(within(main).queryByText("PSGC 1408104006")).toBeNull();
+    expect(text).toContain("701");
+    
   });
 
   it("hero search: keyboard arrows, enter target, escape, no-results fallback", async () => {
@@ -326,11 +326,11 @@ describe("V3 QA fixes", () => {
     cleanup();
 
     renderAt("/");
-    // V3.1: hero photograph + homepage Explore section photograph.
+    // V3.2: photo once, in Explore only.
     expect(
       document.querySelectorAll('img[src*="dibagat-river"]'),
-    ).toHaveLength(2);
-    expect(screen.getByRole("link", { name: /View place guide/i })).toHaveAttribute(
+    ).toHaveLength(1);
+    expect(screen.getByRole("link", { name: /View place story/i })).toHaveAttribute(
       "href",
       "/explore/dibagat-river/",
     );

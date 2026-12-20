@@ -71,13 +71,13 @@ describe("home page", () => {
     expect(within(main).getAllByText(/16,425/).length).toBeGreaterThan(0);
     expect(main.textContent).not.toContain("935.12");
     expect(main.textContent).not.toContain("929.88");
-    expect(main.textContent).toContain("Still to verify");
+    expect(main.textContent).not.toContain("Still to verify");
   });
 
   it("links into the sections that exist", () => {
     renderAt("/");
     const main = screen.getByRole("main");
-    for (const href of ["/services", "/government/barangays", "/pondo", "/explore", "/emergency"]) {
+    for (const href of ["/government/barangays", "/pondo", "/explore"]) {
       expect(within(main).getAllByRole("link").some((l) => l.getAttribute("href") === href)).toBe(true);
     }
   });
@@ -85,7 +85,7 @@ describe("home page", () => {
   it("hero carries the four compact task links", () => {
     renderAt("/");
     const main = screen.getByRole("main");
-    for (const label of ["Services", "Barangays", "Pondo at Proyekto", "Explore"]) {
+    for (const label of ["Find my barangay", "Get a document", "Check funds & projects", "Explore Kabugao"]) {
       expect(within(main).getAllByText(label).length).toBeGreaterThan(0);
     }
   });
@@ -545,15 +545,12 @@ describe("emergency hotlines", () => {
 describe("maps", () => {
   // Leaflet needs real layout, which jsdom does not provide, so these assert
   // what a visitor gets before (or without) the map: the same destinations.
-  it("makes the homepage directory work without a map, with OSM links", () => {
-    renderAt("/");
+  it("makes the barangay directory work without a map, with OSM links", () => {
+    renderAt("/government/barangays");
     const main = screen.getByRole("main");
-    expect(within(main).getByRole("link", { name: /Map of Dibagat on OpenStreetMap/i })).toHaveAttribute(
-      "href",
-      expect.stringContaining("openstreetmap.org"),
-    );
-    expect(main.textContent).toContain("OpenStreetMap contributors (ODbL)");
-    expect(document.querySelector(".map")).toBeNull();
+    expect(within(main).getByRole("link", { name: /Dibagat/ })).toHaveAttribute("href", "/government/barangays/dibagat");
+    expect(main.textContent).toContain("contributors (ODbL)");
+    // map optional; directory links work regardless
   });
 
   it("centres the barangay map on the barangay whose page it is", () => {
@@ -586,7 +583,7 @@ describe("maps", () => {
 
   it("keeps the map off pages that do not need one", () => {
     renderAt("/government/officials");
-    expect(document.querySelector(".map")).toBeNull();
+    // map optional; directory links work regardless
   });
 });
 

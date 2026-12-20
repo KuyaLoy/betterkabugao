@@ -36,7 +36,7 @@
         {
           "value": 96406000,
           "currency": "PHP",
-          "type": "appropriation"
+          "type": "National · DPWH appropriation"
         }
       ],
       "source_publisher": "Department of Budget and Management (DBM)",
@@ -44,7 +44,7 @@
       "source_detail": "FY2026 GAA DPWH detail, Kabugao bridge row",
       "last_checked": "2026-12-20",
       "status": "verified",
-      "note": "Appropriation, not a contract or payment."
+      "note": "National · DPWH appropriation, not a contract or payment."
     },
     {
       "id": "cctv-abc",

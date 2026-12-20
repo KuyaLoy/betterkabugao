@@ -30,8 +30,8 @@ export function DibagatRiverPage() {
         <h1 className="v31-place-title">Dibagat River</h1>
         <p className="v31-place-lede">
           {t(
-            "The Apayao River where it bends through Barangay Dibagat, between forested Cordillera slopes — the view this guide opens with, and the first place story it tells.",
-            "Ang Apayao River kung saan ito lumiliko sa Barangay Dibagat, sa pagitan ng magubat na dalisdis ng Cordillera — ang tanawing bumubukas sa gabay na ito, at ang unang kuwento ng lugar na ikinukuwento nito.",
+            "The Apayao River where it bends through Barangay Dibagat, between forested Cordillera slopes — the first place story this guide tells.",
+            "Ang Apayao River kung saan ito lumiliko sa Barangay Dibagat, sa pagitan ng magubat na dalisdis ng Cordillera — ang unang kuwento ng lugar na ikinukuwento ng gabay na ito.",
           )}
         </p>
 
@@ -52,9 +52,10 @@ export function DibagatRiverPage() {
             </p>
             <p>
               {t(
-                "The photograph above is archival — Andrew Garnett, June 2006, public domain via Wikimedia Commons. It is shown credited and dated, never as a current view: the river, banks and forest may look different today.",
-                "Luma ang larawan sa itaas — Andrew Garnett, Hunyo 2006, public domain mula sa Wikimedia Commons. Ipinapakita ito nang may credit at petsa, hindi bilang kasalukuyang tanawin: maaaring iba na ngayon ang itsura ng ilog, pampang at gubat.",
-              )}
+                "Provincial context: Apayao is part of UNESCO's yApayaos Biosphere Reserve. That describes the province — it is not a designation, visitor facility or access claim for this river bend.",
+                "Provincial context: bahagi ang Apayao ng UNESCO yApayaos Biosphere Reserve. Lalawigan ang tinutukoy nito — hindi ito designation, visitor facility o access claim para sa likong ito ng ilog.",
+              )}{" "}
+              <a href="https://www.unesco.org/en/mab/yapayaos?hub=66369" target="_blank" rel="noreferrer">UNESCO — yApayaos ↗</a>
             </p>
 
             <h2 className="v31-h2 v31-h2--small">
@@ -63,8 +64,8 @@ export function DibagatRiverPage() {
             <ul className="v31-source-list">
               <li>
                 {t(
-                  "Photograph — Andrew Garnett, June 2006, archival, public domain. ",
-                  "Larawan — Andrew Garnett, Hunyo 2006, archival, public domain. ",
+                  "Photograph file — public domain. ",
+                  "File ng larawan — public domain. ",
                 )}
                 <a
                   href="https://commons.wikimedia.org/wiki/File:Dibagat_river.JPG"
@@ -101,8 +102,8 @@ export function DibagatRiverPage() {
             </p>
             <p>
               {t(
-                "Tourism details are being verified with the Apayao Provincial Tourism Office and the LGU. Until then, treat the 2006 photograph as history, ask locally before travelling, and check current river and weather conditions with people on the ground.",
-                "Bine-verify pa ang tourism details sa Apayao Provincial Tourism Office at sa LGU. Hanggang noon, ituring na kasaysayan ang larawan noong 2006, magtanong muna sa mga tao roon bago bumiyahe, at alamin ang kasalukuyang lagay ng ilog at panahon sa mga nasa lugar.",
+                "No tourism office or LGU confirmation is claimed here. Treat the photograph as history, ask locally before travelling, and check current river and weather conditions with people on the ground.",
+                "Walang sinasabing kumpirmasyon mula sa tourism office o LGU dito. Ituring na kasaysayan ang larawan, magtanong muna sa mga tao roon bago bumiyahe, at alamin ang kasalukuyang lagay ng ilog at panahon sa mga nasa lugar.",
               )}
             </p>
             <p>

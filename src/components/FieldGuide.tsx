@@ -55,7 +55,7 @@ export function DibagatPhoto({
         />
       </picture>
       <figcaption className="fg-caption">
-        <b>{explore ? "Dibagat, June 2006. " : t("The Apayao River at Barangay Dibagat. ", "Ang Apayao River sa Barangay Dibagat. ")}</b>
+        <b>{explore ? "Dibagat. " : t("The Apayao River at Barangay Dibagat. ", "Ang Apayao River sa Barangay Dibagat. ")}</b>
         {t(
           "Archival photograph by Andrew Garnett, June 2006 — the river and forest may look different today. Public domain, via Wikimedia Commons.",
           "Lumang larawan ni Andrew Garnett, Hunyo 2006 — maaaring iba na ang itsura ng ilog at gubat ngayon. Public domain, mula sa Wikimedia Commons.",
@@ -200,11 +200,14 @@ export function ServicesSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) 
               <p className="fg-route__who">{t(route.whoEn, route.whoFil)}</p>
               <h3>{t(route.titleEn, route.titleFil)}</h3>
               <p>{t(route.bodyEn, route.bodyFil)}</p>
-              <a className="fg-route__go" href="#birth-certificate">
-                {index === 0
-                  ? t("Which copy do I need? →", "Aling kopya ang kailangan ko? →")
-                  : t("See the steps →", "Tingnan ang mga hakbang →")}
-              </a>
+              {index === 0 ? (
+                <span className="fg-route__links">
+                  <a className="fg-route__go" href="#psa-copy">{t("PSA copy route →", "Daan ng PSA copy →")}</a>
+                  <a className="fg-route__go" href="https://psa.gov.ph/birth-certificate" target="_blank" rel="noreferrer">psa.gov.ph/birth-certificate ↗</a>
+                </span>
+              ) : (
+                <a className="fg-route__go" href="#local-registration">{t("Local registration route →", "Daan ng local registration →")}</a>
+              )}
             </article>
           ))}
         </div>
@@ -218,6 +221,8 @@ export function ServicesSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) 
             {t("A neighbourly way to decide, before you travel or queue.", "Simpleng paraan para magdesisyon, bago bumiyahe o pumila.")}
           </p>
           <div className="fg-detail-grid">
+            <div id="psa-copy"><h4>{t("PSA copy", "PSA copy")}</h4><p>{t("National route: request through official PSA channels. ", "National na daan: i-request sa official PSA channels. ")}<a href="https://psa.gov.ph/birth-certificate" target="_blank" rel="noreferrer">psa.gov.ph/birth-certificate</a></p></div>
+            <div id="local-registration"><h4>{t("Local registration", "Local registration")}</h4><p>{t("Local route: registration and corrections start at Kabugao's Local Civil Registry Office. Local fees, hours and requirements are unverified here.", "Local na daan: ang rehistro at corrections ay nagsisimula sa Local Civil Registry Office ng Kabugao. Hindi beripikado dito ang local fees, oras at requirements.")}</p></div>
             <ol className="fg-steps">
               {BIRTH_CERTIFICATE_STEPS.map((step) => (
                 <li key={step.titleEn}>
@@ -478,14 +483,16 @@ export function ExploreStory({
           </p>
           <p>
             {t(
-              "Kabugao is a wide, quiet town. This guide will add one place story at a time, each with its photograph credited and dated — no stock photos standing in for home. Tourism details are being verified with the Apayao Provincial Tourism Office and the LGU, so no listings, fees or schedules are published yet.",
-              "Maluwag at tahimik na bayan ang Kabugao. Magdadagdag ang gabay na ito ng isang kuwento ng lugar sa bawat pagkakataon, bawat isa may credit at petsa ng larawan — walang stock photo na ipapalit sa sariling bayan. Bine-verify pa ang tourism details sa Apayao Provincial Tourism Office at LGU, kaya wala munang listings, bayad o schedule.",
+              "Kabugao is a wide, quiet town. This guide adds one place story at a time, each photograph credited and dated. Visitor access is unverified, so no listings, fees or schedules are published. Provincial context: Apayao is part of UNESCO's yApayaos Biosphere Reserve — that is not a designation or access claim for this river bend.",
+              "Maluwag at tahimik na bayan ang Kabugao. Isang kuwento ng lugar sa bawat pagkakataon, bawat larawan may credit at petsa. Hindi beripikado ang visitor access, kaya walang listings, bayad o schedule. Provincial context: bahagi ang Apayao ng UNESCO yApayaos Biosphere Reserve — hindi ito designation o access claim para sa likong ito ng ilog.",
             )}
           </p>
           <p>
-            <Link className="fg-inline-link" to="/government/barangays/dibagat">
-              {t("Find Dibagat in the directory →", "Hanapin ang Dibagat sa directory →")}
-            </Link>
+            <a className="fg-inline-link" href="https://www.unesco.org/en/mab/yapayaos?hub=66369" target="_blank" rel="noreferrer">UNESCO — yApayaos Biosphere Reserve ↗</a>
+          </p>
+          <p>
+            <Link className="fg-inline-link" to="/explore/dibagat-river/">{t("View place story →", "Tingnan ang kuwento ng lugar →")}</Link>{" · "}
+            <Link className="fg-inline-link" to="/government/barangays/dibagat">{t("Dibagat barangay record →", "Record ng Barangay Dibagat →")}</Link>
           </p>
         </div>
       </div>
@@ -520,14 +527,10 @@ export function ContactsSection() {
               <h3>{h.name}</h3>
               <p>{h.purpose}</p>
               {h.numbers.map((number) => (
-                <a
-                  className="fg-contact__tel"
-                  key={number}
-                  href={telHref(number)}
-                  aria-label={`Call ${h.name}, ${formatInternational(number)}`}
-                >
-                  {formatInternational(number)}
-                </a>
+                <span key={number} className="fg-contact__num">
+                  <a className="fg-contact__tel" href={telHref(number)} aria-label={`Call ${h.name}, ${formatInternational(number)}`}>{formatInternational(number)}</a>
+                  <small>{t("Needs confirmation — single-source poster, 15 Apr 2026; not proof the line is active.", "Kailangang kumpirmahin — iisang poster, 15 Abr 2026; hindi patunay na aktibo ang linya.")}</small>
+                </span>
               ))}
             </article>
           ))}

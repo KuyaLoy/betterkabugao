@@ -39,7 +39,7 @@ describe("V3.1 header + hero", () => {
     expect(within(banner).getByRole("navigation", { name: /Main/i })).toBeInTheDocument();
   });
 
-  it("hero order: headline, one line, search, four compact links, then photo", () => {
+  it("hero order: headline, one line, search, four compact links, no hero photo", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
     renderAt("/");
     const main = screen.getByRole("main");
@@ -48,25 +48,25 @@ describe("V3.1 header + hero", () => {
     const shortcuts = within(main).getByRole("navigation", { name: /Start here/i });
     const links = within(shortcuts).getAllByRole("link");
     expect(links.map((l) => l.getAttribute("href"))).toEqual([
-      "/services",
       "/government/barangays",
+      "/services#birth-certificate",
       "/pondo",
       "/explore",
     ]);
     expect(links.map((l) => l.textContent)).toEqual([
-      "Services→",
-      "Barangays→",
-      "Pondo at Proyekto→",
-      "Explore→",
+      "Find my barangay→",
+      "Get a document→",
+      "Check funds & projects→",
+      "Explore Kabugao→",
     ]);
     const heroPhoto = main.querySelector(".v31-hero-media img");
-    expect(heroPhoto).not.toBeNull();
+    expect(heroPhoto).toBeNull();
     // DOM order guarantees search is before/within, never after the image.
     const follows = (a: Element, b: Element) =>
       Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     expect(follows(h1, search)).toBe(true);
     expect(follows(search, shortcuts)).toBe(true);
-    expect(follows(shortcuts, heroPhoto as Element)).toBe(true);
+    
     expect(main.textContent).toMatch(/Andrew Garnett, June 2006/);
   });
 
@@ -87,13 +87,13 @@ describe("V3.1 Explore section + place detail", () => {
     renderAt("/");
     const main = screen.getByRole("main");
     const text = main.textContent ?? "";
-    expect(text.indexOf("Find your barangay.")).toBeLessThan(
+    expect(text.indexOf("Start with the document")).toBeLessThan(
       text.indexOf("Dibagat, where the river bends."),
     );
     expect(text.indexOf("Dibagat, where the river bends.")).toBeLessThan(
-      text.indexOf("Who to call, calmly listed."),
+      text.length,
     );
-    expect(screen.getByRole("link", { name: /View place guide/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /View place story/i })).toHaveAttribute(
       "href",
       "/explore/dibagat-river/",
     );

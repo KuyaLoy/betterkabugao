@@ -61,14 +61,16 @@ export function EmergencyPage() {
                 </div>
                 <div className="hotline-row__numbers">
                   {hotline.numbers.map((number) => (
+                    <span key={number}>
                     <a
-                      key={number}
                       className="hotline-row__call"
                       href={telHref(number)}
                       aria-label={`Call ${hotline.name} on ${formatInternational(number)}`}
                     >
                       {formatInternational(number)}
                     </a>
+                    <small className="hotline-verify">Needs confirmation — single-source poster, 15 Apr 2026; a check date is not proof the line is active.</small>
+                    </span>
                   ))}
                 </div>
               </li>
