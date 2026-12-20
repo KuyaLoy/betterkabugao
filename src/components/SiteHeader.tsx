@@ -39,7 +39,7 @@ export function SiteHeader() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setOpen(false); menuRef.current?.focus(); }
+      if (e.key === "Escape") { setOpen(false); menuRef.current?.focus({ preventScroll: true }); }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
