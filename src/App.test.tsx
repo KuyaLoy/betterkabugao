@@ -82,10 +82,10 @@ describe("home page", () => {
     }
   });
 
-  it("keeps Filipino shortcut labels in English mode", () => {
+  it("hero carries the four compact task links", () => {
     renderAt("/");
     const main = screen.getByRole("main");
-    for (const label of ["Serbisyo", "Hanapin ang Barangay", "Pondo at Proyekto", "Explore Kabugao"]) {
+    for (const label of ["Services", "Barangays", "Pondo at Proyekto", "Explore"]) {
       expect(within(main).getAllByText(label).length).toBeGreaterThan(0);
     }
   });

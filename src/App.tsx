@@ -12,6 +12,7 @@ import { SitemapPage } from "./pages/SitemapPage";
 import { StatisticsPage } from "./pages/StatisticsPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { ExplorePage, PondoPage, ServicesPage } from "./pages/FieldGuidePages";
+import { DibagatRiverPage } from "./pages/DibagatRiverPage";
 import {
   AboutPage,
   GovernmentPage,
@@ -40,6 +41,7 @@ export function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/transparency" element={<TransparencyPage />} />
           <Route path="/explore" element={<ExplorePage />} />
+          <Route path="/explore/dibagat-river" element={<DibagatRiverPage />} />
           <Route path="/pondo" element={<PondoPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/about" element={<AboutPage />} />

@@ -4,9 +4,10 @@ import { SEARCH_TRIGGER_ID } from "../lib/search-overlay";
 import { SearchTrigger } from "./SearchOverlay";
 
 /**
- * Quiet Field Guide header: wordmark, independent note (visible on mobile
- * too), EN/FIL switch, search, and ONE Emergency 911 (tel:911) action.
- * The brand mark geometry is untouched; the wordmark lockup sits beside it.
+ * V3.1 header: white bar carrying the ORIGINAL BetterKabugao lockup image
+ * (public/brand/betterkabugao-logo.svg, 469x160) — never a recreated
+ * wordmark — plus nav, independent label, EN/FIL switch, search, and ONE
+ * Emergency 911 (tel:911) action.
  */
 export function SiteHeader() {
   const { lang, setLang, t } = useLanguage();
@@ -21,13 +22,15 @@ export function SiteHeader() {
   ] as const;
 
   return (
-    <header className="fg-header">
+    <header className="fg-header v31-header">
       <div className="fg-wrap fg-header-in">
-        <Link className="fg-wordmark" to="/" aria-label="BetterKabugao home">
-          <img src="/brand/betterkabugao-mark.svg" alt="" width="34" height="34" />
-          <span>
-            Better<span className="fg-wordmark__accent">Kabugao</span>
-          </span>
+        <Link className="v31-logo" to="/" aria-label="BetterKabugao home">
+          <img
+            src="/brand/betterkabugao-logo.svg"
+            alt=""
+            width="469"
+            height="160"
+          />
         </Link>
         <p className="fg-independent">
           {t(

@@ -48,6 +48,9 @@ const PAGES: SearchEntry[] = [
   { path: "/transparency", kind: "Page", title: "Transparency", summary: "Public records for Kabugao, each labelled by kind with its source.", keywords: ["transparency", "records", "public information", "sources"] },
   { path: "/pondo", kind: "Page", title: "Pondo at Proyekto", summary: "Public money labelled by kind — spent, appropriated, tender ceiling — never added together.", keywords: ["pondo", "budget", "funds", "projects", "proyekto", "pera"] },
   { path: "/explore", kind: "Page", title: "Explore Kabugao", summary: "Dibagat and the Apayao River — archival photograph, June 2006, Andrew Garnett.", keywords: ["tourism", "isnag", "isneg", "river", "ilog", "heritage", "dibagat river"] },
+  // Title-only match for plain "Dibagat" so the barangay record stays first;
+  // "Dibagat River" still lands here ahead of the Explore index page.
+  { path: "/explore/dibagat-river/", kind: "Page", title: "Place guide — Dibagat River", summary: "Archival June 2006 photograph by Andrew Garnett. Access unverified; no directions, hours or fees published.", keywords: ["river place guide", "explore", "ilog", "apayao river"] },
   { path: "/services", kind: "Page", title: "Serbisyo — Services", summary: "PSA copy vs local civil registration, barangay clearance, business permit.", keywords: ["permit", "certificate", "clearance", "office", "serbisyo", "dokumento"] },
   { path: "/about", kind: "Page", title: "About", summary: "Who runs BetterKabugao, and how it is funded.", keywords: ["volunteer", "independent", "bettergov", "cost", "contact"] },
   { path: "/sitemap", kind: "Page", title: "Sitemap", summary: "Every page on the site, grouped, as ordinary links.", keywords: ["sitemap", "site map", "index", "all pages", "directory"] },

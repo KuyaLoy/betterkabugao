@@ -29,6 +29,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   "/projects": "Public works",
   "/transparency": "Transparency",
   "/explore": "Explore Kabugao",
+  "/explore/dibagat-river": "Dibagat River",
   "/services": "Services",
   "/pondo": "Pondo at Proyekto",
   "/about": "About",
@@ -80,6 +81,11 @@ const STATIC_META: Record<string, { title: string; description: string }> = {
     title: "Explore Kabugao — places, heritage and culture",
     description:
       "Dibagat and the Apayao River, Kabugao — archival June 2006 photograph by Andrew Garnett. Tourism details are being verified; no listings yet.",
+  },
+  "/explore/dibagat-river": {
+    title: "Dibagat River, Barangay Dibagat — place guide",
+    description:
+      "The Apayao River at Barangay Dibagat, Kabugao: archival June 2006 photograph by Andrew Garnett, credited and dated. Access is unverified — no directions, hours, fees or map pin published.",
   },
   "/services": {
     title: "Serbisyo — services in Kabugao",
@@ -164,6 +170,7 @@ export const ALL_PATHS: readonly string[] = [
   "/projects",
   "/transparency",
   "/explore",
+  "/explore/dibagat-river",
   "/services",
   "/pondo",
   "/about",
@@ -208,6 +215,7 @@ const SITEMAP_LABELS: Record<string, string> = {
   "/statistics": "Kabugao population observations",
   "/projects": "Public Works Watch",
   "/explore": "Explore Kabugao",
+  "/explore/dibagat-river": "Dibagat River place guide",
   "/services": "Services",
   "/pondo": "Pondo at Proyekto",
   "/about": "About this project",
@@ -231,7 +239,7 @@ const GROUP_ORDER: ReadonlyArray<{
   },
   { id: "barangays", title: "Barangays", barangays: true },
   { id: "safety", title: "Safety", paths: ["/emergency"] },
-  { id: "explore", title: "Explore and services", paths: ["/explore", "/services", "/pondo"] },
+  { id: "explore", title: "Explore and services", paths: ["/explore", "/explore/dibagat-river", "/services", "/pondo"] },
   { id: "project", title: "Project and meta", paths: ["/about", "/sitemap"] },
 ];
 

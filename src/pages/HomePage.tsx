@@ -2,83 +2,111 @@ import { Link } from "react-router-dom";
 import {
   BarangayDirectoryPreview,
   ContactsSection,
-  DibagatPhoto,
-  ExploreStory,
   HeroSearch,
   PondoSection,
   ServicesSection,
   SourcesSection,
 } from "../components/FieldGuide";
+import { HomeExploreSection } from "../components/HomeExploreSection";
 import { useLanguage } from "../lib/language";
 
+const HERO_WIDTHS = [480, 640, 960, 1280] as const;
+const heroSrcSet = (ext: string) =>
+  HERO_WIDTHS.map((w) => `/hero/dibagat-river-${w}.${ext} ${w}w`).join(", ");
+
 /**
- * Homepage — V3 "Field Guide to Kabugao".
- * Mobile: headline, search, 2x2 Filipino shortcuts, then the Dibagat photo.
- * Desktop: navy-ink headline, one plain line, prominent search, photo with
- * breathing room. Then services, Pondo (after services), directory,
- * Explore story, essential contacts, sources / still-to-verify.
+ * Homepage — V3.1 header/hero + Explore slice over the V3 civic blocks.
+ * Hero priority: headline, one plain line, task search, four compact links.
+ * Desktop: full-width Dibagat photograph under a navy scrim, search
+ * integrated over it. Mobile: navy text area first (search before the
+ * image), then a shorter photo crop blending out of the navy.
+ * Civic order below is unchanged: services, Pondo, directory, Explore,
+ * essential contacts, sources / still-to-verify.
  */
 export function HomePage() {
   const { t } = useLanguage();
   const shortcuts = [
-    {
-      to: "/services",
-      label: "Serbisyo",
-      sub: t("Documents and permits, by what you need to do", "Dokumento at permit, ayon sa gagawin mo"),
-    },
-    {
-      to: "/government/barangays",
-      label: "Hanapin ang Barangay",
-      sub: t("Every barangay, searchable by name", "Lahat ng barangay, mahahanap ayon sa pangalan"),
-    },
-    {
-      to: "/pondo",
-      label: "Pondo at Proyekto",
-      sub: t("What the records say about public money", "Ano ang sinasabi ng records tungkol sa pondo"),
-    },
-    {
-      to: "/explore",
-      label: "Explore Kabugao",
-      sub: t("The river, the place, the people", "Ang ilog, ang lugar, ang mga tao"),
-    },
+    { to: "/services", label: t("Services", "Serbisyo") },
+    { to: "/government/barangays", label: t("Barangays", "Mga barangay") },
+    { to: "/pondo", label: "Pondo at Proyekto" },
+    { to: "/explore", label: t("Explore", "Kilalanin") },
   ] as const;
 
   return (
     <>
-      <div className="fg-hero">
-        <div className="fg-wrap fg-hero-grid">
-          <div className="fg-hero-copy">
-            <p className="fg-eyebrow">
-              {t("Kabugao, Apayao \u00b7 A field guide", "Kabugao, Apayao \u00b7 Gabay sa bayan")}
+      <section className="v31-hero" aria-labelledby="v31-hero-title">
+        <div className="fg-wrap v31-hero-in">
+          <div className="v31-hero-copy">
+            <p className="v31-eyebrow">
+              {t("Kabugao, Apayao", "Kabugao, Apayao")}
             </p>
-            <h1 className="fg-hero-title">
+            <h1 id="v31-hero-title" className="v31-hero-title">
               {t("Find your way around Kabugao.", "Hanapin ang kailangan mo sa Kabugao.")}
             </h1>
-            <p className="fg-lede">
+            <p className="v31-lede">
               {t(
-                "Services, barangays, public money and essential numbers \u2014 in plain words, with the source beside every figure.",
-                "Serbisyo, barangay, pondo ng bayan at mahahalagang numero \u2014 sa simpleng salita, may source bawat numero.",
+                "Services, barangays, public money and essential numbers — in plain words, with the source beside every figure.",
+                "Serbisyo, barangay, pondo ng bayan at mahahalagang numero — sa simpleng salita, may source bawat numero.",
               )}
             </p>
             <HeroSearch />
-            <div className="fg-shortcuts">
+            <nav
+              className="v31-shortcuts"
+              aria-label={t("Start here", "Magsimula dito")}
+            >
               {shortcuts.map((shortcut) => (
-                <Link className="fg-shortcut" to={shortcut.to} key={shortcut.to}>
+                <Link className="v31-shortcut" to={shortcut.to} key={shortcut.to}>
+                  <span>{shortcut.label}</span>
                   <i aria-hidden="true">→</i>
-                  <b>{shortcut.label}</b>
-                  <span>{shortcut.sub}</span>
                 </Link>
               ))}
-            </div>
+            </nav>
           </div>
-          <DibagatPhoto />
         </div>
-      </div>
+        <figure className="v31-hero-media">
+          <picture>
+            <source
+              type="image/avif"
+              srcSet={heroSrcSet("avif")}
+              sizes="(max-width: 860px) 100vw, 100vw"
+            />
+            <source
+              type="image/webp"
+              srcSet={heroSrcSet("webp")}
+              sizes="(max-width: 860px) 100vw, 100vw"
+            />
+            <img
+              src="/hero/dibagat-river-960.jpg"
+              srcSet={heroSrcSet("jpg")}
+              sizes="(max-width: 860px) 100vw, 100vw"
+              width="1280"
+              height="950"
+              fetchPriority="high"
+              alt={t(
+                "The Apayao River winding between forested mountains at Barangay Dibagat, Kabugao",
+                "Ang Apayao River na lumiliko sa pagitan ng magubat na bundok sa Barangay Dibagat, Kabugao",
+              )}
+            />
+          </picture>
+          <figcaption className="v31-hero-caption">
+            <b>
+              {t(
+                "The Apayao River at Barangay Dibagat. ",
+                "Ang Apayao River sa Barangay Dibagat. ",
+              )}
+            </b>
+            {t(
+              "Archival photograph by Andrew Garnett, June 2006 — the river and forest may look different today. Public domain, via Wikimedia Commons.",
+              "Lumang larawan ni Andrew Garnett, Hunyo 2006 — maaaring iba na ang itsura ng ilog at gubat ngayon. Public domain, mula sa Wikimedia Commons.",
+            )}
+          </figcaption>
+        </figure>
+      </section>
 
       <ServicesSection />
       <PondoSection />
       <BarangayDirectoryPreview />
-      <ExploreStory showPhoto={false} />
+      <HomeExploreSection />
       <ContactsSection />
       <SourcesSection />
     </>

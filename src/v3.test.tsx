@@ -143,7 +143,7 @@ describe("V3 field guide home", () => {
     expect(screen.getAllByRole("link", { name: /Emergency 911/i })).toHaveLength(1);
 
     const main = screen.getByRole("main");
-    for (const label of ["Serbisyo", "Hanapin ang Barangay", "Pondo at Proyekto", "Explore Kabugao"]) {
+    for (const label of ["Services", "Barangays", "Pondo at Proyekto", "Explore"]) {
       expect(within(main).getAllByText(label).length).toBeGreaterThan(0);
     }
     const text = main.textContent ?? "";
@@ -197,6 +197,7 @@ describe("V3 field guide home", () => {
       screen.getByRole("heading", { level: 1, name: /Hanapin ang kailangan mo sa Kabugao/i }),
     ).toBeInTheDocument();
     expect(screen.getAllByText("Serbisyo").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Mga barangay").length).toBeGreaterThan(0);
     expect(document.documentElement.lang).toBe("fil");
     await user.click(screen.getByRole("button", { name: "EN" }));
     expect(document.documentElement.lang).toBe("en");
@@ -313,7 +314,7 @@ describe("V3 QA fixes", () => {
     document.documentElement.lang = "en";
   });
 
-  it("Dibagat page carries the archival photo; home shows it once, /explore once", () => {
+  it("Dibagat page carries the archival photo; home hero + Explore show it, /explore once", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
     renderAt("/government/barangays/dibagat");
     const main = screen.getByRole("main");
@@ -325,10 +326,14 @@ describe("V3 QA fixes", () => {
     cleanup();
 
     renderAt("/");
+    // V3.1: hero photograph + homepage Explore section photograph.
     expect(
       document.querySelectorAll('img[src*="dibagat-river"]'),
-    ).toHaveLength(1);
-    // Explore story text + link remain on home without the duplicate photo.
+    ).toHaveLength(2);
+    expect(screen.getByRole("link", { name: /View place guide/i })).toHaveAttribute(
+      "href",
+      "/explore/dibagat-river/",
+    );
     expect(screen.getByRole("link", { name: /Find Dibagat in the directory/i })).toBeInTheDocument();
     cleanup();
 

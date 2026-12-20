@@ -12,7 +12,7 @@ const root = new URL("../", import.meta.url);
 const SITE = "https://betterkabugao.org";
 const STATIC_SECTIONS = [
   "/", "/government", "/government/officials", "/government/barangays",
-  "/emergency", "/statistics", "/transparency", "/explore", "/services", "/pondo", "/about", "/search",
+  "/emergency", "/statistics", "/transparency", "/explore", "/explore/dibagat-river", "/services", "/pondo", "/about", "/search",
   "/sitemap",
 ];
 const ROUTE_LASTMOD = {
