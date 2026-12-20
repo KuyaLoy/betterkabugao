@@ -32,10 +32,10 @@ describe("V3.1 header + hero", () => {
     expect(logo).toHaveAttribute("height", "160");
     // No recreated wordmark text in the header.
     expect(banner.querySelector(".fg-wordmark")).toBeNull();
-    expect(within(banner).getByText(/Not the official website/i)).toBeInTheDocument();
+    expect(within(screen.getByRole("contentinfo")).getByText(/Not the official website/i)).toBeInTheDocument();
     expect(within(banner).getByRole("button", { name: "EN" })).toBeInTheDocument();
     expect(within(banner).getByRole("button", { name: "FIL" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /Emergency 911/i })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: /Call 911/i })).toHaveLength(2);
     expect(within(banner).getByRole("navigation", { name: /Main/i })).toBeInTheDocument();
   });
 

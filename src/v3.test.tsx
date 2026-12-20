@@ -137,10 +137,10 @@ describe("V3 field guide home", () => {
       screen.getByRole("heading", { level: 1, name: /Find your way around Kabugao/i }),
     ).toBeInTheDocument();
     const banner = screen.getByRole("banner");
-    expect(within(banner).getByText(/Not the official website/i)).toBeInTheDocument();
-    const emergency = within(banner).getByRole("link", { name: /Emergency 911/i });
+    expect(within(screen.getByRole("contentinfo")).getByText(/Not the official website/i)).toBeInTheDocument();
+    const emergency = within(banner).getAllByRole("link", { name: /Call 911/i })[0];
     expect(emergency).toHaveAttribute("href", "tel:911");
-    expect(screen.getAllByRole("link", { name: /Emergency 911/i })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: /Call 911/i })).toHaveLength(2);
 
     const main = screen.getByRole("main");
     for (const label of ["Find my barangay", "Get a document", "Check funds & projects", "Explore Kabugao"]) {

@@ -14,8 +14,8 @@ describe("V3.2 portal", () => {
     expect(btn).toHaveAttribute("aria-expanded", "false");
     await user.click(btn);
     expect(screen.getByRole("button", { name: /Close menu/i })).toHaveAttribute("aria-expanded", "true");
-    const nav = screen.getByRole("navigation", { name: /Main/i });
-    for (const label of ["Services","Barangays","Funds & Projects","Explore","Hotlines","Officials","About"])
+    const nav = screen.getByRole("navigation", { name: /Menu/i });
+    for (const label of ["Search","Services","Barangays","Funds & Projects","Explore","Hotlines","Officials","About"])
       expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(screen.getByRole("button", { name: /Menu/i })).toHaveFocus();

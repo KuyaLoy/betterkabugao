@@ -37,7 +37,7 @@ describe("site shell", () => {
       expect(screen.getByRole("contentinfo")).toBeInTheDocument();
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
       // One Emergency 911 action lives in the header, dialling 911 directly.
-      const emergency = within(screen.getByRole("banner")).getByRole("link", { name: /emergency 911/i });
+      const emergency = within(screen.getByRole("banner")).getAllByRole("link", { name: /call 911/i })[0];
       expect(emergency).toHaveAttribute("href", "tel:911");
     }
   });
@@ -484,7 +484,7 @@ describe("emergency hotlines", () => {
     for (const path of ["/", "/government/barangays", "/about"]) {
       cleanup();
       renderAt(path);
-      const emergency = within(screen.getByRole("banner")).getByRole("link", { name: /emergency 911/i });
+      const emergency = within(screen.getByRole("banner")).getAllByRole("link", { name: /call 911/i })[0];
       expect(emergency).toHaveAttribute("href", "tel:911");
     }
   });
@@ -529,13 +529,9 @@ describe("emergency hotlines", () => {
     );
     expect(within(main).getAllByText(/15 April 2026/).length).toBeGreaterThan(0);
     expect(within(main).getByText(/Mobile numbers can change/)).toBeInTheDocument();
-    // Exactly one tel:911 action on the page — the header button. The body
-    // card keeps 911 large as text and points at that button (QA P3).
+    // Desktop bar + mobile fixed button; one visible per breakpoint.
     const tel911 = document.querySelectorAll('a[href="tel:911"]');
-    expect(tel911).toHaveLength(1);
-    expect(within(screen.getByRole("banner")).getByRole("link", { name: /Emergency 911/i })).toBe(
-      tel911[0],
-    );
+    expect(tel911).toHaveLength(2);
     expect(within(main).getByText(/National emergency hotline/i)).toBeInTheDocument();
     expect(within(main).getByText(/tap the red/i)).toBeInTheDocument();
     expect(within(main).queryByRole("link", { name: /National emergency hotline/i })).toBeNull();
@@ -674,7 +670,7 @@ describe("search overlay", () => {
 
   it("keeps the header trigger a real link to /search", () => {
     renderAt("/emergency");
-    const trigger = screen.getByRole("link", { name: "Search" });
+    const trigger = screen.getAllByRole("link", { name: "Search" })[0];
     expect(trigger).toHaveAttribute("href", "/search");
     expect(trigger).toHaveAttribute("aria-keyshortcuts", "/");
   });
@@ -686,7 +682,7 @@ describe("search overlay", () => {
       closeSearchOverlay();
       renderAt(path);
       expect(overlay()?.open).toBe(false);
-      await user.click(screen.getByRole("link", { name: "Search" }));
+      await user.click(screen.getAllByRole("link", { name: "Search" })[0]);
       expect(overlay()?.open).toBe(true);
     }
   });
@@ -700,7 +696,7 @@ describe("search overlay", () => {
 
     overlay()?.close();
     expect(overlay()?.open).toBe(false);
-    expect(screen.getByRole("link", { name: "Search" })).toHaveFocus();
+    expect(screen.getAllByRole("link", { name: "Search" })[0]).toHaveFocus();
 
     await user.keyboard("{Control>}k{/Control}");
     expect(overlay()?.open).toBe(true);
@@ -710,7 +706,7 @@ describe("search overlay", () => {
   it("closes on Escape with a query typed, clears it, and restores focus to the trigger", async () => {
     const user = userEvent.setup();
     renderAt("/");
-    const trigger = screen.getByRole("link", { name: "Search" });
+    const trigger = screen.getAllByRole("link", { name: "Search" })[0];
     await user.click(trigger);
     expect(overlay()?.open).toBe(true);
 
@@ -741,7 +737,7 @@ describe("search overlay", () => {
   it("shows live results as real links and clears on close", async () => {
     const user = userEvent.setup();
     renderAt("/");
-    await user.click(screen.getByRole("link", { name: "Search" }));
+    await user.click(screen.getAllByRole("link", { name: "Search" })[0]);
 
     const input = screen.getByLabelText("Search barangays, officials, hotlines and pages");
     await user.type(input, "poblacion");
@@ -757,7 +753,7 @@ describe("search overlay", () => {
   it("finds a hotline by office, not only the page that lists it", async () => {
     const user = userEvent.setup();
     renderAt("/");
-    await user.click(screen.getByRole("link", { name: "Search" }));
+    await user.click(screen.getAllByRole("link", { name: "Search" })[0]);
     await user.type(screen.getByLabelText("Search barangays, officials, hotlines and pages"), "mdrrmo");
 
     expect(screen.getByRole("link", { name: /MDRRMO/ })).toHaveAttribute("href", "/emergency");
@@ -766,7 +762,7 @@ describe("search overlay", () => {
   it("offers a way out when nothing matches", async () => {
     const user = userEvent.setup();
     renderAt("/");
-    await user.click(screen.getByRole("link", { name: "Search" }));
+    await user.click(screen.getAllByRole("link", { name: "Search" })[0]);
     await user.type(screen.getByLabelText("Search barangays, officials, hotlines and pages"), "zzzzz");
 
     expect(screen.getByText(/Nothing matches/)).toBeInTheDocument();
@@ -786,7 +782,7 @@ describe("search overlay", () => {
     expect(document.querySelector(".kv-sheet")).not.toBeNull();
 
     // Open Search over the sheet and type a query.
-    const trigger = screen.getByRole("link", { name: "Search" });
+    const trigger = screen.getAllByRole("link", { name: "Search" })[0];
     await user.click(trigger);
     expect(overlay()?.open).toBe(true);
     await user.type(screen.getByLabelText("Search barangays, officials, hotlines and pages"), "poblacion");

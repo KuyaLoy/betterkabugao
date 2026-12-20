@@ -348,7 +348,10 @@ test("emergency hotlines are sourced, well-formed and never hardcoded", () => {
   assert.ok(!existsSync(new URL("src/components/HotlineBar.tsx", root)), "ticker component must stay deleted");
   const header = load("src/components/SiteHeader.tsx");
   assert.match(header, /href="tel:911"/);
-  assert.equal([...header.matchAll(/href="tel:911"/g)].length, 1, "exactly one Emergency 911 action in the header");
+  // Desktop bar + mobile fixed button: two in source, one visible per breakpoint.
+  assert.equal([...header.matchAll(/href="tel:911"/g)].length, 2, "desktop Call 911 + mobile fixed Call 911");
+  assert.match(header, /className="v33-call"/);
+  assert.match(header, /className="v33-call911"/);
   assert.match(data, /status: "Needs confirmation"/);
 
   // Every office is named in full, not left as an abbreviation only.
