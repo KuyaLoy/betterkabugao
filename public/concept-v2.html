@@ -224,16 +224,17 @@ h2{font-size:var(--fs-h2);font-weight:800;margin:14px 0 14px;max-width:18ch}
 .sc1{background:linear-gradient(140deg,var(--navy-950),var(--navy-800))}
 .sc2{background:linear-gradient(140deg,var(--navy-800),var(--blue))}
 .sc3{background:linear-gradient(140deg,#0B3D91,#2E7CF6)}
-.sc4{background:linear-gradient(140deg,#5C3A00,var(--accent))}
+.sc4{background:linear-gradient(140deg,var(--navy-800),var(--navy-950));border:2px solid var(--gold)}
+.scard .initials{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--navy-950);font-family:var(--font-display);font-weight:800;font-size:1.35rem;margin-bottom:18px;box-shadow:0 10px 24px rgba(0,20,47,.35)}
+.notice-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.notice-actions a{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--navy-950);font-weight:800;text-decoration:none}
+.notice-actions a.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.notice-actions a:hover{transform:translateY(-2px)}
 .sb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
 .sb-grid div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:var(--r-md);padding:14px}
 .sb-grid b{display:block;color:#fff;line-height:1.3}
 .sb-grid span{font-size:var(--fs-micro);font-family:var(--font-mono);color:#FFE9A8}
 @media(max-width:860px){.sb-grid{grid-template-columns:repeat(2,1fr)}.scard{top:80px}}
-.blanks{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:20px}
-.blank{border:2px dashed rgba(255,255,255,.55);border-radius:var(--r-md);padding:14px;background:rgba(0,20,47,.18)}
-.blank b{display:block;color:#fff}
-.blank span{font-family:var(--font-mono);font-size:var(--fs-micro);color:#FFE9A8;text-transform:uppercase;letter-spacing:.06em}
 /* ============ DASHBOARD ============ */
 .dash{background:var(--navy-950);color:#EAF2FF}
 .dash h2{color:#fff}.dash .lede{color:#A9C6F5}
@@ -305,13 +306,13 @@ tr:hover td{background:rgba(255,255,255,.05)}
 .ink .iw.gold{color:var(--accent)}
 .no-js .ink .iw,html:not(.js) .ink .iw{opacity:1}
 /* ============ SINGILIN / RESIBO / FAQ ============ */
-.blanks2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.frame{border:2.5px dashed #C4A24A;background:#FFFBEF;border-radius:var(--r-lg);padding:26px;position:relative}
-.frame .stamp{position:absolute;top:18px;right:16px;transform:rotate(6deg);border:2.5px solid var(--danger);color:var(--danger);font-family:var(--font-mono);font-weight:600;font-size:var(--fs-micro);padding:4px 9px;border-radius:6px;letter-spacing:.06em;text-transform:uppercase}
+.ask-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.frame{border:1px solid var(--line);border-top:6px solid var(--gold);background:#fff;border-radius:var(--r-lg);padding:26px;position:relative;box-shadow:var(--shadow-sm)}
+.frame .stamp{display:inline-block;background:var(--blue-pale);color:var(--navy-800);font-family:var(--font-mono);font-weight:700;font-size:var(--fs-micro);padding:6px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
 .frame h3{font-size:1.3rem;max-width:16ch;margin-bottom:10px}
 .frame p{color:var(--muted);font-size:var(--fs-small)}
 .frame .days{font-family:var(--font-display);font-size:2.4rem;font-weight:800;color:var(--navy-900);margin-top:16px;line-height:1}
-@media(max-width:920px){.blanks2{grid-template-columns:1fr}}
+@media(max-width:920px){.ask-grid{grid-template-columns:1fr}}
 .letter{margin-top:22px;background:var(--navy-950);color:#EAF2FF;border-radius:var(--r-lg);padding:clamp(26px,3.6vw,42px);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
 .letter blockquote{font-size:1.2rem;line-height:1.65;color:#fff}
 .letter p{color:#A9C6F5;font-size:var(--fs-small)}
@@ -390,11 +391,33 @@ html{scroll-padding-top:86px}
 .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-@media(max-width:560px){.frame .stamp{position:static;display:inline-block;transform:rotate(-2deg);margin-bottom:12px}}
+
+
+/* ===== ROUTED VIEWS: home is overview only ===== */
+[data-view]{display:none}
+[data-view].view-on{display:block;animation:viewIn .35s cubic-bezier(.2,.7,.3,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){[data-view].view-on{animation:none}}
+nav a.active{color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+.teaser{padding-top:clamp(36px,5vw,64px)}
+.teaser-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.tcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:var(--r-lg);padding:24px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tcard.gold{border-top-color:var(--gold)}.tcard.navy{border-top-color:var(--navy-800)}.tcard.red{border-top-color:var(--danger)}
+.tcard .tk{font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tcard h3{font-size:1.45rem;line-height:1.15}
+.tcard p{color:var(--muted);font-size:var(--fs-small);flex:1}
+.tcard .go{font-weight:800;color:var(--navy-800)}
+.tcard .big{font-family:var(--font-display);font-weight:800;font-size:2rem;color:var(--navy-900);line-height:1}
+@media(max-width:920px){.teaser-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.teaser-grid{grid-template-columns:1fr}}
+.view-head{padding:clamp(36px,5vw,64px) 0 0}
+.crumb{font-family:var(--font-mono);font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.crumb a{color:var(--navy-800);font-weight:700}
 </style>
 </head>
 <body>
-<a class="skip" href="#mapa">Lumaktaw sa mapa</a>
+<a class="skip" href="#/barangay">Lumaktaw sa mapa</a>
 <div id="progress" aria-hidden="true"></div>
 <div class="alert"><div class="wrap">
   <p><b>Paunawa:</b> Hindi ito ang official website ng Municipality of Kabugao. Independent at volunteer-run ni Robin Tapiru, bahagi ng BetterGov.ph / BetterLGU network.</p>
@@ -420,22 +443,22 @@ html{scroll-padding-top:86px}
 </svg>
 
   <nav aria-label="Pangunahing menu">
-    <a href="#serbisyo">Serbisyo</a><a href="#mapa">Mapa</a><a href="#barangay">Barangay</a><a href="#opisyal">Opisyal</a><a href="#datos">Datos</a><a href="#hotline">Hotline</a><a href="#faq">FAQ</a>
+    <a href="#/">Home</a><a href="#/barangay">Barangay</a><a href="#/serbisyo">Serbisyo</a><a href="#/opisyal">Opisyal</a><a href="#/hotline">Hotline</a><a href="#/datos">Datos</a><a href="#/paaralan">Paaralan</a><a href="#/about">About</a>
   </nav>
   <a class="hdr911" href="tel:911" aria-label="Emergency, tawagan ang 911">☎ 911</a>
    <button class="burger" id="burger" aria-expanded="false" aria-controls="mmenu">Menu ☰</button>
 </div>
 <div class="mmenu" id="mmenu">
-  <a href="#serbisyo">Serbisyo — ano ang kailangan mo?</a><a href="#mapa">Mapa ng bayan</a><a href="#barangay">21 barangay</a><a href="#opisyal">Sino ang namumuno?</a><a href="#datos">Datos at transparency</a><a href="#hotline">Hotline — tumawag</a><a href="#eleksyon">Eleksyon 2025</a><a href="#paaralan">Paaralan</a><a href="#singilin">Mga hindi pa nakapaskil</a><a href="#faq">FAQ</a>
+  <a href="#/serbisyo">Serbisyo — ano ang kailangan mo?</a><a href="#/barangay">Mapa ng bayan</a><a href="#/barangay">21 barangay</a><a href="#/opisyal">Sino ang namumuno?</a><a href="#/datos">Datos at transparency</a><a href="#/hotline">Hotline — tumawag</a><a href="#/datos">Eleksyon 2025</a><a href="#/paaralan">Paaralan</a><a href="#/about">Mga hindi pa nakapaskil</a><a href="#/about">FAQ</a>
 </div></header>
 <main>
 <!-- HERO -->
-<section class="hero" id="top" style="padding-top:clamp(44px,6vw,84px)">
+<section class="hero" id="top" data-view="home" style="padding-top:clamp(44px,6vw,84px)">
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Kabugao, Apayao · Cordillera · PSGC 1408104000</p>
       <h1 id="hero-h1">16,425 tao. 21 barangay. <span class="hl">Lahat ng datos, nakapaskil.</span></h1>
-      <p class="sub">Mapa, opisyal, serbisyo, hotline, eleksyon, paaralan — may petsa, may pirma, may source. Ang hindi pa inilalabas ng munisipyo, nakapaskil din: bilang bakanteng puwang.</p>
+      <p class="sub">Mapa, opisyal, serbisyo, hotline, eleksyon, paaralan — may petsa, may pirma, may source. Ang hindi pa inilalabas ng munisipyo, sinasabi rin nang tapat dito — isang malinaw na paalala, hindi blankong card.</p>
       <form class="searchbox" id="searchform" role="search">
         <input id="search" type="search" placeholder="Hanapin ang barangay mo — hal. Lenneng" aria-label="Hanapin ang barangay" autocomplete="off" aria-expanded="false" aria-controls="search-results">
         <button type="submit">Hanapin</button>
@@ -461,13 +484,28 @@ html{scroll-padding-top:86px}
         <figcaption>ANG APAYAO RIVER SA BARANGAY DIBAGAT · LARAWAN NI ANDREW GARNETT, WIKIMEDIA COMMONS, PUBLIC DOMAIN</figcaption>
       </figure>
       <div class="float-card fc1"><b>929.88 km²</b><span>lupa ng bayan (PSA OpenSTAT 2024) — mga 17.7 tao bawat km²</span></div>
-      <div class="float-card fc2"><b>21 puwang. 0 pangalan.</b><span>punong barangay na hindi pa nai-publish ng munisipyo</span></div>
+      <div class="float-card fc2"><b>21 barangay</b><span>mula Poblacion (2,724) hanggang Waga (159) — PSA 2024</span></div>
     </div>
   </div>
   <div class="ticker" aria-label="Buod ng datos"><div class="ticker-track" id="ticker-track"><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>16,425</b> residente · PSA 2024</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>21</b> barangay, lahat may mapa</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>929.88 km²</b> lupa ng bayan</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>82.6%</b> turnout, Eleksyon 2025</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>40</b> paaralan · 3,699 mag-aaral</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>21 puwang. 0 pangalan.</b> punong barangay</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;<b>₱670</b> domain · <b>₱0</b> sa tao ng Kabugao</span><span>&nbsp;&nbsp;✦&nbsp;&nbsp;Emergency? <b>911 muna</b></span></div></div>
 </section>
+<!-- HOME TEASER: overview only, full pages are separate views -->
+<section class="teaser" data-view="home"><div class="wrap">
+  <p class="eyebrow rv">Simulan dito</p>
+  <h2 class="rv">Ano ang hinahanap mo?</h2>
+  <p class="lede rv d1">Overview lang ang home na ito. Bawat paksa ay may sariling page — pindutin ang card, doon ang buong laman.</p>
+  <div class="teaser-grid">
+    <a class="tcard rv" href="#/barangay"><span class="tk">Mapa · 21 barangay</span><span class="big">Poblacion 2,724</span><h3>Aling barangay ka?</h3><p>Totoong mapa ng 21 barangay, populasyon ng bawat isa, mula Poblacion hanggang Waga (159).</p><span class="go">Buksan ang mapa →</span></a>
+    <a class="tcard gold rv d1" href="#/serbisyo"><span class="tk">Serbisyo · 8 gabay</span><h3>Ano ang kailangan mo?</h3><p>Business permit, birth records, barangay clearance, cedula, buwis, health certificate — hakbang bawat isa.</p><span class="go">Tingnan ang serbisyo →</span></a>
+    <a class="tcard navy rv d2" href="#/opisyal"><span class="tk">Opisyal · 2025–2028</span><h3>Sino ang namumuno?</h3><p>Mayor Bensmar B. Ligwang, Vice Mayor Frederick C. Amid, at ang 8 Sangguniang Bayan members.</p><span class="go">Kilalanin sila →</span></a>
+    <a class="tcard red rv" href="#/hotline"><span class="tk">Hotline · tumawag</span><span class="big">911 muna</span><h3>Emergency?</h3><p>911 palagi muna, tapos ang lokal na opisina — pindutin lang ang numero para tumawag.</p><span class="go">Lahat ng hotline →</span></a>
+    <a class="tcard rv d1" href="#/datos"><span class="tk">Datos · Eleksyon 2025</span><span class="big">82.6% turnout</span><h3>Ang bayan, sa numero</h3><p>16,425 residente, 929.88 km², at ang buong Eleksyon 2025 — bawat numero may source.</p><span class="go">Buksan ang datos →</span></a>
+    <a class="tcard gold rv d2" href="#/paaralan"><span class="tk">Paaralan · DepEd</span><span class="big">40 paaralan</span><h3>Saan nag-aaral ang bata?</h3><p>3,699 mag-aaral sa buong Kabugao. Hanapin ang paaralan ng barangay mo.</p><span class="go">Hanapin ang paaralan →</span></a>
+  </div>
+  <p class="src" style="margin-top:22px">Bakit ganito ang site, ano ang hinihingi namin sa munisipyo, at ang ₱670/₱0 resibo — nasa <a href="#/about"><b>About page</b></a>.</p>
+</div></section>
 <!-- BENTO SERVICES -->
-<section id="serbisyo"><div class="wrap">
+<section id="serbisyo" data-view="serbisyo"><div class="wrap">
   <p class="eyebrow rv">Kabanata 01 · Serbisyo</p>
   <h2 class="rv">Ano ang kailangan mo?</h2>
   <p class="lede rv d1">Kumuha ng numero. Tapat kami: wala pa kaming kopya ng Citizen's Charter ng Kabugao, kaya walang fee o processing time dito na hindi galing sa official source. Pindutin ang serbisyo para sa mga hakbang.</p>
@@ -481,7 +519,7 @@ html{scroll-padding-top:86px}
   <p class="src">Basis ng deadlines: Local Government Code (RA 7160), Secs. 165–167 at Sec. 250. Kung may extension o discount na inanunsyo ang munisipyo, yun ang masusunod.</p>
 </div></section>
 <!-- STICKY-SWAP STEPS -->
-<section class="steps-sec" id="paano"><div class="wrap">
+<section class="steps-sec" id="paano" data-view="serbisyo"><div class="wrap">
   <p class="eyebrow rv">Paano gamitin ang paskilan</p>
   <h2 class="rv">Tatlong hakbang, walang pila sa dilim.</h2>
   <p class="lede rv d1">I-scroll — ang panel sa kanan ang sumasabay sa bawat hakbang.</p>
@@ -499,7 +537,7 @@ html{scroll-padding-top:86px}
   </div>
 </div></section>
 <!-- MAP -->
-<section id="mapa"><div class="wrap">
+<section id="mapa" data-view="barangay"><div class="wrap">
   <p class="eyebrow rv">Kabanata 02 · Mapa</p>
   <h2 class="rv">Ang mapa ng bayan, buo na.</h2>
   <p class="lede rv d1">Boundary polygons mula NAMRIA/PSA — pinasimple ang hugis para mabasa sa telepono, hindi ito survey. Mas madilim ang tinta, mas maraming tao. Pindutin ang barangay.</p>
@@ -527,7 +565,6 @@ html{scroll-padding-top:86px}
         <div><dt>Lupa (approx.)</dt><dd id="p-area">4 km²</dd></div>
         <div><dt>PSGC</dt><dd id="p-psgc">1408104020</dd></div>
         <div><dt>Paaralang naka-map</dt><dd id="p-schools">Kabugao Central School; Kabugao National High School</dd></div>
-        <div><dt>Punong barangay</dt><dd>Hindi pa nai-publish</dd></div>
       </dl>
       <p class="note">Ang kabuuan ng 21 barangay ay sumasakto sa total ng bayan: 16,425 (PSA 2024 POPCEN).</p>
     </aside>
@@ -537,25 +574,25 @@ html{scroll-padding-top:86px}
   <p class="src">Hangganan: NAMRIA at PSA sa pamamagitan ng OCHA COD-AB (CC BY-IGO), via faeldon/philippines-json-maps. Populasyon: PSA 2024 POPCEN. Walang river o road layer dito — walang beripikadong geometry na hawak kami, kaya hindi kami gumuhit ng tantiya.</p>
 </div></section>
 <!-- RAIL -->
-<section class="rail-sec" id="barangay">
+<section class="rail-sec" id="barangay" data-view="barangay">
   <div class="rail-pin" id="rail-pin"><div class="rail-sticky">
     <div class="wrap rail-head">
       <div><p class="eyebrow rv">Ang 21 barangay</p><h2 class="rv" style="margin-bottom:0">Mula Poblacion hanggang Waga.</h2></div>
       <p class="rail-hint">I-SCROLL ↓ · ANG RILES ANG GAGALAW →</p>
     </div>
-    <div class="rail-viewport" id="rail-viewport"><div class="rail-track" id="rail-track"><article class="rcard" style="--bar:#003D8D"><span class="rk">#1 SA 21 · PSGC 1408104020</span><h3>Poblacion</h3><p class="rp">2,724</p><p>residente (PSA 2024) · 4 km² approx. lupa<br>Kabugao Central School; Kabugao National High School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Poblacion">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#003D8D"><span class="rk">#2 SA 21 · PSGC 1408104011</span><h3>Lenneng</h3><p class="rp">2,709</p><p>residente (PSA 2024) · 175 km² approx. lupa<br>Lenneng Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Lenneng">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#0066EB"><span class="rk">#3 SA 21 · PSGC 1408104001</span><h3>Badduat</h3><p class="rp">1,087</p><p>residente (PSA 2024) · 29 km² approx. lupa<br>Badduat Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Badduat">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#0066EB"><span class="rk">#4 SA 21 · PSGC 1408104013</span><h3>Luttuacan</h3><p class="rp">1,070</p><p>residente (PSA 2024) · 13 km² approx. lupa<br>Walang paaralang naka-map sa OSM<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Luttuacan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#2E7CF6"><span class="rk">#5 SA 21 · PSGC 1408104014</span><h3>Madatag</h3><p class="rp">916</p><p>residente (PSA 2024) · 18 km² approx. lupa<br>Madatag Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Madatag">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#2E7CF6"><span class="rk">#6 SA 21 · PSGC 1408104018</span><h3>Musimut</h3><p class="rp">846</p><p>residente (PSA 2024) · 150 km² approx. lupa<br>Musimut Elementary School; Musimut National High School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Musimut">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#2E7CF6"><span class="rk">#7 SA 21 · PSGC 1408104006</span><h3>Dibagat</h3><p class="rp">701</p><p>residente (PSA 2024) · 29 km² approx. lupa<br>Dibagat Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Dibagat">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#8 SA 21 · PSGC 1408104012</span><h3>Lucab</h3><p class="rp">652</p><p>residente (PSA 2024) · 13 km² approx. lupa<br>Walang paaralang naka-map sa OSM<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Lucab">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#9 SA 21 · PSGC 1408104007</span><h3>Cabetayan</h3><p class="rp">622</p><p>residente (PSA 2024) · 21 km² approx. lupa<br>Cabetayan Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Cabetayan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#10 SA 21 · PSGC 1408104008</span><h3>Karagawan</h3><p class="rp">612</p><p>residente (PSA 2024) · 99 km² approx. lupa<br>Karagawan Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Karagawan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#11 SA 21 · PSGC 1408104015</span><h3>Madduang</h3><p class="rp">603</p><p>residente (PSA 2024) · 16 km² approx. lupa<br>Madduang Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Madduang">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#12 SA 21 · PSGC 1408104004</span><h3>Bulu</h3><p class="rp">573</p><p>residente (PSA 2024) · 29 km² approx. lupa<br>Bulu Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Bulu">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#13 SA 21 · PSGC 1408104005</span><h3>Dagara</h3><p class="rp">528</p><p>residente (PSA 2024) · 49 km² approx. lupa<br>Dagara Integrated School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Dagara">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#14 SA 21 · PSGC 1408104009</span><h3>Kumao</h3><p class="rp">513</p><p>residente (PSA 2024) · 67 km² approx. lupa<br>Kumao Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Kumao">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#B9D2FB"><span class="rk">#15 SA 21 · PSGC 1408104010</span><h3>Laco</h3><p class="rp">487</p><p>residente (PSA 2024) · 18 km² approx. lupa<br>Laco Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Laco">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#B9D2FB"><span class="rk">#16 SA 21 · PSGC 1408104002</span><h3>Baliwanan</h3><p class="rp">439</p><p>residente (PSA 2024) · 69 km² approx. lupa<br>Baliwanan Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Baliwanan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#B9D2FB"><span class="rk">#17 SA 21 · PSGC 1408104017</span><h3>Maragat</h3><p class="rp">418</p><p>residente (PSA 2024) · 90 km² approx. lupa<br>Maragat Primary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Maragat">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#B9D2FB"><span class="rk">#18 SA 21 · PSGC 1408104019</span><h3>Nagbabalayan</h3><p class="rp">374</p><p>residente (PSA 2024) · 5 km² approx. lupa<br>Nagbabalayan Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Nagbabalayan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#DCE9FD"><span class="rk">#19 SA 21 · PSGC 1408104021</span><h3>Tuyangan</h3><p class="rp">205</p><p>residente (PSA 2024) · 15 km² approx. lupa<br>Tuyangan Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Tuyangan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#DCE9FD"><span class="rk">#20 SA 21 · PSGC 1408104016</span><h3>Magabta</h3><p class="rp">187</p><p>residente (PSA 2024) · 8 km² approx. lupa<br>Magabta Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Magabta">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#DCE9FD"><span class="rk">#21 SA 21 · PSGC 1408104022</span><h3>Waga</h3><p class="rp">159</p><p>residente (PSA 2024) · 62 km² approx. lupa<br>Waga Elementary School<br>Punong barangay: <b>hindi pa nai-publish</b></p><button type="button" data-name="Waga">Tingnan sa mapa ↑</button></article></div></div>
+    <div class="rail-viewport" id="rail-viewport"><div class="rail-track" id="rail-track"><article class="rcard" style="--bar:#003D8D"><span class="rk">#1 SA 21 · PSGC 1408104020</span><h3>Poblacion</h3><p class="rp">2,724</p><p>residente (PSA 2024) · 4 km² approx. lupa<br>Kabugao Central School; Kabugao National High School</p><button type="button" data-name="Poblacion">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#003D8D"><span class="rk">#2 SA 21 · PSGC 1408104011</span><h3>Lenneng</h3><p class="rp">2,709</p><p>residente (PSA 2024) · 175 km² approx. lupa<br>Lenneng Elementary School</p><button type="button" data-name="Lenneng">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#0066EB"><span class="rk">#3 SA 21 · PSGC 1408104001</span><h3>Badduat</h3><p class="rp">1,087</p><p>residente (PSA 2024) · 29 km² approx. lupa<br>Badduat Elementary School</p><button type="button" data-name="Badduat">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#0066EB"><span class="rk">#4 SA 21 · PSGC 1408104013</span><h3>Luttuacan</h3><p class="rp">1,070</p><p>residente (PSA 2024) · 13 km² approx. lupa<br>Walang paaralang naka-map sa OSM</p><button type="button" data-name="Luttuacan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#2E7CF6"><span class="rk">#5 SA 21 · PSGC 1408104014</span><h3>Madatag</h3><p class="rp">916</p><p>residente (PSA 2024) · 18 km² approx. lupa<br>Madatag Elementary School</p><button type="button" data-name="Madatag">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#2E7CF6"><span class="rk">#6 SA 21 · PSGC 1408104018</span><h3>Musimut</h3><p class="rp">846</p><p>residente (PSA 2024) · 150 km² approx. lupa<br>Musimut Elementary School; Musimut National High School</p><button type="button" data-name="Musimut">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#2E7CF6"><span class="rk">#7 SA 21 · PSGC 1408104006</span><h3>Dibagat</h3><p class="rp">701</p><p>residente (PSA 2024) · 29 km² approx. lupa<br>Dibagat Elementary School</p><button type="button" data-name="Dibagat">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#8 SA 21 · PSGC 1408104012</span><h3>Lucab</h3><p class="rp">652</p><p>residente (PSA 2024) · 13 km² approx. lupa<br>Walang paaralang naka-map sa OSM</p><button type="button" data-name="Lucab">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#9 SA 21 · PSGC 1408104007</span><h3>Cabetayan</h3><p class="rp">622</p><p>residente (PSA 2024) · 21 km² approx. lupa<br>Cabetayan Elementary School</p><button type="button" data-name="Cabetayan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#10 SA 21 · PSGC 1408104008</span><h3>Karagawan</h3><p class="rp">612</p><p>residente (PSA 2024) · 99 km² approx. lupa<br>Karagawan Elementary School</p><button type="button" data-name="Karagawan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#11 SA 21 · PSGC 1408104015</span><h3>Madduang</h3><p class="rp">603</p><p>residente (PSA 2024) · 16 km² approx. lupa<br>Madduang Elementary School</p><button type="button" data-name="Madduang">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#12 SA 21 · PSGC 1408104004</span><h3>Bulu</h3><p class="rp">573</p><p>residente (PSA 2024) · 29 km² approx. lupa<br>Bulu Elementary School</p><button type="button" data-name="Bulu">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#13 SA 21 · PSGC 1408104005</span><h3>Dagara</h3><p class="rp">528</p><p>residente (PSA 2024) · 49 km² approx. lupa<br>Dagara Integrated School</p><button type="button" data-name="Dagara">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#7FB0F8"><span class="rk">#14 SA 21 · PSGC 1408104009</span><h3>Kumao</h3><p class="rp">513</p><p>residente (PSA 2024) · 67 km² approx. lupa<br>Kumao Elementary School</p><button type="button" data-name="Kumao">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#B9D2FB"><span class="rk">#15 SA 21 · PSGC 1408104010</span><h3>Laco</h3><p class="rp">487</p><p>residente (PSA 2024) · 18 km² approx. lupa<br>Laco Elementary School</p><button type="button" data-name="Laco">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#B9D2FB"><span class="rk">#16 SA 21 · PSGC 1408104002</span><h3>Baliwanan</h3><p class="rp">439</p><p>residente (PSA 2024) · 69 km² approx. lupa<br>Baliwanan Elementary School</p><button type="button" data-name="Baliwanan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#B9D2FB"><span class="rk">#17 SA 21 · PSGC 1408104017</span><h3>Maragat</h3><p class="rp">418</p><p>residente (PSA 2024) · 90 km² approx. lupa<br>Maragat Primary School</p><button type="button" data-name="Maragat">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#B9D2FB"><span class="rk">#18 SA 21 · PSGC 1408104019</span><h3>Nagbabalayan</h3><p class="rp">374</p><p>residente (PSA 2024) · 5 km² approx. lupa<br>Nagbabalayan Elementary School</p><button type="button" data-name="Nagbabalayan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#DCE9FD"><span class="rk">#19 SA 21 · PSGC 1408104021</span><h3>Tuyangan</h3><p class="rp">205</p><p>residente (PSA 2024) · 15 km² approx. lupa<br>Tuyangan Elementary School</p><button type="button" data-name="Tuyangan">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#DCE9FD"><span class="rk">#20 SA 21 · PSGC 1408104016</span><h3>Magabta</h3><p class="rp">187</p><p>residente (PSA 2024) · 8 km² approx. lupa<br>Magabta Elementary School</p><button type="button" data-name="Magabta">Tingnan sa mapa ↑</button></article><article class="rcard" style="--bar:#DCE9FD"><span class="rk">#21 SA 21 · PSGC 1408104022</span><h3>Waga</h3><p class="rp">159</p><p>residente (PSA 2024) · 62 km² approx. lupa<br>Waga Elementary School</p><button type="button" data-name="Waga">Tingnan sa mapa ↑</button></article></div></div>
     <div class="rail-progress" aria-hidden="true"><i id="rail-bar"></i></div>
   </div></div>
 </section>
 <!-- STACKING OFFICIALS -->
-<section id="opisyal"><div class="wrap">
+<section id="opisyal" data-view="opisyal"><div class="wrap">
   <p class="eyebrow rv">Kabanata 03 · Opisyal</p>
   <h2 class="rv">Sino ang namumuno?</h2>
-  <p class="lede rv d1">Termino 2025–2028, galing mismo sa eLGU platform ng munisipyo (kinuha 17 August 2026) at tinugma sa COMELEC 2025 results. Ito ang ID board ng bayan — i-scroll, nagpapatong ang mga card.</p>
+  <p class="lede rv d1">Termino 2025–2028, galing mismo sa eLGU platform ng munisipyo (kinuha 17 August 2026) at tinugma sa COMELEC 2025 results. I-scroll, nagpapatong ang mga card — pangalan at role lang, walang blankong picture box.</p>
   <div class="stack">
-    <article class="scard sc1"><span class="ghost-num">01</span><p class="role">Municipal Mayor · Termino 2025–2028</p><h3>Bensmar B. Ligwang</h3><p>Siya ang punong ehekutibo ng bayan — budget, serbisyo, at direksyon ng munisipyo ang dumadaan sa kanya. Walang kalaban noong 2025; 7,014 boto pa rin ang nakuha niya.</p></article>
-    <article class="scard sc2"><span class="ghost-num">02</span><p class="role">Municipal Vice Mayor · Termino 2025–2028</p><h3>Frederick C. Amid</h3><p>Pinamumunuan niya ang Sangguniang Bayan — ang gumagawa ng ordinansa ng Kabugao. Nanalo ng 573 boto ang lamang noong 2025.</p></article>
-    <article class="scard sc3"><span class="ghost-num">03</span><p class="role">Sangguniang Bayan · 8 halal na miyembro</p><h3>Ang konseho ng bayan</h3><p>Committee assignment ng bawat isa: <b>— bakante —</b> hindi pa nai-publish ng munisipyo.</p>
+    <article class="scard sc1"><span class="ghost-num">01</span><span class="initials" aria-hidden="true">BL</span><p class="role">Municipal Mayor · Termino 2025–2028</p><h3>Bensmar B. Ligwang</h3><p>Siya ang punong ehekutibo ng bayan — budget, serbisyo, at direksyon ng munisipyo ang dumadaan sa kanya. Walang kalaban noong 2025; 7,014 boto pa rin ang nakuha niya.</p></article>
+    <article class="scard sc2"><span class="ghost-num">02</span><span class="initials" aria-hidden="true">FA</span><p class="role">Municipal Vice Mayor · Termino 2025–2028</p><h3>Frederick C. Amid</h3><p>Pinamumunuan niya ang Sangguniang Bayan — ang gumagawa ng ordinansa ng Kabugao. Nanalo ng 573 boto ang lamang noong 2025.</p></article>
+    <article class="scard sc3"><span class="ghost-num">03</span><p class="role">Sangguniang Bayan · 8 halal na miyembro</p><h3>Ang konseho ng bayan</h3><p>Walong halal na konsehal ang kasama ni Vice Mayor Amid sa paggawa ng ordinansa at pag-apruba ng budget ng bayan.</p>
       <div class="sb-grid">
         <div><b>Arne Paul F. Ligwang</b><span>SB MEMBER · eLGU</span></div>
         <div><b>Benjie Ace L. Talimbatog</b><span>SB MEMBER · eLGU</span></div>
@@ -566,15 +603,13 @@ html{scroll-padding-top:86px}
         <div><b>Pedro Dandan</b><span>SB MEMBER · eLGU</span></div>
         <div><b>Van Aldwin Culdong</b><span>SB MEMBER · eLGU</span></div>
       </div>
-      <p style="margin-top:16px;font-size:.9375rem">Source: elgu-kabugao-apayao-news.e.gov.ph/officials · Ang ABC at SK federation presidents ay wala sa listahan ng munisipyo.</p>
+      <p style="margin-top:16px;font-size:.9375rem">Source: elgu-kabugao-apayao-news.e.gov.ph/officials</p>
     </article>
-    <article class="scard sc4"><span class="ghost-num">21</span><p class="role">Punong barangay at kagawad</p><h3>Bakante ang board.</h3><p>Walang government source na naglalabas ng punong barangay at kagawad — chineck namin ang eLGU ng munisipyo, COMELEC, DILG, at probinsya. Kaya heto sila, nakapaskil bilang bakante: <b>21 puwang. 0 pangalan.</b> Ang barangay at SK elections ay sa 2 November 2026 ayon sa RA 12232.</p>
-      <div class="blanks"><div class="blank"><b>Badduat</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Baliwanan</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Bulu</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Cabetayan</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Dagara</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Dibagat</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Karagawan</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Kumao</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Laco</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Lenneng</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Lucab</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Luttuacan</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Madatag</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Madduang</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Magabta</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Maragat</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Musimut</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Nagbabalayan</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Poblacion</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Tuyangan</b><span>Hindi pa nai-publish</span></div><div class="blank"><b>Waga</b><span>Hindi pa nai-publish</span></div></div>
-    </article>
+    <article class="scard sc4"><span class="ghost-num" aria-hidden="true">21</span><p class="role">Punong barangay at kagawad · 21 barangay</p><h3>Isang paalala, hindi 21 blanko.</h3><p>Wala pang government source na naglalabas ng opisyal na roster ng punong barangay at kagawad — chineck namin ang eLGU ng munisipyo, COMELEC, DILG, at probinsya noong 17 August 2026. Kaya walang iniimbentong pangalan dito. Kapag nai-publish na ng munisipyo, dito sila lalabas — pangalan at role, kahit walang picture. Ang susunod na barangay at SK elections ay sa 2 November 2026 ayon sa RA 12232.</p><div class="notice-actions"><a href="#/about">Tingnan ang request letter ↓</a><a class="ghost" href="#/hotline">Mga numerong matatawagan</a></div></article>
   </div>
 </div></section>
 <!-- DASHBOARD -->
-<section class="dash" id="datos"><div class="wrap">
+<section class="dash" id="datos" data-view="datos"><div class="wrap">
   <p class="eyebrow rv">Transparency dashboard</p>
   <h2 class="rv">Ang bayan, sa numero.</h2>
   <p class="lede rv d1">Bawat KPI ay may source. Ang graph ay hindi pinakinis — kasama ang totoong dip noong 2015.</p>
@@ -596,7 +631,7 @@ html{scroll-padding-top:86px}
   </div>
 </div></section>
 <!-- HOTLINE -->
-<section id="hotline"><div class="wrap">
+<section id="hotline" data-view="hotline"><div class="wrap">
   <p class="eyebrow rv">Kabanata 04 · Hotline</p>
   <h2 class="rv">Pag emergency, ito ang tawagan.</h2>
   <p class="lede rv d1">911 muna, palagi. Tapos ang lokal na opisina. Lahat ng numero ay naka-+63 para gumana kahit kamag-anak mo sa abroad ang tumatawag. Pindutin lang para tumawag.</p>
@@ -622,7 +657,7 @@ html{scroll-padding-top:86px}
   <p class="src">Source: Municipality of Kabugao, “Discover Kabugao” official Facebook page, 15 April 2026 — “updated Emergency Hotlines of the Municipality of Kabugao.” Transcribed at chineck digit by digit. Walang pangalawang source na nagkukumpirma sa bawat numero, kaya nandito ang source at petsa sa tabi ng listahan.</p>
 </div></section>
 <!-- ELEKSYON + PAARALAN -->
-<section id="eleksyon" style="background:#fff"><div class="wrap">
+<section id="eleksyon" data-view="datos" style="background:#fff"><div class="wrap">
   <p class="eyebrow rv">Kabanata 05 · Eleksyon</p>
   <h2 class="rv">Eleksyon 2025, naka-archive.</h2>
   <p class="lede rv d1">12 May 2025 · 12,081 rehistradong botante · 9,975 bumoto (82.6%) · 27 clustered precincts. Partial, unofficial results mula sa COMELEC data via ABS-CBN Halalan at Rappler mirrors — hindi ito ang official canvass.</p>
@@ -639,7 +674,7 @@ html{scroll-padding-top:86px}
     <p class="src">Walang tumakbo laban sa kanya noong 2025. Ang 7,014 ay boto pa rin ng mga taong pumunta at bumoto para sa kanya — hindi ito awtomatikong bilang. Source: COMELEC data via ABS-CBN Halalan at Rappler mirrors, 100% ng 27 clustered precincts, as of 15 May 2025. Ang mga nanalo ay tumugma sa eLGU officials list ng munisipyo.</p>
   </div>
 </div></section>
-<section id="paaralan"><div class="wrap">
+<section id="paaralan" data-view="paaralan"><div class="wrap">
   <p class="eyebrow rv">Kabanata 06 · Paaralan</p>
   <h2 class="rv">Paaralan at populasyon, nasa ledger.</h2>
   <p class="lede rv d1">40 paaralan at 3,699 mag-aaral (DepEd SY2024–25). Ito ang 21 paaralang naka-map sa OpenStreetMap na ipinangalan sa barangay nila — subset ito ng 40, at sinasabi namin yun nang diretso. Hanapin ang sa inyo:</p>
@@ -651,20 +686,20 @@ html{scroll-padding-top:86px}
   <p class="src">Dalawang barangay ang walang naka-map na paaralan: Lucab at Luttuacan. Hindi ibig sabihin walang paaralan doon — ibig sabihin walang nag-map pa. Walang health station, day care, o barangay hall na naka-map sa OSM para sa Kabugao — totoong kulang yun sa datos, hindi namin tinatago. Source: DepEd SY2024–25 totals; school names mula sa OpenStreetMap (ODbL).</p>
 </div></section>
 <!-- INK MANIFESTO -->
-<section class="manifesto"><div class="wrap">
+<section class="manifesto" data-view="about"><div class="wrap">
   <p class="eyebrow rv">Bakit nakapaskil</p>
   <p class="ink" id="ink">Ang datos ng bayan ay hindi dapat hinahanap sa dilim. Dapat itong nakapaskil — bukas, beripikado, at madaling buksan ng kahit sino. Kung kaya ito ng isang citizen sa ₱670, kaya rin ng buong pamahalaan.</p>
   <p class="src">— Ang panakot, at ang paanyaya, ng BetterKabugao sa munisipyo. Hindi ito kalaban; patunay ito na kaya.</p>
 </div></section>
 <!-- SINGILIN -->
-<section id="singilin" style="padding-top:20px"><div class="wrap">
+<section id="singilin" data-view="about" style="padding-top:20px"><div class="wrap">
   <p class="eyebrow rv">Kabanata 07 · Singilin</p>
   <h2 class="rv">Mga hindi pa nakapaskil.</h2>
-  <p class="lede rv d1">Ang bakanteng frame sa pader ay tanong na hindi pa nasasagot. Bawat isa: ano ang kulang at saan chineck. Bilang ng araw, doon lang sa may totoong petsa ng check.</p>
-  <div class="blanks2">
-    <article class="frame rv"><span class="stamp">Hindi pa nai-publish</span><h3>Punong barangay at kagawad, lahat ng barangay</h3><p>Chineck: eLGU ng munisipyo, COMELEC, DILG, probinsya — 17 August 2026. Wala ni isa ang naglalabas ng roster.</p><p class="days"><span id="days-since">—</span> araw</p><p>mula sa check na iyon, at wala pa ring roster.</p></article>
-    <article class="frame rv d1"><span class="stamp">Hindi pa nai-publish</span><h3>Citizen's Charter: fees at processing time</h3><p>Walang kopyang makuha, kaya walang fee dito na hindi beripikado. Ang residente, dapat alam ang babayaran bago pumila.</p><p class="days" style="font-size:1.3rem">Walang petsa ng check na naka-record</p><p>kaya walang bilang ng araw dito — hindi kami mag-iimbento ng precision.</p></article>
-    <article class="frame rv d2"><span class="stamp">Hindi pa nai-publish</span><h3>ABC at SK federation presidents</h3><p>Wala sa eLGU officials list ng munisipyo, kahit bahagi sila ng Sangguniang Bayan bilang ex-officio members.</p><p class="days" style="font-size:1.3rem">Walang petsa ng check na naka-record</p><p>kaya walang bilang ng araw dito — hindi kami mag-iimbento ng precision.</p></article>
+  <p class="lede rv d1">Tatlong bagay ang hinihingi namin sa munisipyo na i-publish. Bawat isa: ano ito, saan namin chineck, at bakit mahalaga sa residente.</p>
+  <div class="ask-grid">
+    <article class="frame rv"><span class="stamp">Hinihingi pa sa munisipyo</span><h3>Punong barangay at kagawad, lahat ng barangay</h3><p>Chineck: eLGU ng munisipyo, COMELEC, DILG, probinsya — 17 August 2026. Wala ni isa ang naglalabas ng roster.</p><p class="days"><span id="days-since">—</span> araw</p><p>mula sa check na iyon, at wala pa ring roster.</p></article>
+    <article class="frame rv d1"><span class="stamp">Hinihingi pa sa munisipyo</span><h3>Citizen's Charter: fees at processing time</h3><p>Walang kopyang makuha, kaya walang fee dito na hindi beripikado. Ang residente, dapat alam ang babayaran bago pumila.</p><p style="margin-top:16px"><b>Bakit mahalaga:</b> dapat alam ng residente ang babayaran at requirements bago pumila.</p></article>
+    <article class="frame rv d2"><span class="stamp">Hinihingi pa sa munisipyo</span><h3>ABC at SK federation presidents</h3><p>Wala sa eLGU officials list ng munisipyo, kahit bahagi sila ng Sangguniang Bayan bilang ex-officio members.</p><p style="margin-top:16px"><b>Bakit mahalaga:</b> bahagi sila ng Sangguniang Bayan, kaya dapat kilala sila ng 21 barangay at ng kabataan.</p></article>
   </div>
   <div class="letter rv">
     <blockquote>“Magalang po naming hinihiling ang opisyal na listahan ng punong barangay at kagawad ng 21 barangay, pati ang Citizen's Charter ng munisipyo. Malaking tulong ito sa mga residenteng kailangang makipag-ugnayan sa kanilang barangay.”</blockquote>
@@ -673,7 +708,7 @@ html{scroll-padding-top:86px}
   </div>
 </div></section>
 <!-- RESIBO -->
-<section class="resibo" id="resibo"><div class="wrap">
+<section class="resibo" id="resibo" data-view="about"><div class="wrap">
   <p class="eyebrow rv">Kabanata 08 · Resibo</p>
   <h2 class="rv">Kung kaya ito ng isang citizen — kaya niyo rin.</h2>
   <p class="lede rv d1">Sa munisipyo: hindi ito kalaban. Ito ang patunay na kaya — ng isang citizen, sa ₱670. Isipin niyo kung ano ang kaya ng buong pamahalaan, kung ipapaskil lang ang datos.</p>
@@ -704,7 +739,7 @@ html{scroll-padding-top:86px}
   </div>
 </div></section>
 <!-- FAQ -->
-<section id="faq"><div class="wrap">
+<section id="faq" data-view="about"><div class="wrap">
   <p class="eyebrow rv">Madalas itanong</p>
   <h2 class="rv">Bago ka magtanong sa munisipyo…</h2>
   <div class="faq" id="faq-list">
@@ -713,7 +748,7 @@ html{scroll-padding-top:86px}
     <div class="faq-item"><button type="button" aria-expanded="false">Bakit walang pangalan ang mga punong barangay?<span class="plus">+</span></button><div class="faq-body"><div><p>Walang government source na naglalabas ng roster — chineck namin ang eLGU, COMELEC, DILG, at probinsya noong 17 August 2026. Hindi kami maglalagay ng hindi beripikadong listahan. Hinihingi namin ang official roster sa munisipyo; may ready nang request letter sa Singilin section.</p></div></div></div>
     <div class="faq-item"><button type="button" aria-expanded="false">Magkano ang permit / clearance / cedula?<span class="plus">+</span></button><div class="faq-body"><div><p>Hindi pa namin alam nang beripikado — wala pa kaming kopya ng Citizen's Charter ng Kabugao, kaya walang fee dito na hindi galing sa official source. I-confirm sa opisina bago magbayad, at hingin nang nakasulat ang requirements at fees.</p></div></div></div>
     <div class="faq-item"><button type="button" aria-expanded="false">May mali akong nakita. Paano itatama?<span class="plus">+</span></button><div class="faq-body"><div><p>Sabihin lang — ang tama ang ipapaskil, may source, may petsa, walang tago. Iyon ang buong punto ng resibo: bawat numero ay may source, bawat kulang ay sinasabi.</p></div></div></div>
-    <div class="faq-item"><button type="button" aria-expanded="false">Emergency — ano ang unang tawagan?<span class="plus">+</span></button><div class="faq-body"><div><p>911 muna, palagi — sunog, krimen, aksidente, medical. Tapos ang lokal na opisina — nasa <a href="#hotline">Hotline section</a> ang buong listahan, pindutin lang para tumawag.</p></div></div></div>
+    <div class="faq-item"><button type="button" aria-expanded="false">Emergency — ano ang unang tawagan?<span class="plus">+</span></button><div class="faq-body"><div><p>911 muna, palagi — sunog, krimen, aksidente, medical. Tapos ang lokal na opisina — nasa <a href="#/hotline">Hotline section</a> ang buong listahan, pindutin lang para tumawag.</p></div></div></div>
   </div>
 </div></section>
 </main>
@@ -739,8 +774,8 @@ html{scroll-padding-top:86px}
   </g>
 </svg>
 <p style="margin-top:16px">BetterKabugao — nakapaskil ang datos ng Kabugao, Apayao. Independent at volunteer-run ni Robin Tapiru, bahagi ng BetterGov.ph / BetterLGU volunteer network. Hindi ito ang official website ng munisipyo.</p></div>
-      <div><h4>Mag-navigate</h4><a href="#serbisyo">Serbisyo</a><a href="#mapa">Mapa</a><a href="#barangay">21 barangay</a><a href="#opisyal">Opisyal</a><a href="#datos">Datos</a></div>
-      <div><h4>Kailangan mo agad?</h4><a href="tel:911">Emergency — 911</a><a href="#hotline">Hotline ng mga opisina</a><a href="#eleksyon">Eleksyon 2025</a><a href="#paaralan">Paaralan</a><a href="#faq">FAQ</a></div>
+      <div><h4>Mag-navigate</h4><a href="#/serbisyo">Serbisyo</a><a href="#/barangay">Mapa</a><a href="#/barangay">21 barangay</a><a href="#/opisyal">Opisyal</a><a href="#/datos">Datos</a></div>
+      <div><h4>Kailangan mo agad?</h4><a href="tel:911">Emergency — 911</a><a href="#/hotline">Hotline ng mga opisina</a><a href="#/datos">Eleksyon 2025</a><a href="#/paaralan">Paaralan</a><a href="#/about">FAQ</a></div>
       <div><h4>Mga source</h4><p>PSA 2024 POPCEN at OpenSTAT · eLGU ng munisipyo · COMELEC via ABS-CBN Halalan at Rappler · DepEd SY2024–25 · OpenStreetMap (ODbL) · NAMRIA/PSA via OCHA COD-AB (CC BY-IGO). Larawan: Andrew Garnett, Wikimedia Commons, public domain.</p></div>
     </div>
     <p class="mega-word" aria-hidden="true">KABUGAO</p>
@@ -756,7 +791,7 @@ html{scroll-padding-top:86px}
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var DATA=JSON.parse(document.getElementById("bk-data").textContent);
 var B=DATA.barangays,AREAS=DATA.areas,SVC=DATA.services;
-var byName={};B.forEach(function(b){byName[b.name]=b});
+var pendingBarangay=null;var byName={};B.forEach(function(b){byName[b.name]=b});
 var fmt=function(n){return n.toLocaleString("en-US")};
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2800)}
 function copyText(txt,msg){
@@ -843,7 +878,7 @@ function selectBarangay(name,scroll){
   document.querySelectorAll("#ranked button").forEach(function(btn){btn.classList.toggle("sel",btn.getAttribute("data-name")===name)});
   if(scroll)document.getElementById("mapa").scrollIntoView({behavior:reduced?"auto":"smooth"});
 }
-function gotoBarangay(name){results.classList.remove("open");smsg.textContent=name+" — "+fmt(byName[name].pop)+" residente. Heto sa mapa ↓";selectBarangay(name,true)}
+function gotoBarangay(name){results.classList.remove("open");smsg.textContent=name+" — "+fmt(byName[name].pop)+" residente. Heto sa mapa ↓";if(location.hash!=="#/barangay"){pendingBarangay=name;location.hash="#/barangay"}else{selectBarangay(name,true)}}
 document.querySelectorAll("#mapsvg .bgy, #mapsvg .bgy-hit").forEach(function(p){
   p.addEventListener("click",function(){selectBarangay(p.getAttribute("data-name"),false)});
   p.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectBarangay(p.getAttribute("data-name"),false)}});
@@ -955,6 +990,26 @@ window.addEventListener("resize",function(){railUpdate();inkUpdate()});
 (function(){var check=new Date(2026,7,17),now=new Date();var days=Math.floor((now-check)/86400000);
   document.getElementById("days-since").textContent=days>=0?fmt(days):"—";})();
 onScroll();
+
+/* ===== SPA router (KISS): hash routes, one view at a time =====
+   Data layer: bk-data JSON above (DRY single source).
+   Modules: search, map, services, rail, hotlines, faq — each single-responsibility (SOLID).
+   Router only shows/hides [data-view] sections and syncs nav/title. */
+var ROUTES={"":"home","/":"home","/barangay":"barangay","/serbisyo":"serbisyo","/opisyal":"opisyal","/hotline":"hotline","/datos":"datos","/paaralan":"paaralan","/about":"about"};
+var LEGACY={"#top":"home","#mapa":"barangay","#barangay":"barangay","#serbisyo":"serbisyo","#paano":"serbisyo","#opisyal":"opisyal","#datos":"datos","#eleksyon":"datos","#hotline":"hotline","#paaralan":"paaralan","#singilin":"about","#resibo":"about","#faq":"about"};
+var TITLES={home:"BetterKabugao — Kabugao, Apayao",barangay:"Barangay at Mapa — BetterKabugao",serbisyo:"Serbisyo — BetterKabugao",opisyal:"Opisyal — BetterKabugao",hotline:"Hotline — BetterKabugao",datos:"Datos at Eleksyon — BetterKabugao",paaralan:"Paaralan — BetterKabugao",about:"About — BetterKabugao"};
+function currentView(){var h=location.hash;if(h.indexOf("#/")===0){return ROUTES[h.slice(1)]||"home"}return LEGACY[h]||"home"}
+function applyRoute(){
+  var view=currentView();
+  document.querySelectorAll("[data-view]").forEach(function(el){el.classList.toggle("view-on",el.getAttribute("data-view")===view)});
+  document.querySelectorAll("nav a").forEach(function(a){var r=a.getAttribute("href");a.classList.toggle("active",(r==="#/"&&view==="home")||r==="#/"+view)});
+  document.title=TITLES[view]||TITLES.home;
+  window.scrollTo(0,0);
+  if(view==="barangay"&&pendingBarangay){var n=pendingBarangay;pendingBarangay=null;setTimeout(function(){selectBarangay(n,true)},60)}
+  if(typeof railUpdate==="function")setTimeout(railUpdate,80);
+}
+window.addEventListener("hashchange",applyRoute);
+applyRoute();
 })();
 </script>
 </body>
